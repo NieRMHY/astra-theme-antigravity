@@ -270,16 +270,14 @@ html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-t
   text-decoration-color: var(--astra-ochre) !important;
 }
 
-/* Inline file/artifact/customization clickable chips (e.g. file://, customization://, sidecar://, inline file-icon buttons) */
+/* Inline file/artifact/customization clickable chips (file://, customization://, sidecar://, inline file-icon pills) */
 html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
   a[href^="file:"],
   a[href^="customization:"],
   a[href^="sidecar:"],
   a[href^="conversation:"],
-  :is(p, li, td, blockquote) > button:has(svg),
-  :is(p, li, td, blockquote) > span > button:has(svg),
-  :is(p, li, td, blockquote) a:has(svg)
-):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]) {
+  :is(p, li, td, blockquote) :is(button, a, [role="button"], span.cursor-pointer, span[tabindex="0"]):has(svg):not(:has(pre, ul, ol, table, h1, h2, h3, p))
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) {
   display: inline-flex !important;
   align-items: center !important;
   gap: 4px !important;
@@ -287,83 +285,121 @@ html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-t
   margin: 0 1px !important;
   border-radius: var(--astra-radius-xs) !important;
   background: color-mix(in srgb, var(--astra-teal) 14%, var(--astra-bg-2)) !important;
-  border: 1px solid color-mix(in srgb, var(--astra-teal) 45%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--astra-teal) 44%, transparent) !important;
   color: var(--astra-teal) !important;
   text-decoration: none !important;
   font-weight: 500 !important;
   cursor: pointer !important;
   vertical-align: baseline !important;
+  transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease !important;
 }
 html[data-astra-engine="on"]:not([data-astra-dark="1"]) :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
   a[href^="file:"],
   a[href^="customization:"],
   a[href^="sidecar:"],
   a[href^="conversation:"],
-  :is(p, li, td, blockquote) > button:has(svg),
-  :is(p, li, td, blockquote) > span > button:has(svg),
-  :is(p, li, td, blockquote) a:has(svg)
-):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]) {
+  :is(p, li, td, blockquote) :is(button, a, [role="button"], span.cursor-pointer, span[tabindex="0"]):has(svg):not(:has(pre, ul, ol, table, h1, h2, h3, p))
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) {
   color: color-mix(in srgb, var(--astra-teal) 48%, #0d3b36) !important;
-  background: color-mix(in srgb, var(--astra-teal) 16%, var(--astra-side-elev)) !important;
-  border-color: color-mix(in srgb, var(--astra-teal) 52%, transparent) !important;
+  background: color-mix(in srgb, var(--astra-teal) 15%, var(--astra-side-elev)) !important;
+  border-color: color-mix(in srgb, var(--astra-teal) 50%, transparent) !important;
 }
 html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
   a[href^="file:"],
   a[href^="customization:"],
   a[href^="sidecar:"],
   a[href^="conversation:"],
-  :is(p, li, td, blockquote) > button:has(svg),
-  :is(p, li, td, blockquote) > span > button:has(svg),
-  :is(p, li, td, blockquote) a:has(svg)
-):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):hover {
+  :is(p, li, td, blockquote) :is(button, a, [role="button"], span.cursor-pointer, span[tabindex="0"]):has(svg):not(:has(pre, ul, ol, table, h1, h2, h3, p))
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]):hover {
   color: var(--astra-ochre) !important;
   background: color-mix(in srgb, var(--astra-ochre) 18%, var(--astra-bg-2)) !important;
   border-color: color-mix(in srgb, var(--astra-ochre) 62%, transparent) !important;
 }
+/* Ensure nested filename text inside clickable file chips inherits the Rhine Teal / Solar Amber link color without overriding colored file-type SVG icons */
 html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
   a[href^="file:"],
   a[href^="customization:"],
   a[href^="sidecar:"],
   a[href^="conversation:"],
-  :is(p, li, td, blockquote) > button:has(svg),
-  :is(p, li, td, blockquote) > span > button:has(svg),
-  :is(p, li, td, blockquote) a:has(svg)
-) svg {
-  color: currentColor !important;
-  opacity: 0.9 !important;
+  :is(p, li, td, blockquote) :is(button, a, [role="button"], span.cursor-pointer, span[tabindex="0"]):has(svg):not(:has(pre, ul, ol, table, h1, h2, h3, p))
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) :is(span, code) {
+  color: inherit !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
 }
 
-html[data-astra-engine="on"] .markdown-body h1,
-html[data-astra-engine="on"] .markdown-body h2 {
+/* Editorial Markdown Hierarchy across .markdown-body / [data-quotable="true"] / [data-testid="planner-response-text"] */
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(h1, h2) {
   position: relative !important;
   font-family: var(--astra-font-display) !important;
   font-weight: 700 !important;
-  letter-spacing: -0.02em !important;
+  letter-spacing: -0.015em !important;
   color: var(--astra-ink) !important;
-  border-left: 4px solid var(--astra-accent) !important;
+  border-left: 3.5px solid var(--astra-accent) !important;
   border-bottom: 1px solid var(--astra-line) !important;
-  padding: 2px 0 8px 12px !important;
+  padding: 2px 0 6px 11px !important;
+  margin-top: 16px !important;
   background: transparent !important;
 }
-
-html[data-astra-engine="on"] .markdown-body h3 {
-  font-family: var(--astra-font-display) !important;
-  border-left: 3px solid var(--astra-teal) !important;
-  padding-left: 9px !important;
-  color: var(--astra-ink) !important;
+html[data-astra-engine="on"][data-astra-dark="1"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(h1, h2) {
+  color: #ffffff !important;
 }
 
-html[data-astra-engine="on"] .markdown-body blockquote {
-  background: var(--astra-bg-2) !important;
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) h3 {
+  font-family: var(--astra-font-display) !important;
+  font-weight: 700 !important;
+  border-left: 3px solid var(--astra-teal) !important;
+  padding-left: 9px !important;
+  margin-top: 14px !important;
+  color: var(--astra-ink) !important;
+}
+html[data-astra-engine="on"][data-astra-dark="1"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) h3 {
+  color: color-mix(in srgb, var(--astra-teal) 32%, #ffffff) !important;
+}
+
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) h4 {
+  font-family: var(--astra-font-display) !important;
+  font-weight: 700 !important;
+  color: color-mix(in srgb, var(--astra-ochre) 68%, var(--astra-ink)) !important;
+}
+
+/* Bold & Italic Emphasis (high-scannability editorial contrast) */
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(strong, b) {
+  font-weight: 700 !important;
+  color: #0e1014 !important;
+}
+html[data-astra-engine="on"][data-astra-dark="1"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(strong, b) {
+  color: #ffffff !important;
+}
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(em, i):not([class*="icon"]) {
+  color: color-mix(in srgb, var(--astra-ochre) 36%, var(--astra-ink-2)) !important;
+}
+
+/* Crisp List Markers & Dividers */
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) ul > li::marker {
+  color: var(--astra-teal) !important;
+}
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) ol > li::marker {
+  color: var(--astra-ochre) !important;
+  font-weight: 600 !important;
+}
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) hr {
+  border-color: var(--astra-line) !important;
+  opacity: 0.85 !important;
+}
+
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) blockquote {
+  background: color-mix(in srgb, var(--astra-ochre) 7%, var(--astra-bg-2)) !important;
   border: 1px solid var(--astra-line) !important;
-  border-left: 4px solid var(--astra-ochre) !important;
+  border-left: 3.5px solid var(--astra-ochre) !important;
   border-radius: var(--astra-radius-sm) !important;
   padding: var(--astra-msg-pad-y, 10px) var(--astra-msg-pad-x, 14px) !important;
   color: var(--astra-ink-2) !important;
 }
 
 /* Darkroom Code Terminal (Preserves syntax token colors inside!) */
-html[data-astra-engine="on"] .markdown-body pre {
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) pre {
   position: relative !important;
   background: var(--astra-terminal-bg) !important;
   color: var(--astra-terminal-ink) !important;
@@ -373,29 +409,32 @@ html[data-astra-engine="on"] .markdown-body pre {
   box-shadow: none !important;
 }
 
-html[data-astra-engine="on"] .markdown-body :not(pre) > code {
-  background: var(--astra-bg-2) !important;
-  color: var(--astra-ink) !important;
-  border: 1px solid var(--astra-line) !important;
+/* Inline Code Tokens: distinct IDE-grade highlight separate from prose & clickable teal links */
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :not(pre):not(a) > code {
+  background: color-mix(in srgb, var(--astra-accent) 9%, var(--astra-bg-2)) !important;
+  color: color-mix(in srgb, var(--astra-accent) 72%, #2a100c) !important;
+  border: 1px solid color-mix(in srgb, var(--astra-accent) 26%, var(--astra-line)) !important;
   border-radius: var(--astra-radius-xs) !important;
   padding: 1px 5px !important;
+  font-family: var(--astra-font-mono) !important;
   font-size: 0.88em !important;
+  font-weight: 500 !important;
 }
 
-html[data-astra-engine="on"] .markdown-body table {
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) table {
   border-collapse: collapse !important;
   border: 1px solid var(--astra-line) !important;
 }
-html[data-astra-engine="on"] .markdown-body th {
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) th {
   font-family: var(--astra-font-mono) !important;
   text-transform: uppercase !important;
-  letter-spacing: 0.1em !important;
-  font-size: 10px !important;
+  letter-spacing: 0.08em !important;
+  font-size: 10.5px !important;
   background: var(--astra-bg-2) !important;
   color: var(--astra-ink-3) !important;
   border-bottom: 1px solid var(--astra-line) !important;
 }
-html[data-astra-engine="on"] .markdown-body td {
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) td {
   border-top: 1px solid var(--astra-line-soft) !important;
   font-variant-numeric: tabular-nums;
 }
@@ -421,20 +460,20 @@ html[data-astra-engine="on"][data-astra-dark="1"] .astra-thinking-card {
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(244, 242, 234, 0.04) !important;
 }
 
-html[data-astra-engine="on"][data-astra-dark="1"] .markdown-body pre {
+html[data-astra-engine="on"][data-astra-dark="1"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) pre {
   border-color: var(--astra-line) !important;
   /* Keep code block height invariant across polarities and pixel ratios. */
   border-top-color: var(--astra-accent) !important;
   box-shadow: inset 0 1px 0 rgba(244, 242, 234, 0.05), 0 4px 16px rgba(0, 0, 0, 0.34) !important;
 }
 
-html[data-astra-engine="on"][data-astra-dark="1"] .markdown-body :not(pre) > code {
-  background: var(--astra-code-bg) !important;
-  border-color: var(--astra-line) !important;
-  color: var(--astra-ink) !important;
+html[data-astra-engine="on"][data-astra-dark="1"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :not(pre):not(a) > code {
+  background: color-mix(in srgb, var(--astra-ochre) 12%, var(--astra-code-bg)) !important;
+  border-color: color-mix(in srgb, var(--astra-ochre) 34%, var(--astra-line)) !important;
+  color: color-mix(in srgb, var(--astra-ochre) 84%, #ffffff) !important;
 }
 
-html[data-astra-engine="on"][data-astra-dark="1"] .markdown-body th {
+html[data-astra-engine="on"][data-astra-dark="1"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) th {
   color: var(--astra-ink-2) !important;
 }
 

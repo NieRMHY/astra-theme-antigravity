@@ -327,7 +327,7 @@ function matchesLabel(text: string | null | undefined, targetLabel: string): boo
 
 function findExistingAuxTab(targetLabel: string): HTMLElement | null {
   const tabs = document.querySelectorAll<HTMLElement>(
-    '.agy-aux-tab, [data-astra-module="aux-bay"] [role="tab"]'
+    '.agy-aux-tab, [data-astra-module="aux-bezel"] [role="tab"], [data-astra-module="aux-bay"] [role="tab"]'
   );
   for (let i = 0; i < tabs.length; i += 1) {
     const tab = tabs[i];
@@ -339,53 +339,84 @@ function findExistingAuxTab(targetLabel: string): HTMLElement | null {
 }
 
 function findAuxAddButton(): HTMLElement | null {
+  const auxTabs = Array.from(document.querySelectorAll<HTMLElement>('.agy-aux-tab'));
+  const firstTab = auxTabs[0] || null;
+  const lastTab = auxTabs[auxTabs.length - 1] || null;
+  const auxBezel = document.querySelector<HTMLElement>('[data-astra-module="aux-bezel"]');
   const auxBay = document.querySelector<HTMLElement>('[data-astra-module="aux-bay"]');
-  const firstTab = document.querySelector<HTMLElement>('.agy-aux-tab');
-  const scope = auxBay || firstTab?.parentElement?.parentElement || null;
+  const scope =
+    firstTab?.parentElement?.parentElement ||
+    auxBezel ||
+    auxBay?.parentElement ||
+    auxBay ||
+    null;
   if (!scope) return null;
 
-  const scopeTop = scope.getBoundingClientRect().top;
+  const refRect = (lastTab || firstTab || scope).getBoundingClientRect();
+  const maxTop = (firstTab ? refRect.bottom + 14 : scope.getBoundingClientRect().top + 64);
   const buttons = scope.querySelectorAll<HTMLElement>('button, [role="button"]');
-  let rightmostFallback: HTMLElement | null = null;
-  let rightmostX = -1;
+  let nearTabCandidate: HTMLElement | null = null;
+  let nearTabDist = Infinity;
+  let fallbackCandidate: HTMLElement | null = null;
+  let fallbackX = -1;
 
   for (let i = 0; i < buttons.length; i += 1) {
     const btn = buttons[i];
     if (btn.closest('.agy-aux-tab')) continue;
+    if (auxBay && auxBezel && auxBay.contains(btn)) continue;
     const rect = btn.getBoundingClientRect();
-    if (rect.width < 12 || rect.height < 12 || rect.top > scopeTop + 56) continue;
+    if (rect.width < 12 || rect.height < 12 || rect.top > maxTop) continue;
     const meta = `${btn.getAttribute('aria-label') || ''} ${btn.getAttribute('title') || ''} ${btn.getAttribute('data-testid') || ''} ${btn.textContent || ''}`.trim();
-    if (/close|关闭|maximize|minimize|最大化|最小化|collapse|收起/i.test(meta)) continue;
+    if (/close|关闭|maximize|minimize|fullscreen|expand|最大化|最小化|全屏|展开|collapse|收起/i.test(meta)) continue;
     if (
       btn.getAttribute('aria-haspopup') === 'menu' ||
       /\b(add|new|open|more|plugin|extension|panel|tab)\b|\+|添加|打开|新建|插件/i.test(meta)
     ) {
       return btn;
     }
-    if (rect.width <= 44 && rect.height <= 40 && rect.right > rightmostX) {
-      rightmostX = rect.right;
-      rightmostFallback = btn;
+    if (lastTab && rect.width <= 44 && rect.height <= 40 && rect.left >= refRect.right - 8) {
+      const dist = Math.abs(rect.left - refRect.right);
+      if (dist < nearTabDist) {
+        nearTabDist = dist;
+        nearTabCandidate = btn;
+      }
+    } else if (rect.width <= 44 && rect.height <= 40 && rect.right > fallbackX) {
+      fallbackX = rect.right;
+      fallbackCandidate = btn;
     }
   }
-  return rightmostFallback;
+  return nearTabCandidate || fallbackCandidate;
 }
 
 function findSidePaneToggleButton(): HTMLElement | null {
   const winW = window.innerWidth || 1280;
+  const minBtn = document.querySelector<HTMLElement>('[data-astra-win-btn="minimize"]');
+  const minLeft = minBtn ? minBtn.getBoundingClientRect().left : winW - 120;
   const buttons = document.querySelectorAll<HTMLElement>('button, [role="button"]');
+  let rightmostBesideWinControls: HTMLElement | null = null;
+  let rightmostX = -1;
+
   for (let i = 0; i < buttons.length; i += 1) {
     const btn = buttons[i];
     if (btn.hasAttribute('data-astra-win-btn')) continue;
-    if (btn.closest('[data-astra-module="parked-native"], [data-astra-module="archive-drive"]')) continue;
+    if (btn.getAttribute('data-testid') === 'sidebar-toggle') continue;
+    if (btn.closest('[data-astra-module="parked-native"], [data-astra-module="archive-drive"], [data-astra-module="aux-bezel"], [data-astra-module="aux-bay"]')) continue;
     const rect = btn.getBoundingClientRect();
-    if (rect.width < 14 || rect.height < 14 || rect.top > 72 || rect.right < winW * 0.5) continue;
+    if (rect.width < 14 || rect.height < 14 || rect.top > 64 || rect.right < winW * 0.55) continue;
     const meta = `${btn.getAttribute('aria-label') || ''} ${btn.getAttribute('title') || ''} ${btn.getAttribute('data-testid') || ''}`;
-    if (/minimize|maximize|close|sidebar|最小化|最大化|关闭|左侧/i.test(meta)) continue;
-    if (/side\s*pane|aux|right\s*panel|artifacts|toggle.*pan|open.*pan|panel|pane|侧栏|侧边栏|右侧|面板|扩展/i.test(meta)) {
+    if (/minimize|maximize|close|left\s*sidebar|primary\s*sidebar|navigation|focus|zen|fullscreen|最小化|最大化|关闭|左侧|全屏|专注/i.test(meta)) continue;
+    if (/side\s*pane|right\s*side|secondary|aux|artifact|toggle.*pan|open.*pan|panel|pane|drawer|review|侧栏|右侧|面板|扩展/i.test(meta)) {
       return btn;
     }
+    // Geometric fallback: rightmost small icon button sitting in the top-right titlebar just left of window Minimize
+    if (rect.top <= 48 && rect.width <= 44 && rect.height <= 40 && rect.left > winW * 0.65 && rect.right <= minLeft + 6) {
+      if (rect.right > rightmostX) {
+        rightmostX = rect.right;
+        rightmostBesideWinControls = btn;
+      }
+    }
   }
-  return null;
+  return rightmostBesideWinControls;
 }
 
 function findMenuItemForLabel(targetLabel: string): HTMLElement | null {
@@ -503,11 +534,7 @@ function openLocalHostSwitcher(onKeyClick: () => void): void {
   window.setTimeout(poll, 70);
 }
 
-function tryOpenInSidePane(
-  targetLabel: string,
-  onKeyClick: () => void,
-  fallbackFullPage: () => void
-): void {
+function openInSidePaneOnly(targetLabel: string, onKeyClick: () => void): void {
   const existing = findExistingAuxTab(targetLabel);
   if (existing) {
     onKeyClick();
@@ -516,9 +543,8 @@ function tryOpenInSidePane(
   }
 
   const pickFromAddMenu = (addBtn: HTMLElement): void => {
-    onKeyClick();
     triggerInteractive(addBtn);
-    const deadline = Date.now() + 520;
+    const deadline = Date.now() + 820;
     const pollMenu = () => {
       const menuItem = findMenuItemForLabel(targetLabel);
       if (menuItem) {
@@ -526,27 +552,26 @@ function tryOpenInSidePane(
         return;
       }
       if (Date.now() < deadline) {
-        window.setTimeout(pollMenu, 40);
+        window.setTimeout(pollMenu, 45);
         return;
       }
-      // Close menu cleanly if opened without a matching item, then fall back
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-      fallbackFullPage();
     };
-    window.setTimeout(pollMenu, 45);
+    window.setTimeout(pollMenu, 50);
   };
 
   const addBtn = findAuxAddButton();
   if (addBtn) {
+    onKeyClick();
     pickFromAddMenu(addBtn);
     return;
   }
 
-  const toggleBtn = findSidePaneToggleButton();
-  if (toggleBtn && document.querySelector('.surface-composer')) {
-    onKeyClick();
-    toggleBtn.click();
-    const deadline = Date.now() + 520;
+  const openPaneAndPick = () => {
+    const toggleBtn = findSidePaneToggleButton();
+    if (!toggleBtn) return;
+    triggerInteractive(toggleBtn);
+    const deadline = Date.now() + 920;
     const pollAux = () => {
       const tab = findExistingAuxTab(targetLabel);
       if (tab) {
@@ -559,16 +584,44 @@ function tryOpenInSidePane(
         return;
       }
       if (Date.now() < deadline) {
-        window.setTimeout(pollAux, 50);
-        return;
+        window.setTimeout(pollAux, 55);
       }
-      fallbackFullPage();
     };
-    window.setTimeout(pollAux, 65);
+    window.setTimeout(pollAux, 80);
+  };
+
+  onKeyClick();
+  if (document.querySelector('.surface-composer')) {
+    openPaneAndPick();
     return;
   }
 
-  fallbackFullPage();
+  // If currently on a full-page subview (e.g. Plugins), return to chat first so the right side pane exists
+  const convTarget = findConversationReturnTarget() || findNativeBackButton();
+  if (convTarget) {
+    convTarget.click();
+    const deadline = Date.now() + 900;
+    const pollChat = () => {
+      if (document.querySelector('.surface-composer')) {
+        const tab = findExistingAuxTab(targetLabel);
+        if (tab) {
+          tab.click();
+          return;
+        }
+        const liveAdd = findAuxAddButton();
+        if (liveAdd) {
+          pickFromAddMenu(liveAdd);
+          return;
+        }
+        openPaneAndPick();
+        return;
+      }
+      if (Date.now() < deadline) {
+        window.setTimeout(pollChat, 60);
+      }
+    };
+    window.setTimeout(pollChat, 80);
+  }
 }
 
 function isElementEnabledButton(btn: HTMLElement): boolean {
@@ -1664,7 +1717,7 @@ function mountCommandDeck(
     btn.className = 'keycap' + (item.isActive ? ' active' : '');
     const preferSidePane = isSidePanePreferredItem(item.label);
     btn.title = preferSidePane
-      ? `${item.label}（单击右侧栏打开 · Shift+单击全屏）`
+      ? `${item.label}（在右侧栏打开）`
       : item.label;
     btn.setAttribute('draggable', 'false');
 
@@ -1726,8 +1779,8 @@ function mountCommandDeck(
       }
       e.preventDefault();
       e.stopPropagation();
-      if (preferSidePane && !e.shiftKey) {
-        tryOpenInSidePane(item.label, callbacks.onKeyClick, openFullPage);
+      if (preferSidePane) {
+        openInSidePaneOnly(item.label, callbacks.onKeyClick);
         return;
       }
       openFullPage();
