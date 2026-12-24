@@ -252,8 +252,15 @@ html[data-astra-engine="on"] [data-testid="planner-response-text"] {
   background: transparent !important;
 }
 
-/* Clickable links & inline file/artifact/image chips ONLY (Rhine Teal pill -> Solar Amber hover).
- * Non-clickable inline code stays borderless so high-density technical prose remains clean and airy. */
+/* Clickable links & inline file/artifact/image references: zero background blocks, pure Rhine Teal ink + crisp underline (hover -> Solar Amber). */
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(p, li, td, blockquote) span:has(> :is(a, button, [role="button"], [role="link"], [class*="cursor-pointer"]):has(:is(svg, img, [class*="icon"]))):not(:has(pre, ul, ol, table, h1, h2, h3, p)) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
 html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
   a[href],
   :is(p, li, td, blockquote) a,
@@ -262,18 +269,21 @@ html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-t
 ):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 4px !important;
-  padding: 0 5px !important;
+  gap: 3px !important;
+  padding: 0 1px 1px !important;
   margin: 0 1px !important;
-  border-radius: var(--astra-radius-xs) !important;
-  background: color-mix(in srgb, var(--astra-teal) 13%, var(--astra-bg-2)) !important;
-  border: 1px solid color-mix(in srgb, var(--astra-teal) 42%, transparent) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  border-bottom: 1px dashed color-mix(in srgb, var(--astra-teal) 70%, transparent) !important;
   color: var(--astra-teal) !important;
   text-decoration: none !important;
   font-weight: 500 !important;
   cursor: pointer !important;
   vertical-align: baseline !important;
-  transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease !important;
+  transition: color 0.14s ease, border-bottom-color 0.14s ease !important;
 }
 html[data-astra-engine="on"]:not([data-astra-dark="1"]) :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
   a[href],
@@ -282,8 +292,7 @@ html[data-astra-engine="on"]:not([data-astra-dark="1"]) :is(.markdown-body, [dat
   :is(p, li, td, blockquote) span[class*="inline-flex"]:has(:is(svg, img)):not(.katex):not(.katex *):not(:has(pre, ul, ol, table, h1, h2, h3, p))
 ):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) {
   color: color-mix(in srgb, var(--astra-teal) 48%, #0d3b36) !important;
-  background: color-mix(in srgb, var(--astra-teal) 15%, var(--astra-side-elev)) !important;
-  border-color: color-mix(in srgb, var(--astra-teal) 48%, transparent) !important;
+  border-bottom-color: color-mix(in srgb, var(--astra-teal) 60%, #0d3b36) !important;
 }
 html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
   a[href],
@@ -292,19 +301,21 @@ html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-t
   :is(p, li, td, blockquote) span[class*="inline-flex"]:has(:is(svg, img)):not(.katex):not(.katex *):not(:has(pre, ul, ol, table, h1, h2, h3, p))
 ):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]):hover {
   color: var(--astra-ochre) !important;
-  background: color-mix(in srgb, var(--astra-ochre) 18%, var(--astra-bg-2)) !important;
-  border-color: color-mix(in srgb, var(--astra-ochre) 62%, transparent) !important;
+  border-bottom-style: solid !important;
+  border-bottom-color: var(--astra-ochre) !important;
 }
-/* Ensure nested filename text inside clickable file chips inherits Rhine Teal / Solar Amber without clobbering colored file-type icons */
+/* Strip any nested native grey-pill backgrounds inside clickable file chips while keeping file-type icon colors intact */
 html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
   a[href],
   :is(p, li, td, blockquote) a,
   :is(p, li, td, blockquote) :is(button, [role="button"], [role="link"], [tabindex="0"], [class*="cursor-pointer"]):has(:is(svg, img, [class*="icon"])):not(:has(pre, ul, ol, table, h1, h2, h3, p)),
   :is(p, li, td, blockquote) span[class*="inline-flex"]:has(:is(svg, img)):not(.katex):not(.katex *):not(:has(pre, ul, ol, table, h1, h2, h3, p))
-):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) :is(span, code) {
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) :is(span, code, div) {
   color: inherit !important;
   background: transparent !important;
+  background-color: transparent !important;
   border: none !important;
+  box-shadow: none !important;
   padding: 0 !important;
 }
 
