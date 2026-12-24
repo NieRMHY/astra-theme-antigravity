@@ -56,39 +56,22 @@ html[data-astra-engine="on"] [data-astra-module="archive-list-body"] {
   contain: layout style;
 }
 
-/* SSH Remote Host Return / Switcher Dock (Rhine Lab Hardware Link Plate) */
+/* SSH Remote Host Return / Switcher Dock: visually hidden (surfaced cleanly in Top Command Deck)
+ * while anchored invisibly near the top-right button so native host switcher popovers open on-screen. */
 html[data-astra-engine="on"] [data-astra-module="archive-host-dock"] {
-  flex: 0 0 auto !important;
-  margin-top: 6px !important;
-  padding: 6px 2px 2px !important;
-  border-top: 1px dashed var(--astra-side-sep) !important;
-  background: transparent !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 4px !important;
-}
-
-html[data-astra-engine="on"] [data-astra-module="archive-host-dock"] :is(button, a, [role="button"]):not([data-astra-module="parked-native"]) {
-  width: 100% !important;
-  min-height: 30px !important;
-  padding: 5px 10px !important;
-  border-radius: var(--astra-radius-sm) !important;
-  border: 1px solid var(--astra-line) !important;
-  border-left: 3px solid var(--astra-teal) !important;
-  background: var(--astra-side-elev) !important;
-  color: var(--astra-ink) !important;
-  font-family: var(--astra-font-mono) !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.03em !important;
-  transition: transform 0.14s var(--astra-ease-snap, ease), border-color 0.14s ease, background-color 0.14s ease !important;
-}
-
-html[data-astra-engine="on"] [data-astra-module="archive-host-dock"] :is(button, a, [role="button"]):not([data-astra-module="parked-native"]):hover {
-  border-color: var(--astra-accent) !important;
-  border-left-color: var(--astra-accent) !important;
-  background: var(--astra-side-hover) !important;
-  transform: translateX(2px) !important;
+  position: fixed !important;
+  top: var(--astra-host-anchor-top, 52px) !important;
+  left: var(--astra-host-anchor-left, auto) !important;
+  right: var(--astra-host-anchor-right, 160px) !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
 }
 
 html[data-astra-engine="on"] div[role="navigation"] .bg-sidebar:not([data-testid="conversation-row-sidebar"]) {

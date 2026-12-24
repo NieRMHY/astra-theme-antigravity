@@ -252,8 +252,86 @@ html[data-astra-engine="on"] [data-testid="planner-response-text"] {
   background: transparent !important;
 }
 
-html[data-astra-engine="on"] a[href^="http"]:not(.bg-primary):not(.text-primary-foreground):not([role="button"]):not([data-astra-login-btn]) { color: var(--astra-accent) !important; }
-html[data-astra-engine="on"] a[href^="http"]:not(.bg-primary):not(.text-primary-foreground):not([role="button"]):not([data-astra-login-btn]):hover { color: var(--astra-accent-hover) !important; }
+/* Clickable links & file/artifact citation pills (distinct Rhine Teal -> Solar Amber hover across all schemes) */
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) a[href]:not(.bg-primary):not(.text-primary-foreground):not([role="button"]):not([data-astra-login-btn]) {
+  color: var(--astra-teal) !important;
+  text-decoration: underline !important;
+  text-decoration-style: dotted !important;
+  text-underline-offset: 3px !important;
+  text-decoration-color: color-mix(in srgb, var(--astra-teal) 60%, transparent) !important;
+  transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease !important;
+}
+html[data-astra-engine="on"]:not([data-astra-dark="1"]) :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) a[href]:not(.bg-primary):not(.text-primary-foreground):not([role="button"]):not([data-astra-login-btn]) {
+  color: color-mix(in srgb, var(--astra-teal) 52%, #0d3b36) !important;
+}
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) a[href]:not(.bg-primary):not(.text-primary-foreground):not([role="button"]):not([data-astra-login-btn]):hover {
+  color: var(--astra-ochre) !important;
+  text-decoration-style: solid !important;
+  text-decoration-color: var(--astra-ochre) !important;
+}
+
+/* Inline file/artifact/customization clickable chips (e.g. file://, customization://, sidecar://, inline file-icon buttons) */
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
+  a[href^="file:"],
+  a[href^="customization:"],
+  a[href^="sidecar:"],
+  a[href^="conversation:"],
+  :is(p, li, td, blockquote) > button:has(svg),
+  :is(p, li, td, blockquote) > span > button:has(svg),
+  :is(p, li, td, blockquote) a:has(svg)
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 0 6px !important;
+  margin: 0 1px !important;
+  border-radius: var(--astra-radius-xs) !important;
+  background: color-mix(in srgb, var(--astra-teal) 14%, var(--astra-bg-2)) !important;
+  border: 1px solid color-mix(in srgb, var(--astra-teal) 45%, transparent) !important;
+  color: var(--astra-teal) !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  vertical-align: baseline !important;
+}
+html[data-astra-engine="on"]:not([data-astra-dark="1"]) :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
+  a[href^="file:"],
+  a[href^="customization:"],
+  a[href^="sidecar:"],
+  a[href^="conversation:"],
+  :is(p, li, td, blockquote) > button:has(svg),
+  :is(p, li, td, blockquote) > span > button:has(svg),
+  :is(p, li, td, blockquote) a:has(svg)
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]) {
+  color: color-mix(in srgb, var(--astra-teal) 48%, #0d3b36) !important;
+  background: color-mix(in srgb, var(--astra-teal) 16%, var(--astra-side-elev)) !important;
+  border-color: color-mix(in srgb, var(--astra-teal) 52%, transparent) !important;
+}
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
+  a[href^="file:"],
+  a[href^="customization:"],
+  a[href^="sidecar:"],
+  a[href^="conversation:"],
+  :is(p, li, td, blockquote) > button:has(svg),
+  :is(p, li, td, blockquote) > span > button:has(svg),
+  :is(p, li, td, blockquote) a:has(svg)
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):hover {
+  color: var(--astra-ochre) !important;
+  background: color-mix(in srgb, var(--astra-ochre) 18%, var(--astra-bg-2)) !important;
+  border-color: color-mix(in srgb, var(--astra-ochre) 62%, transparent) !important;
+}
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
+  a[href^="file:"],
+  a[href^="customization:"],
+  a[href^="sidecar:"],
+  a[href^="conversation:"],
+  :is(p, li, td, blockquote) > button:has(svg),
+  :is(p, li, td, blockquote) > span > button:has(svg),
+  :is(p, li, td, blockquote) a:has(svg)
+) svg {
+  color: currentColor !important;
+  opacity: 0.9 !important;
+}
 
 html[data-astra-engine="on"] .markdown-body h1,
 html[data-astra-engine="on"] .markdown-body h2 {

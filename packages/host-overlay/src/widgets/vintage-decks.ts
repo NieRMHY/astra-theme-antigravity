@@ -1294,11 +1294,21 @@ function mountCommandDeck(
     shadow.getElementById('deck-host-btn')?.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
+      const btnEl = e.currentTarget as HTMLElement | null;
+      if (btnEl) {
+        const rect = btnEl.getBoundingClientRect();
+        document.documentElement.style.setProperty('--astra-host-anchor-top', `${Math.round(rect.bottom + 4)}px`);
+        document.documentElement.style.setProperty('--astra-host-anchor-left', `${Math.round(rect.left)}px`);
+        document.documentElement.style.setProperty('--astra-host-anchor-right', 'auto');
+      }
       const dock = document.querySelector('[data-astra-module="archive-host-dock"]');
       const target = dock?.querySelector<HTMLElement>(
         ':is(button, a, [role="button"]):not([data-astra-module="parked-native"])'
       ) || null;
-      proxyNativeClick(target, callbacks.onKeyClick);
+      if (target) {
+        callbacks.onKeyClick();
+        triggerInteractive(target);
+      }
     });
     shadow.getElementById('deck-settings-btn')?.addEventListener('click', (e) => {
       e.preventDefault();
