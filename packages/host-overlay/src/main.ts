@@ -714,6 +714,7 @@ class AdAstraRuntime {
     let pointerY = 0;
     let prevStageMx = 0;
     let prevStageMy = 0;
+    let lastMouseUpdateTs = 0;
     signal.addEventListener('abort', () => window.cancelAnimationFrame(mouseRaf), { once: true });
     window.addEventListener('mousemove', (event) => {
       pointerX = event.clientX;
@@ -721,16 +722,19 @@ class AdAstraRuntime {
       if (mouseRaf) return;
       mouseRaf = window.requestAnimationFrame(() => {
         mouseRaf = 0;
+        const now = performance.now();
+        if (now - lastMouseUpdateTs < 40) return;
         const root = document.documentElement;
         if (this.booting || root.dataset.astraEngine !== 'on' || root.dataset.astraMotion !== 'on' ||
             root.dataset.astraPower === 'low' || root.classList.contains('adastra-interacting') ||
             reducedMotion.matches) return;
+        lastMouseUpdateTs = now;
         const nx = pointerX / Math.max(1, window.innerWidth) - 0.5;
         const ny = pointerY / Math.max(1, window.innerHeight) - 0.5;
         this.canvasFx.setMouseOffset(nx, ny);
         const mx = Math.max(-1, Math.min(1, nx * 2));
         const my = Math.max(-1, Math.min(1, ny * 2));
-        if (Math.abs(mx - prevStageMx) < 0.008 && Math.abs(my - prevStageMy) < 0.008) return;
+        if (Math.abs(mx - prevStageMx) < 0.018 && Math.abs(my - prevStageMy) < 0.018) return;
         const stage = document.getElementById('adastra-stage-layer');
         if (!stage) return;
         prevStageMx = mx;
@@ -742,8 +746,12 @@ class AdAstraRuntime {
 
     // Inertial scrolling continues after wheel/touch input ends. Yield the
     // decorative canvas without changing root styles or delaying host input.
-    document.addEventListener('scroll', () => this.canvasFx.pauseFor(120),
+    document.addEventListener('scroll', () => this.canvasFx.pauseFor(260),
       { passive: true, capture: true, signal });
+
+    const initiallyFocused = typeof document.hasFocus === 'function' ? document.hasFocus() : true;
+    document.documentElement.classList.toggle('adastra-unfocused', !initiallyFocused);
+    this.canvasFx.setWindowFocused(initiallyFocused);
 
     window.addEventListener(
       'focus',

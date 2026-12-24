@@ -121,8 +121,8 @@ html[data-astra-engine="on"] [data-astra-module="topbar-pill-left"] {
   border: 1px solid var(--astra-topbar-pill-border) !important;
   border-radius: var(--astra-topbar-pill-radius, 999px) !important;
   box-shadow: var(--astra-topbar-pill-shadow) !important;
-  backdrop-filter: blur(8px) saturate(1.12) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(1.12) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   height: 32px !important;
   min-height: 32px !important;
   max-height: 32px !important;
@@ -174,8 +174,8 @@ html[data-astra-engine="on"] [data-astra-top-action="1"] {
   border: 1px solid var(--astra-topbar-pill-border) !important;
   border-radius: var(--astra-topbar-pill-radius, 999px) !important;
   box-shadow: var(--astra-topbar-pill-shadow) !important;
-  backdrop-filter: blur(8px) saturate(1.12) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(1.12) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   height: 30px !important;
   min-height: 30px !important;
   max-height: 30px !important;

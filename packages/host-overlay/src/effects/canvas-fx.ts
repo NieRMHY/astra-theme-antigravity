@@ -8,9 +8,9 @@ export function isPrefersReducedMotion(): boolean {
   }
 }
 
-const IDLE_SLEEP_MS = 16000;
-const AMBIENT_FRAME_MS = 75;
-const ACTIVE_FRAME_MS = 33; // ~30fps cap for cool GPU/CPU budget
+const IDLE_SLEEP_MS = 6000;
+const AMBIENT_FRAME_MS = 100;
+const ACTIVE_FRAME_MS = 50; // ~20fps cap for smooth host UI budget
 
 interface PresetShaderPalette {
   bg: [number, number, number];
@@ -226,7 +226,10 @@ export class CanvasFxController {
   private resizeTimerId = 0;
   private running = false;
   private sleeping = false;
-  private windowFocused = true;
+  private windowFocused =
+    typeof document !== 'undefined' && typeof document.hasFocus === 'function'
+      ? document.hasFocus()
+      : true;
   private lowPowerStatic = false;
   private lastActivityTs = performance.now();
   private pauseUntilTs = 0;
@@ -398,6 +401,7 @@ export class CanvasFxController {
     this.running = true;
     this.lowPowerStatic = isStaticMode;
     this.sleeping = false;
+    this.windowFocused = typeof document.hasFocus === 'function' ? document.hasFocus() : this.windowFocused;
     this.lastActivityTs = performance.now();
     this.resize();
     this.renderOnce(preset, true);
@@ -410,11 +414,14 @@ export class CanvasFxController {
 
   private resize(): void {
     if (!this.canvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, this.gl ? 1.25 : 1.5);
     const w = Math.max(320, window.innerWidth || 1280);
     const h = Math.max(240, window.innerHeight || 800);
-    const pw = Math.floor(w * dpr);
-    const ph = Math.floor(h * dpr);
+    const baseDpr = Math.min(window.devicePixelRatio || 1, this.gl ? 1.25 : 1.0);
+    // Cap decorative 2D backing pixel area (~750k px, ~0.6x on 1080p) to keep per-frame IPC light.
+    const areaScale = this.ctx2d ? Math.min(1, Math.sqrt(750_000 / Math.max(1, w * h))) : 1;
+    const scale = Math.max(0.5, baseDpr * areaScale);
+    const pw = Math.floor(w * scale);
+    const ph = Math.floor(h * scale);
     if (this.canvas.width !== pw || this.canvas.height !== ph) {
       this.canvas.width = pw;
       this.canvas.height = ph;
@@ -422,7 +429,7 @@ export class CanvasFxController {
       this.canvas.style.height = `${h}px`;
     }
     if (this.ctx2d) {
-      this.ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.ctx2d.setTransform(scale, 0, 0, scale, 0, 0);
     }
   }
 
@@ -434,7 +441,7 @@ export class CanvasFxController {
       antialias: false,
       depth: false,
       stencil: false,
-      powerPreference: 'low-power',
+      powerPreference: 'high-performance',
       preserveDrawingBuffer: false,
     });
     if (!gl) return;
