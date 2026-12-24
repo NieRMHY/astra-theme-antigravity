@@ -404,6 +404,105 @@ function findMenuItemForLabel(targetLabel: string): HTMLElement | null {
   return null;
 }
 
+const HOST_PICKER_META_RX = /\b(host|environment|machine|ssh|computer)\b|主机|环境|设备|此电脑/i;
+const HOST_PICKER_TEXT_RX = /^(this\s+computer|remote|ssh\s+host|此电脑|本机|远程)$/i;
+const HOST_PICKER_EXCLUDE_RX = /\b(workspace|folder|project|branch|worktree|checkout|model|mode|turbo|fast|plan|attach|send|mic|voice)\b|工作区|文件夹|项目|分支|模型|模式|发送/i;
+
+function pickHostTriggerFromContainer(container: HTMLElement): HTMLElement | null {
+  const buttons = container.querySelectorAll<HTMLElement>('button, [role="button"]');
+  let leftmost: HTMLElement | null = null;
+  let minX = Infinity;
+
+  for (let i = 0; i < buttons.length; i += 1) {
+    const btn = buttons[i];
+    if (btn.closest('.surface-composer-card, .agy-composer-footer, [role="menu"], [role="dialog"]')) {
+      continue;
+    }
+    const rect = btn.getBoundingClientRect();
+    if (rect.width < 20 || rect.height < 14) continue;
+    const text = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+    const meta = `${btn.getAttribute('aria-label') || ''} ${btn.getAttribute('title') || ''} ${btn.getAttribute('data-testid') || ''}`;
+    if (HOST_PICKER_META_RX.test(meta) || HOST_PICKER_TEXT_RX.test(text)) {
+      return btn;
+    }
+    if (HOST_PICKER_EXCLUDE_RX.test(meta)) continue;
+    if (rect.left < minX) {
+      minX = rect.left;
+      leftmost = btn;
+    }
+  }
+  return leftmost;
+}
+
+function findNewChatHostPicker(): HTMLElement | null {
+  const composer = document.querySelector<HTMLElement>('.surface-composer');
+  if (!composer) return null;
+
+  // Priority 1: Native New-Conversation Top Scope Toolbar inside .surface-composer
+  // (contains "This computer ▾" / "MF-X1Pro ▾" alongside the workspace picker)
+  const scopeToolbar = composer.querySelector<HTMLElement>('[data-testid="input-box-bottom-toolbar"]');
+  if (scopeToolbar) {
+    const hit = pickHostTriggerFromContainer(scopeToolbar);
+    if (hit) return hit;
+  }
+
+  // Priority 2: Any button inside .surface-composer positioned strictly above .surface-composer-card
+  const card = composer.querySelector<HTMLElement>('.surface-composer-card');
+  if (card) {
+    const cardTop = card.getBoundingClientRect().top;
+    const buttons = composer.querySelectorAll<HTMLElement>('button, [role="button"]');
+    let leftmost: HTMLElement | null = null;
+    let minX = Infinity;
+    for (let i = 0; i < buttons.length; i += 1) {
+      const btn = buttons[i];
+      if (btn.closest('.surface-composer-card, .agy-composer-footer, [role="menu"], [role="dialog"]')) {
+        continue;
+      }
+      const rect = btn.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 14 || rect.bottom > cardTop + 8) continue;
+      const text = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+      const meta = `${btn.getAttribute('aria-label') || ''} ${btn.getAttribute('title') || ''} ${btn.getAttribute('data-testid') || ''}`;
+      if (HOST_PICKER_META_RX.test(meta) || HOST_PICKER_TEXT_RX.test(text)) {
+        return btn;
+      }
+      if (HOST_PICKER_EXCLUDE_RX.test(meta)) continue;
+      if (rect.left < minX) {
+        minX = rect.left;
+        leftmost = btn;
+      }
+    }
+    if (leftmost) return leftmost;
+  }
+
+  return null;
+}
+
+function openLocalHostSwitcher(onKeyClick: () => void): void {
+  const existing = findNewChatHostPicker();
+  if (existing) {
+    onKeyClick();
+    triggerInteractive(existing);
+    return;
+  }
+  const newChatBtn = queryFirst(HOST_SELECTORS.newChatButton);
+  if (!newChatBtn) return;
+  rememberActiveConversation();
+  onKeyClick();
+  newChatBtn.click();
+  const deadline = Date.now() + 900;
+  const poll = () => {
+    const picker = findNewChatHostPicker();
+    if (picker) {
+      window.setTimeout(() => triggerInteractive(picker), 35);
+      return;
+    }
+    if (Date.now() < deadline) {
+      window.setTimeout(poll, 45);
+    }
+  };
+  window.setTimeout(poll, 70);
+}
+
 function tryOpenInSidePane(
   targetLabel: string,
   onKeyClick: () => void,
@@ -1308,7 +1407,9 @@ function mountCommandDeck(
       if (target) {
         callbacks.onKeyClick();
         triggerInteractive(target);
+        return;
       }
+      openLocalHostSwitcher(callbacks.onKeyClick);
     });
     shadow.getElementById('deck-settings-btn')?.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1498,19 +1599,25 @@ function mountCommandDeck(
   const hostDockBtn = document.querySelector<HTMLElement>(
     '[data-astra-module="archive-host-dock"] :is(button, a, [role="button"]):not([data-astra-module="parked-native"])'
   );
+  const canSwitchLocalHost = Boolean(hostDockBtn || queryFirst(HOST_SELECTORS.newChatButton));
   const rawHostText = (hostDockBtn?.textContent || hostDockBtn?.getAttribute('aria-label') || '')
     .replace(/\s+/g, ' ')
     .trim();
-  const nextHostLabel = rawHostText ? (rawHostText.length > 16 ? rawHostText.slice(0, 15) + '…' : rawHostText) : '返回本机';
-  const nextHostState = hostDockBtn ? `1:${nextHostLabel}` : '0';
+  const nextHostLabel = hostDockBtn
+    ? (rawHostText ? (rawHostText.length > 16 ? rawHostText.slice(0, 15) + '…' : rawHostText) : '返回本机')
+    : '本机 / SSH';
+  const nextHostState = canSwitchLocalHost ? `${hostDockBtn ? 'ssh' : 'local'}:${nextHostLabel}` : '0';
   if (nextHostState !== lastDeckHostState) {
     lastDeckHostState = nextHostState;
     const hostBtnEl = shadow.getElementById('deck-host-btn');
     const hostLblEl = shadow.getElementById('deck-host-label');
     if (hostBtnEl) {
-      if (hostDockBtn) {
+      if (canSwitchLocalHost) {
         hostBtnEl.removeAttribute('hidden');
-        hostBtnEl.setAttribute('title', rawHostText || '切换主机 / 返回本地窗口');
+        hostBtnEl.setAttribute(
+          'title',
+          hostDockBtn ? (rawHostText || '切换主机 / 返回本地窗口') : '快速切换本机 / 远程 SSH 主机'
+        );
         if (hostLblEl) hostLblEl.textContent = nextHostLabel;
       } else {
         hostBtnEl.setAttribute('hidden', '');
