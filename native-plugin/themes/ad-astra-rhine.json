@@ -1,0 +1,62 @@
+{
+  "id": "ad-astra-rhine",
+  "label": "Ad Astra · Survey",
+  "mode": "light",
+  "seeds": {
+    "background": "#f2ecdf",
+    "foreground": "#1e1c1a",
+    "primary": "#b84710",
+    "primaryForeground": "#faf6ec",
+    "codeForeground": "#9e3e0b",
+    "sidebar": "#e4dbc9",
+    "card": "#faf6ec",
+    "homeGlow": "#e0641e26",
+    "border": "#c2b69fd9",
+    "cardBorder": "#d1c6b2d9",
+    "link": "#9e3e0b",
+    "success": "#5c6828",
+    "warning": "#9c510a",
+    "error": "#b52d1d",
+    "sidebarStrong": "#d9ceb8",
+    "cardStrong": "#fffdf7",
+    "borderStrong": "#8f816ae6",
+    "cardBorderStrong": "#9c8e76e6"
+  },
+  "syntax": {
+    "comment": "#696157",
+    "punctuation": "#544d45",
+    "property": "#9e3e0b",
+    "deleted": "#b52d1d",
+    "inserted": "#5c6828",
+    "tag": "#b84710",
+    "constant": "#8c4608",
+    "number": "#8c4608",
+    "string": "#6b5418",
+    "attrName": "#9e3e0b",
+    "builtin": "#8c4608",
+    "operator": "#3d3833",
+    "variable": "#1e1c1a",
+    "attrValue": "#6b5418",
+    "keyword": "#b84710",
+    "function": "#9e3e0b",
+    "className": "#783109",
+    "regex": "#b52d1d"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/survey-light-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/survey-light-chat.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/survey-light-col.svg",
+      "rendering": "auto",
+      "opacity": 0.9
+    }
+  }
+}

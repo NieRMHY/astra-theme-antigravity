@@ -1,0 +1,62 @@
+{
+  "id": "ad-astra-starfield",
+  "label": "Ad Astra · Orbital",
+  "mode": "dark",
+  "seeds": {
+    "background": "#111317",
+    "foreground": "#f4f2ea",
+    "primary": "#c43b32",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#7ec5ba",
+    "sidebar": "#0d0f13",
+    "card": "#1b1f26",
+    "homeGlow": "#7ec5ba28",
+    "border": "#2a2f3acc",
+    "cardBorder": "#343b48cc",
+    "link": "#7ec5ba",
+    "success": "#7ec5ba",
+    "warning": "#ebb04c",
+    "error": "#f0685e",
+    "sidebarStrong": "#090b0e",
+    "cardStrong": "#1f242d",
+    "borderStrong": "#4a5366e6",
+    "cardBorderStrong": "#5a657ae6"
+  },
+  "syntax": {
+    "comment": "#8c95a6",
+    "punctuation": "#a8aeb8",
+    "property": "#7ec5ba",
+    "deleted": "#f0685e",
+    "inserted": "#7ec5ba",
+    "tag": "#e86a61",
+    "constant": "#ebb04c",
+    "number": "#ebb04c",
+    "string": "#9fd4c8",
+    "attrName": "#ebb04c",
+    "builtin": "#7ec5ba",
+    "operator": "#c4cad4",
+    "variable": "#f4f2ea",
+    "attrValue": "#9fd4c8",
+    "keyword": "#f0685e",
+    "function": "#ebb04c",
+    "className": "#f2ca7e",
+    "regex": "#e88a68"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/orbital-dark-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/orbital-dark-chat.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/orbital-dark-col.svg",
+      "rendering": "auto",
+      "opacity": 0.9
+    }
+  }
+}

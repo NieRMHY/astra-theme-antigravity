@@ -1,0 +1,62 @@
+{
+  "id": "ad-astra-stasis",
+  "label": "Ad Astra · Survey",
+  "mode": "dark",
+  "seeds": {
+    "background": "#161615",
+    "foreground": "#f2ece0",
+    "primary": "#eb7626",
+    "primaryForeground": "#121211",
+    "codeForeground": "#f4a853",
+    "sidebar": "#121211",
+    "card": "#262422",
+    "homeGlow": "#eb762626",
+    "border": "#383530d9",
+    "cardBorder": "#45403ad9",
+    "link": "#f4a853",
+    "success": "#c7b26b",
+    "warning": "#f4a853",
+    "error": "#f06d4f",
+    "sidebarStrong": "#0c0c0b",
+    "cardStrong": "#2c2926",
+    "borderStrong": "#665e54e6",
+    "cardBorderStrong": "#756c60e6"
+  },
+  "syntax": {
+    "comment": "#948d82",
+    "punctuation": "#ada69a",
+    "property": "#f4a853",
+    "deleted": "#f06d4f",
+    "inserted": "#d9c27a",
+    "tag": "#eb7626",
+    "constant": "#ffab6b",
+    "number": "#ffab6b",
+    "string": "#e3c083",
+    "attrName": "#f4a853",
+    "builtin": "#f4a853",
+    "operator": "#cfc7ba",
+    "variable": "#f2ece0",
+    "attrValue": "#e3c083",
+    "keyword": "#f2843a",
+    "function": "#f4a853",
+    "className": "#ffd099",
+    "regex": "#eb7626"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/survey-dark-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/survey-dark-chat.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/survey-dark-col.svg",
+      "rendering": "auto",
+      "opacity": 0.9
+    }
+  }
+}
