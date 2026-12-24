@@ -257,6 +257,221 @@ function proxyNativeClick(target: HTMLElement | null, onKeyClick: () => void): v
   }
 }
 
+const SIDE_PANE_PREFER_RX = /antigravity-codex-monitor|codex\s*monitor/i;
+
+function isSidePanePreferredItem(label: string): boolean {
+  return SIDE_PANE_PREFER_RX.test(label);
+}
+
+function triggerInteractive(el: HTMLElement): void {
+  const rect = el.getBoundingClientRect();
+  const cx = Math.round(rect.left + rect.width / 2);
+  const cy = Math.round(rect.top + rect.height / 2);
+  try {
+    if (typeof PointerEvent !== 'undefined') {
+      el.dispatchEvent(
+        new PointerEvent('pointerdown', {
+          bubbles: true,
+          cancelable: true,
+          button: 0,
+          buttons: 1,
+          clientX: cx,
+          clientY: cy,
+          pointerType: 'mouse',
+        })
+      );
+    }
+    el.dispatchEvent(
+      new MouseEvent('mousedown', {
+        bubbles: true,
+        cancelable: true,
+        button: 0,
+        buttons: 1,
+        clientX: cx,
+        clientY: cy,
+      })
+    );
+    if (typeof PointerEvent !== 'undefined') {
+      el.dispatchEvent(
+        new PointerEvent('pointerup', {
+          bubbles: true,
+          cancelable: true,
+          button: 0,
+          clientX: cx,
+          clientY: cy,
+          pointerType: 'mouse',
+        })
+      );
+    }
+    el.dispatchEvent(
+      new MouseEvent('mouseup', {
+        bubbles: true,
+        cancelable: true,
+        button: 0,
+        clientX: cx,
+        clientY: cy,
+      })
+    );
+    el.click();
+  } catch {
+    el.click();
+  }
+}
+
+function matchesLabel(text: string | null | undefined, targetLabel: string): boolean {
+  const norm = (text || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const want = targetLabel.replace(/\s+/g, ' ').trim().toLowerCase();
+  if (!norm || !want) return false;
+  return norm.includes(want) || (SIDE_PANE_PREFER_RX.test(want) && SIDE_PANE_PREFER_RX.test(norm));
+}
+
+function findExistingAuxTab(targetLabel: string): HTMLElement | null {
+  const tabs = document.querySelectorAll<HTMLElement>(
+    '.agy-aux-tab, [data-astra-module="aux-bay"] [role="tab"]'
+  );
+  for (let i = 0; i < tabs.length; i += 1) {
+    const tab = tabs[i];
+    if (matchesLabel(tab.textContent || tab.getAttribute('aria-label'), targetLabel)) {
+      return tab;
+    }
+  }
+  return null;
+}
+
+function findAuxAddButton(): HTMLElement | null {
+  const auxBay = document.querySelector<HTMLElement>('[data-astra-module="aux-bay"]');
+  const firstTab = document.querySelector<HTMLElement>('.agy-aux-tab');
+  const scope = auxBay || firstTab?.parentElement?.parentElement || null;
+  if (!scope) return null;
+
+  const scopeTop = scope.getBoundingClientRect().top;
+  const buttons = scope.querySelectorAll<HTMLElement>('button, [role="button"]');
+  let rightmostFallback: HTMLElement | null = null;
+  let rightmostX = -1;
+
+  for (let i = 0; i < buttons.length; i += 1) {
+    const btn = buttons[i];
+    if (btn.closest('.agy-aux-tab')) continue;
+    const rect = btn.getBoundingClientRect();
+    if (rect.width < 12 || rect.height < 12 || rect.top > scopeTop + 56) continue;
+    const meta = `${btn.getAttribute('aria-label') || ''} ${btn.getAttribute('title') || ''} ${btn.getAttribute('data-testid') || ''} ${btn.textContent || ''}`.trim();
+    if (/close|关闭|maximize|minimize|最大化|最小化|collapse|收起/i.test(meta)) continue;
+    if (
+      btn.getAttribute('aria-haspopup') === 'menu' ||
+      /\b(add|new|open|more|plugin|extension|panel|tab)\b|\+|添加|打开|新建|插件/i.test(meta)
+    ) {
+      return btn;
+    }
+    if (rect.width <= 44 && rect.height <= 40 && rect.right > rightmostX) {
+      rightmostX = rect.right;
+      rightmostFallback = btn;
+    }
+  }
+  return rightmostFallback;
+}
+
+function findSidePaneToggleButton(): HTMLElement | null {
+  const winW = window.innerWidth || 1280;
+  const buttons = document.querySelectorAll<HTMLElement>('button, [role="button"]');
+  for (let i = 0; i < buttons.length; i += 1) {
+    const btn = buttons[i];
+    if (btn.hasAttribute('data-astra-win-btn')) continue;
+    if (btn.closest('[data-astra-module="parked-native"], [data-astra-module="archive-drive"]')) continue;
+    const rect = btn.getBoundingClientRect();
+    if (rect.width < 14 || rect.height < 14 || rect.top > 72 || rect.right < winW * 0.5) continue;
+    const meta = `${btn.getAttribute('aria-label') || ''} ${btn.getAttribute('title') || ''} ${btn.getAttribute('data-testid') || ''}`;
+    if (/minimize|maximize|close|sidebar|最小化|最大化|关闭|左侧/i.test(meta)) continue;
+    if (/side\s*pane|aux|right\s*panel|artifacts|toggle.*pan|open.*pan|panel|pane|侧栏|侧边栏|右侧|面板|扩展/i.test(meta)) {
+      return btn;
+    }
+  }
+  return null;
+}
+
+function findMenuItemForLabel(targetLabel: string): HTMLElement | null {
+  const items = document.querySelectorAll<HTMLElement>(
+    '[role="menuitem"], [role="menuitemcheckbox"], [role="option"], [data-radix-collection-item]'
+  );
+  for (let i = 0; i < items.length; i += 1) {
+    const el = items[i];
+    if (el.closest('[data-astra-module="parked-native"]')) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) continue;
+    if (matchesLabel(el.textContent || el.getAttribute('aria-label'), targetLabel)) {
+      return el;
+    }
+  }
+  return null;
+}
+
+function tryOpenInSidePane(
+  targetLabel: string,
+  onKeyClick: () => void,
+  fallbackFullPage: () => void
+): void {
+  const existing = findExistingAuxTab(targetLabel);
+  if (existing) {
+    onKeyClick();
+    existing.click();
+    return;
+  }
+
+  const pickFromAddMenu = (addBtn: HTMLElement): void => {
+    onKeyClick();
+    triggerInteractive(addBtn);
+    const deadline = Date.now() + 520;
+    const pollMenu = () => {
+      const menuItem = findMenuItemForLabel(targetLabel);
+      if (menuItem) {
+        triggerInteractive(menuItem);
+        return;
+      }
+      if (Date.now() < deadline) {
+        window.setTimeout(pollMenu, 40);
+        return;
+      }
+      // Close menu cleanly if opened without a matching item, then fall back
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      fallbackFullPage();
+    };
+    window.setTimeout(pollMenu, 45);
+  };
+
+  const addBtn = findAuxAddButton();
+  if (addBtn) {
+    pickFromAddMenu(addBtn);
+    return;
+  }
+
+  const toggleBtn = findSidePaneToggleButton();
+  if (toggleBtn && document.querySelector('.surface-composer')) {
+    onKeyClick();
+    toggleBtn.click();
+    const deadline = Date.now() + 520;
+    const pollAux = () => {
+      const tab = findExistingAuxTab(targetLabel);
+      if (tab) {
+        tab.click();
+        return;
+      }
+      const nextAddBtn = findAuxAddButton();
+      if (nextAddBtn) {
+        pickFromAddMenu(nextAddBtn);
+        return;
+      }
+      if (Date.now() < deadline) {
+        window.setTimeout(pollAux, 50);
+        return;
+      }
+      fallbackFullPage();
+    };
+    window.setTimeout(pollAux, 65);
+    return;
+  }
+
+  fallbackFullPage();
+}
+
 function isElementEnabledButton(btn: HTMLElement): boolean {
   if ((btn as HTMLButtonElement).disabled) return false;
   if (btn.getAttribute('aria-disabled') === 'true') return false;
@@ -1330,7 +1545,10 @@ function mountCommandDeck(
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'keycap' + (item.isActive ? ' active' : '');
-    btn.title = item.label;
+    const preferSidePane = isSidePanePreferredItem(item.label);
+    btn.title = preferSidePane
+      ? `${item.label}（单击右侧栏打开 · Shift+单击全屏）`
+      : item.label;
     btn.setAttribute('draggable', 'false');
 
     const fnSpan = document.createElement('span');
@@ -1357,14 +1575,7 @@ function mountCommandDeck(
     txtSpan.textContent = item.label;
     btn.appendChild(txtSpan);
 
-    btn.addEventListener('click', (e) => {
-      if (Date.now() < suppressRailClickUntil) {
-        e?.preventDefault?.();
-        e?.stopPropagation?.();
-        return;
-      }
-      e.preventDefault();
-      e.stopPropagation();
+    const openFullPage = () => {
       rememberActiveConversation();
       subviewEntered = true;
       let liveTarget: HTMLElement | null = item.el;
@@ -1388,6 +1599,21 @@ function mountCommandDeck(
       }
       callbacks.onViewSwitch?.('subview');
       proxyNativeClick(liveTarget, callbacks.onKeyClick);
+    };
+
+    btn.addEventListener('click', (e) => {
+      if (Date.now() < suppressRailClickUntil) {
+        e?.preventDefault?.();
+        e?.stopPropagation?.();
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      if (preferSidePane && !e.shiftKey) {
+        tryOpenInSidePane(item.label, callbacks.onKeyClick, openFullPage);
+        return;
+      }
+      openFullPage();
     });
 
     rail.appendChild(btn);
