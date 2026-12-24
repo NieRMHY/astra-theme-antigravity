@@ -7,8 +7,13 @@
  *  - NEVER alter Monaco syntax token colors (.monaco-editor *) or Git Diff semantic greens/reds
  */
 
-html[data-astra-engine="on"] [data-radix-popper-content-wrapper] {
+html[data-astra-engine="on"] [data-radix-popper-content-wrapper],
+html[data-astra-engine="on"] .animate-overview-panel,
+html[data-astra-engine="on"] [data-testid="context-menu-popup"],
+html[data-astra-engine="on"] [data-testid="context-menu-submenu-popup"],
+html[data-astra-engine="on"] .agy-overlay[data-hover-card-popup] {
   z-index: 99999 !important;
+  transition-property: opacity, background-color, border-color, color !important;
 }
 
 /* Open Popovers, Dropdown Menus, Listboxes, Tooltips & Command Palettes */

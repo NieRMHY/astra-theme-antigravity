@@ -389,6 +389,12 @@ function findAuxAddButton(): HTMLElement | null {
 }
 
 function findSidePaneToggleButton(): HTMLElement | null {
+  const explicit = document.querySelector<HTMLElement>('[data-testid="toggle-overview-panel"]');
+  if (explicit) {
+    const r = explicit.getBoundingClientRect();
+    if (r.width >= 12 && r.height >= 12) return explicit;
+  }
+
   const winW = window.innerWidth || 1280;
   const minBtn = document.querySelector<HTMLElement>('[data-astra-win-btn="minimize"]');
   const minLeft = minBtn ? minBtn.getBoundingClientRect().left : winW - 120;
@@ -405,7 +411,7 @@ function findSidePaneToggleButton(): HTMLElement | null {
     if (rect.width < 14 || rect.height < 14 || rect.top > 64 || rect.right < winW * 0.55) continue;
     const meta = `${btn.getAttribute('aria-label') || ''} ${btn.getAttribute('title') || ''} ${btn.getAttribute('data-testid') || ''}`;
     if (/minimize|maximize|close|left\s*sidebar|primary\s*sidebar|navigation|focus|zen|fullscreen|最小化|最大化|关闭|左侧|全屏|专注/i.test(meta)) continue;
-    if (/side\s*pane|right\s*side|secondary|aux|artifact|toggle.*pan|open.*pan|panel|pane|drawer|review|侧栏|右侧|面板|扩展/i.test(meta)) {
+    if (/side\s*pane|right\s*side|secondary|aux|overview|artifact|toggle.*pan|open.*pan|panel|pane|drawer|review|侧栏|右侧|面板|扩展/i.test(meta)) {
       return btn;
     }
     // Geometric fallback: rightmost small icon button sitting in the top-right titlebar just left of window Minimize
@@ -419,20 +425,88 @@ function findSidePaneToggleButton(): HTMLElement | null {
   return rightmostBesideWinControls;
 }
 
+const POPUP_MENU_SCOPE_SELECTOR = [
+  '[role="menu"]',
+  '[data-radix-menu-content]',
+  '[data-radix-popper-content-wrapper]',
+  '[data-testid="context-menu-popup"]',
+  '[data-testid="context-menu-submenu-popup"]',
+  '[data-testid="overview-panel"]',
+  '.animate-overview-panel',
+  '.agy-overlay',
+].join(', ');
+
 function findMenuItemForLabel(targetLabel: string): HTMLElement | null {
-  const items = document.querySelectorAll<HTMLElement>(
-    '[role="menuitem"], [role="menuitemcheckbox"], [role="option"], [data-radix-collection-item]'
+  const candidates = document.querySelectorAll<HTMLElement>(
+    `[role="menuitem"], [role="menuitemcheckbox"], [role="option"], [data-radix-collection-item], :is(${POPUP_MENU_SCOPE_SELECTOR}) :is(button, a, [role="button"], li, div)`
   );
-  for (let i = 0; i < items.length; i += 1) {
-    const el = items[i];
-    if (el.closest('[data-astra-module="parked-native"]')) continue;
+  let best: HTMLElement | null = null;
+  let bestHeight = Infinity;
+
+  for (let i = 0; i < candidates.length; i += 1) {
+    const el = candidates[i];
+    if (el.closest('[data-astra-module="parked-native"], [data-astra-module="archive-drive"], #adastra-command-deck-host')) {
+      continue;
+    }
+    if (el.closest('[data-state="closed"]')) continue;
     const rect = el.getBoundingClientRect();
-    if (rect.width < 10 || rect.height < 10) continue;
-    if (matchesLabel(el.textContent || el.getAttribute('aria-label'), targetLabel)) {
-      return el;
+    if (rect.width < 32 || rect.height < 14 || rect.height > 64) continue;
+    const text = (el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+    if (!text || text.length > 80) continue;
+    if (!matchesLabel(text, targetLabel)) continue;
+    // Prefer the innermost clickable row rather than an outer menu wrapper
+    if (rect.height < bestHeight || (rect.height === bestHeight && best && best.contains(el))) {
+      bestHeight = rect.height;
+      best = el;
     }
   }
-  return null;
+  return best;
+}
+
+const PLUGINS_SUBMENU_RX = /^(plugins|extensions|插件|扩展)$/i;
+
+function findPluginsSubmenuTrigger(): HTMLElement | null {
+  const candidates = document.querySelectorAll<HTMLElement>(
+    `:is(${POPUP_MENU_SCOPE_SELECTOR}) :is([role="menuitem"], [data-radix-collection-item], button, [role="button"], li, div)`
+  );
+  let best: HTMLElement | null = null;
+  let bestHeight = Infinity;
+
+  for (let i = 0; i < candidates.length; i += 1) {
+    const el = candidates[i];
+    if (el.closest('[data-astra-module="parked-native"], [data-astra-module="archive-drive"], #adastra-command-deck-host')) {
+      continue;
+    }
+    if (el.closest('[data-state="closed"]')) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 48 || rect.height < 16 || rect.height > 56) continue;
+    const text = (el.textContent || '').replace(/[>›▸▶]/g, '').replace(/\s+/g, ' ').trim();
+    if (!PLUGINS_SUBMENU_RX.test(text)) continue;
+    if (rect.height < bestHeight || (rect.height === bestHeight && best && best.contains(el))) {
+      bestHeight = rect.height;
+      best = el;
+    }
+  }
+  return best;
+}
+
+function hoverToOpenSubmenu(el: HTMLElement): void {
+  const rect = el.getBoundingClientRect();
+  const cx = Math.round(rect.left + rect.width / 2);
+  const cy = Math.round(rect.top + rect.height / 2);
+  try {
+    if (typeof PointerEvent !== 'undefined') {
+      el.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, cancelable: true, clientX: cx, clientY: cy, pointerType: 'mouse' }));
+      el.dispatchEvent(new PointerEvent('pointerenter', { bubbles: false, cancelable: false, clientX: cx, clientY: cy, pointerType: 'mouse' }));
+      el.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, cancelable: true, clientX: cx, clientY: cy, pointerType: 'mouse' }));
+    }
+    el.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true, clientX: cx, clientY: cy }));
+    el.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false, cancelable: false, clientX: cx, clientY: cy }));
+    el.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, cancelable: true, clientX: cx, clientY: cy }));
+    el.focus?.();
+  } catch {
+    // Ignore synthetic event errors
+  }
 }
 
 const HOST_PICKER_META_RX = /\b(host|environment|machine|ssh|computer)\b|主机|环境|设备|此电脑/i;
@@ -542,57 +616,115 @@ function openInSidePaneOnly(targetLabel: string, onKeyClick: () => void): void {
     return;
   }
 
-  const pickFromAddMenu = (addBtn: HTMLElement): void => {
-    triggerInteractive(addBtn);
-    const deadline = Date.now() + 820;
-    const pollMenu = () => {
+  // Shared menu/submenu navigator: finds targetLabel directly OR opens "Plugins >" submenu and clicks targetLabel
+  const pollMenuAndPick = (timeoutMs = 1100): void => {
+    const deadline = Date.now() + timeoutMs;
+    let submenuHoveredAt = 0;
+    let submenuClickedFallback = false;
+
+    const step = () => {
+      const tab = findExistingAuxTab(targetLabel);
+      if (tab) {
+        tab.click();
+        return;
+      }
       const menuItem = findMenuItemForLabel(targetLabel);
       if (menuItem) {
         triggerInteractive(menuItem);
         return;
       }
+      const pluginsTrigger = findPluginsSubmenuTrigger();
+      if (pluginsTrigger) {
+        const now = Date.now();
+        if (!submenuHoveredAt) {
+          submenuHoveredAt = now;
+          hoverToOpenSubmenu(pluginsTrigger);
+        } else if (!submenuClickedFallback && now - submenuHoveredAt >= 180) {
+          submenuClickedFallback = true;
+          hoverToOpenSubmenu(pluginsTrigger);
+          triggerInteractive(pluginsTrigger);
+          pluginsTrigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+        }
+      }
       if (Date.now() < deadline) {
-        window.setTimeout(pollMenu, 45);
+        window.setTimeout(step, 45);
         return;
       }
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     };
-    window.setTimeout(pollMenu, 50);
+    window.setTimeout(step, 50);
   };
+
+  // If Overview / Plugins menu is already open, pick directly without toggling it closed
+  const visibleItem = findMenuItemForLabel(targetLabel);
+  if (visibleItem) {
+    onKeyClick();
+    triggerInteractive(visibleItem);
+    return;
+  }
+  if (findPluginsSubmenuTrigger()) {
+    onKeyClick();
+    pollMenuAndPick(900);
+    return;
+  }
 
   const addBtn = findAuxAddButton();
   if (addBtn) {
     onKeyClick();
-    pickFromAddMenu(addBtn);
+    triggerInteractive(addBtn);
+    pollMenuAndPick(1100);
     return;
   }
 
-  const openPaneAndPick = () => {
+  const openOverviewAndPick = () => {
     const toggleBtn = findSidePaneToggleButton();
     if (!toggleBtn) return;
     triggerInteractive(toggleBtn);
-    const deadline = Date.now() + 920;
+    const deadline = Date.now() + 1200;
+    let addTriggered = false;
+    let submenuHoveredAt = 0;
+    let submenuClickedFallback = false;
+
     const pollAux = () => {
       const tab = findExistingAuxTab(targetLabel);
       if (tab) {
         tab.click();
         return;
       }
-      const nextAddBtn = findAuxAddButton();
-      if (nextAddBtn) {
-        pickFromAddMenu(nextAddBtn);
+      const menuItem = findMenuItemForLabel(targetLabel);
+      if (menuItem) {
+        triggerInteractive(menuItem);
         return;
       }
+      const pluginsTrigger = findPluginsSubmenuTrigger();
+      if (pluginsTrigger) {
+        const now = Date.now();
+        if (!submenuHoveredAt) {
+          submenuHoveredAt = now;
+          hoverToOpenSubmenu(pluginsTrigger);
+        } else if (!submenuClickedFallback && now - submenuHoveredAt >= 180) {
+          submenuClickedFallback = true;
+          hoverToOpenSubmenu(pluginsTrigger);
+          triggerInteractive(pluginsTrigger);
+          pluginsTrigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+        }
+      } else if (!addTriggered) {
+        const nextAddBtn = findAuxAddButton();
+        if (nextAddBtn) {
+          addTriggered = true;
+          triggerInteractive(nextAddBtn);
+        }
+      }
       if (Date.now() < deadline) {
-        window.setTimeout(pollAux, 55);
+        window.setTimeout(pollAux, 50);
       }
     };
-    window.setTimeout(pollAux, 80);
+    window.setTimeout(pollAux, 75);
   };
 
   onKeyClick();
   if (document.querySelector('.surface-composer')) {
-    openPaneAndPick();
+    openOverviewAndPick();
     return;
   }
 
@@ -610,10 +742,11 @@ function openInSidePaneOnly(targetLabel: string, onKeyClick: () => void): void {
         }
         const liveAdd = findAuxAddButton();
         if (liveAdd) {
-          pickFromAddMenu(liveAdd);
+          triggerInteractive(liveAdd);
+          pollMenuAndPick(1100);
           return;
         }
-        openPaneAndPick();
+        openOverviewAndPick();
         return;
       }
       if (Date.now() < deadline) {

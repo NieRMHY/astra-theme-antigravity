@@ -1401,7 +1401,11 @@ function resolveSplitAndColumns(nav: HTMLElement): {
   return { split, navCol, mainCol };
 }
 
+const NON_PANE_POPUP_SELECTOR =
+  '.animate-overview-panel, .agy-overlay, [role="menu"], [role="dialog"], [role="listbox"], [data-radix-popper-content-wrapper], [data-hover-card-popup], [data-testid="context-menu-popup"], [data-testid="context-menu-submenu-popup"], [data-testid="overview-panel"]';
+
 function isSafeCrtCandidate(el: HTMLElement): boolean {
+  if (el.matches(NON_PANE_POPUP_SELECTOR) || el.closest(NON_PANE_POPUP_SELECTOR)) return false;
   const style = window.getComputedStyle(el);
   if (style.display === 'contents' || style.display === 'none') return false;
   if (style.position === 'absolute' || style.position === 'fixed') return false;
@@ -1554,6 +1558,12 @@ function findRightSiblingAuxCandidate(
       continue;
     }
     if (breadcrumb && (child === breadcrumb || child.contains(breadcrumb))) {
+      continue;
+    }
+    if (
+      child.querySelector('.animate-overview-panel, [data-testid="overview-panel"], [data-testid="context-menu-popup"]') &&
+      !child.querySelector('.agy-aux-tab, iframe, webview, [data-testid="aux-pane"], .agy-aux-pane')
+    ) {
       continue;
     }
     const r = child.getBoundingClientRect();
