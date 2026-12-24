@@ -253,9 +253,10 @@ html[data-astra-engine="on"] [data-testid="planner-response-text"] {
 }
 
 /* Clickable links & inline file/artifact/image references: zero background blocks, pure Rhine Teal ink + crisp underline (hover -> Solar Amber). */
-html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(p, li, td, blockquote) span:has(> :is(a, button, [role="button"], [role="link"], [class*="cursor-pointer"]):has(:is(svg, img, [class*="icon"]))):not(:has(pre, ul, ol, table, h1, h2, h3, p)) {
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(p, li, td, blockquote) :is(span, div):has(:is(a, button, [role="button"], [role="link"], [class*="cursor-pointer"], span[class*="inline-flex"]):has(:is(svg, img, [class*="icon"]))):not(:has(pre, ul, ol, table, h1, h2, h3, p)) {
   background: transparent !important;
   background-color: transparent !important;
+  background-image: none !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -267,6 +268,8 @@ html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-t
   :is(p, li, td, blockquote) :is(button, [role="button"], [role="link"], [tabindex="0"], [class*="cursor-pointer"]):has(:is(svg, img, [class*="icon"])):not(:has(pre, ul, ol, table, h1, h2, h3, p)),
   :is(p, li, td, blockquote) span[class*="inline-flex"]:has(:is(svg, img)):not(.katex):not(.katex *):not(:has(pre, ul, ol, table, h1, h2, h3, p))
 ):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 3px !important;
@@ -274,10 +277,11 @@ html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-t
   margin: 0 1px !important;
   background: transparent !important;
   background-color: transparent !important;
+  background-image: none !important;
   box-shadow: none !important;
   border: none !important;
   border-radius: 0 !important;
-  border-bottom: 1px dashed color-mix(in srgb, var(--astra-teal) 70%, transparent) !important;
+  border-bottom: 1px dashed color-mix(in srgb, var(--astra-teal) 72%, transparent) !important;
   color: var(--astra-teal) !important;
   text-decoration: none !important;
   font-weight: 500 !important;
@@ -303,20 +307,6 @@ html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-t
   color: var(--astra-ochre) !important;
   border-bottom-style: solid !important;
   border-bottom-color: var(--astra-ochre) !important;
-}
-/* Strip any nested native grey-pill backgrounds inside clickable file chips while keeping file-type icon colors intact */
-html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
-  a[href],
-  :is(p, li, td, blockquote) a,
-  :is(p, li, td, blockquote) :is(button, [role="button"], [role="link"], [tabindex="0"], [class*="cursor-pointer"]):has(:is(svg, img, [class*="icon"])):not(:has(pre, ul, ol, table, h1, h2, h3, p)),
-  :is(p, li, td, blockquote) span[class*="inline-flex"]:has(:is(svg, img)):not(.katex):not(.katex *):not(:has(pre, ul, ol, table, h1, h2, h3, p))
-):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) :is(span, code, div) {
-  color: inherit !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
 }
 
 /* Editorial Markdown Hierarchy across .markdown-body / [data-quotable="true"] / [data-testid="planner-response-text"] */
@@ -465,6 +455,56 @@ html[data-astra-engine="on"][data-astra-dark="1"] :is(.markdown-body, [data-quot
 
 html[data-astra-engine="on"][data-astra-dark="1"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) th {
   color: var(--astra-ink-2) !important;
+}
+
+/* Final cascade pass: strip every nested/pseudo grey-pill fill inside clickable file/url chips (wins over code/button defaults) */
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
+  a[href],
+  :is(p, li, td, blockquote) a,
+  :is(p, li, td, blockquote) :is(button, [role="button"], [role="link"], [tabindex="0"], [class*="cursor-pointer"]):has(:is(svg, img, [class*="icon"])):not(:has(pre, ul, ol, table, h1, h2, h3, p)),
+  :is(p, li, td, blockquote) span[class*="inline-flex"]:has(:is(svg, img)):not(.katex):not(.katex *):not(:has(pre, ul, ol, table, h1, h2, h3, p))
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"])::before,
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
+  a[href],
+  :is(p, li, td, blockquote) a,
+  :is(p, li, td, blockquote) :is(button, [role="button"], [role="link"], [tabindex="0"], [class*="cursor-pointer"]):has(:is(svg, img, [class*="icon"])):not(:has(pre, ul, ol, table, h1, h2, h3, p)),
+  :is(p, li, td, blockquote) span[class*="inline-flex"]:has(:is(svg, img)):not(.katex):not(.katex *):not(:has(pre, ul, ol, table, h1, h2, h3, p))
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"])::after,
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
+  a[href],
+  :is(p, li, td, blockquote) a,
+  :is(p, li, td, blockquote) :is(button, [role="button"], [role="link"], [tabindex="0"], [class*="cursor-pointer"]):has(:is(svg, img, [class*="icon"])):not(:has(pre, ul, ol, table, h1, h2, h3, p)),
+  :is(p, li, td, blockquote) span[class*="inline-flex"]:has(:is(svg, img)):not(.katex):not(.katex *):not(:has(pre, ul, ol, table, h1, h2, h3, p))
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) *,
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
+  a[href],
+  :is(p, li, td, blockquote) a,
+  :is(p, li, td, blockquote) :is(button, [role="button"], [role="link"], [tabindex="0"], [class*="cursor-pointer"]):has(:is(svg, img, [class*="icon"])):not(:has(pre, ul, ol, table, h1, h2, h3, p)),
+  :is(p, li, td, blockquote) span[class*="inline-flex"]:has(:is(svg, img)):not(.katex):not(.katex *):not(:has(pre, ul, ol, table, h1, h2, h3, p))
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) *::before,
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
+  a[href],
+  :is(p, li, td, blockquote) a,
+  :is(p, li, td, blockquote) :is(button, [role="button"], [role="link"], [tabindex="0"], [class*="cursor-pointer"]):has(:is(svg, img, [class*="icon"])):not(:has(pre, ul, ol, table, h1, h2, h3, p)),
+  :is(p, li, td, blockquote) span[class*="inline-flex"]:has(:is(svg, img)):not(.katex):not(.katex *):not(:has(pre, ul, ol, table, h1, h2, h3, p))
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) *::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html[data-astra-engine="on"] :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(
+  a[href],
+  :is(p, li, td, blockquote) a,
+  :is(p, li, td, blockquote) :is(button, [role="button"], [role="link"], [tabindex="0"], [class*="cursor-pointer"]):has(:is(svg, img, [class*="icon"])):not(:has(pre, ul, ol, table, h1, h2, h3, p)),
+  :is(p, li, td, blockquote) span[class*="inline-flex"]:has(:is(svg, img)):not(.katex):not(.katex *):not(:has(pre, ul, ol, table, h1, h2, h3, p))
+):not(.bg-primary):not(.text-primary-foreground):not([data-astra-login-btn]):not([aria-label*="Copy"]):not([aria-label*="复制"]) *:not(svg):not(svg *):not(img) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  color: inherit !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
 }
 
 /* Cover a native scroll fade even before the next host mutation batch. */
