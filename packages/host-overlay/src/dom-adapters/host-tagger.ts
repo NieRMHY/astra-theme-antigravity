@@ -36,6 +36,7 @@ interface CachedNavTags {
   childCount: number;
   firstChild: Element | null;
   lastChild: Element | null;
+  footerBtnCount: number;
   hasPluginsSection: boolean;
   tags: Array<{ el: HTMLElement; tag: string }>;
 }
@@ -1633,12 +1634,16 @@ function collectNavChildTags(nav: HTMLElement, desiredModules: Map<HTMLElement, 
 
   const firstChild = children[0] || null;
   const lastChild = children[children.length - 1] || null;
+  const footerBtnCount = lastChild
+    ? lastChild.querySelectorAll('button, a, [role="button"]').length
+    : 0;
   const cached = navChildTagCache.get(nav);
   if (
     cached &&
     cached.childCount === children.length &&
     cached.firstChild === firstChild &&
     cached.lastChild === lastChild &&
+    cached.footerBtnCount === footerBtnCount &&
     cached.tags.length > 0 &&
     (cached.hasPluginsSection || !findSidebarPluginsSection(nav)) &&
     cached.tags.every((t) => t.el.isConnected && t.el.getAttribute(MODULE_ATTR) === t.tag)
@@ -1699,14 +1704,36 @@ function collectNavChildTags(nav: HTMLElement, desiredModules: Map<HTMLElement, 
     }
 
     if (hasSettings) {
-      pushTag(child, 'parked-native');
-      const prev = children[i - 1];
-      if (
-        prev &&
-        !prev.querySelector('button, a, [data-testid="conversation-list-sidebar"]') &&
-        (prev.getAttribute(MODULE_ATTR) === 'parked-spacer' || prev.getBoundingClientRect().height <= 4)
-      ) {
-        pushTag(prev, 'parked-spacer');
+      const interactive = Array.from(child.querySelectorAll<HTMLElement>('button, a, [role="button"]'));
+      const settingsBtns = interactive.filter((el) => isSettingsElement(el));
+      const nonSettingsBtns = interactive.filter(
+        (el) => !isSettingsElement(el) && !settingsBtns.some((s) => s.contains(el) || el.contains(s))
+      );
+      if (nonSettingsBtns.length === 0) {
+        pushTag(child, 'parked-native');
+        const prev = children[i - 1];
+        if (
+          prev &&
+          !prev.querySelector('button, a, [data-testid="conversation-list-sidebar"]') &&
+          (prev.getAttribute(MODULE_ATTR) === 'parked-spacer' || prev.getBoundingClientRect().height <= 4)
+        ) {
+          pushTag(prev, 'parked-spacer');
+        }
+      } else {
+        // SSH / Remote window: keep the host-return/switcher button on-screen in a styled Rhine Lab dock,
+        // and park ONLY the native Settings button off-screen so top-deck Settings proxy still works.
+        pushTag(child, 'archive-host-dock');
+        for (let s = 0; s < settingsBtns.length; s += 1) {
+          let parkEl: HTMLElement = settingsBtns[s];
+          while (
+            parkEl.parentElement &&
+            parkEl.parentElement !== child &&
+            !nonSettingsBtns.some((nb) => parkEl.parentElement!.contains(nb))
+          ) {
+            parkEl = parkEl.parentElement;
+          }
+          pushTag(parkEl, 'parked-native');
+        }
       }
       continue;
     }
@@ -1743,10 +1770,26 @@ function collectNavChildTags(nav: HTMLElement, desiredModules: Map<HTMLElement, 
     }
   }
 
+  // Also style any standalone bottom SSH / host-return footer container that lives outside the Settings wrapper
+  let seenArchiveBody = false;
+  for (let i = 0; i < children.length; i += 1) {
+    const c = children[i];
+    if (desiredModules.get(c) === 'archive-list-body') {
+      seenArchiveBody = true;
+      continue;
+    }
+    if (!seenArchiveBody || desiredModules.has(c)) continue;
+    const footerBtns = c.querySelectorAll('button, a, [role="button"]');
+    if (footerBtns.length > 0 && footerBtns.length <= 3) {
+      pushTag(c, 'archive-host-dock');
+    }
+  }
+
   navChildTagCache.set(nav, {
     childCount: children.length,
     firstChild,
     lastChild,
+    footerBtnCount,
     hasPluginsSection: Boolean(pluginsSection),
     tags: resolvedTags,
   });

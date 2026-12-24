@@ -31,6 +31,7 @@ let lastLoginHudPhaseText = '';
 let lastDeckStreamState = '';
 let lastDeckPhaseText = '';
 let lastDeckBackState = '';
+let lastDeckHostState = '';
 let subviewEntered = false;
 let wasInHostSubview = false;
 let lastConvEl: HTMLElement | null = null;
@@ -942,6 +943,21 @@ function mountCommandDeck(
           font-family: 'IBM Plex Mono', 'Noto Sans SC', monospace;
           font-size: 11px;
         }
+        .util-btn.host-link {
+          border-bottom-color: var(--deck-teal, #74b8ae);
+          font-family: 'IBM Plex Mono', 'Noto Sans SC', monospace;
+          font-size: 11px;
+        }
+        .util-btn.host-link[hidden] {
+          display: none !important;
+        }
+        .host-link-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: var(--deck-teal, #74b8ae);
+          flex-shrink: 0;
+        }
         .util-btn.settings {
           border-bottom-color: var(--deck-teal, #74b8ae);
         }
@@ -1027,6 +1043,10 @@ function mountCommandDeck(
           <button type="button" class="util-btn polarity" id="deck-polarity-btn" title="一键切换深浅模式 (Alt+Shift+T)">
             <span id="deck-polarity-label">☾ 深色</span>
           </button>
+          <button type="button" class="util-btn host-link" id="deck-host-btn" title="切换主机 / 返回本地窗口" hidden>
+            <span class="host-link-dot" aria-hidden="true"></span>
+            <span id="deck-host-label">本机</span>
+          </button>
           <button type="button" class="util-btn settings" id="deck-settings-btn" title="打开 Antigravity 设置">
             <span>⚙ 设置</span>
           </button>
@@ -1055,6 +1075,15 @@ function mountCommandDeck(
       } else {
         callbacks.onCyclePhase();
       }
+    });
+    shadow.getElementById('deck-host-btn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const dock = document.querySelector('[data-astra-module="archive-host-dock"]');
+      const target = dock?.querySelector<HTMLElement>(
+        ':is(button, a, [role="button"]):not([data-astra-module="parked-native"])'
+      ) || null;
+      proxyNativeClick(target, callbacks.onKeyClick);
     });
     shadow.getElementById('deck-settings-btn')?.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1212,6 +1241,7 @@ function mountCommandDeck(
     lastDeckStreamState = '';
     lastDeckPhaseText = '';
     lastDeckBackState = '';
+    lastDeckHostState = '';
   } else {
     shadow = host.shadowRoot!;
   }
@@ -1237,6 +1267,29 @@ function mountCommandDeck(
     const polarityLabel = shadow.getElementById('deck-polarity-label');
     if (polarityLabel) {
       polarityLabel.textContent = preset.polarity === 'dark' ? '☀ 浅色' : '☾ 深色';
+    }
+  }
+
+  const hostDockBtn = document.querySelector<HTMLElement>(
+    '[data-astra-module="archive-host-dock"] :is(button, a, [role="button"]):not([data-astra-module="parked-native"])'
+  );
+  const rawHostText = (hostDockBtn?.textContent || hostDockBtn?.getAttribute('aria-label') || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const nextHostLabel = rawHostText ? (rawHostText.length > 16 ? rawHostText.slice(0, 15) + '…' : rawHostText) : '返回本机';
+  const nextHostState = hostDockBtn ? `1:${nextHostLabel}` : '0';
+  if (nextHostState !== lastDeckHostState) {
+    lastDeckHostState = nextHostState;
+    const hostBtnEl = shadow.getElementById('deck-host-btn');
+    const hostLblEl = shadow.getElementById('deck-host-label');
+    if (hostBtnEl) {
+      if (hostDockBtn) {
+        hostBtnEl.removeAttribute('hidden');
+        hostBtnEl.setAttribute('title', rawHostText || '切换主机 / 返回本地窗口');
+        if (hostLblEl) hostLblEl.textContent = nextHostLabel;
+      } else {
+        hostBtnEl.setAttribute('hidden', '');
+      }
     }
   }
 
