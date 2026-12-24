@@ -27,6 +27,39 @@ Google Antigravity Desktop · 2.40.x / 2.41.x
 
 </div>
 
+> [!NOTE]
+> **项目出处说明**：本仓库基于原作者 [@Apollyonin](https://github.com/Apollyonin) 的开源项目 [Apollyonin/astra-theme-antigravity](https://github.com/Apollyonin/astra-theme-antigravity)（MIT License，基线 `v1.3.2`）独立拉取并做二次开发与定制维护，后续视上游进展按需合并更新。原项目版权与致谢归原作者所有，详见 [LICENSE](./LICENSE)。
+
+## 本仓库特色定制（相对上游 v1.3.2）
+
+面向 **「主窗孤星座舱风 × 右侧栏终末地 Dark Carbon Monitor」** 双主题协同与双机 SSH 开发场景，本仓库的 `main` 分支（及 `native-theme` 分支）做了以下定制：
+
+1. **右上角统一设备/SSH 快速切换开关**：修复原版隐藏左下角 SSH 主机返回按钮的问题，将其统一收口到顶部指令甲板右上角并隐藏左下角重复按钮——SSH 远端窗口显示 `• SSH: <Host>`，Windows 本机窗口显示 `• 本机 / SSH`（在任意对话或子页均可一键直达主机切换菜单）。
+2. **顶栏 `antigravity-codex-monitor` 强制右侧栏打开**：点击顶部功能键栏中的 `antigravity-codex-monitor` 严格在右侧辅助栏打开/聚焦（不再误跳全屏，全屏展开完全交由侧栏内部按钮控制）；同时精简右侧栏顶栏冗余彩条与内边距，避免与右侧终末地风 Monitor 面板视觉打架。
+3. **对话区清爽 4 层 Markdown 视觉层次**：补齐对新版 `[data-quotable="true"]` 与 `[data-testid="planner-response-text"]` 容器的全量覆盖——
+   - **可点击链接与文件/产物引用**（网页 URL、`.md` / `.css` / `.py` 等）：彻底去除自带灰白方块，改为纯**莱茵青绿字色 + 细虚下划线**（悬停变琥珀金实线），一眼区分“可左键直开”；
+   - **非交互行内代码**（`` `code` ``）：去掉碎块边框，采用**无边框暖琥珀字色 + 极淡底纹**，长段技术回复流畅不割裂；
+   - **结构层级**：`h1`/`h2`/`h3` 左色轨与底线、纯白高对比加粗重点、青绿/琥珀列表标号。
+4. **中文默认首选鸿蒙黑体（`HarmonyOS Sans SC`）**：将 `HarmonyOS Sans SC` 设为全套 UI、对话正文及顶栏 Shadow DOM 控件的中文默认首选项（未安装时优雅回退思源黑体/微软雅黑），并在 Ad Astra Studio 字体配置中同步新增该选项。
+5. **零注入原生主题分支（`native-theme`）**：独立提供不修改 `app.asar` 的官方 Theme Plugin（`native-plugin/`，含 6 套孤星相位色板与 18 张纯 SVG 轨道壁纸）。
+
+### Windows 端快速同步与客户端升级后恢复
+
+```powershell
+# 日常更新（仅改样式/脚本，无需重改 app.asar）：
+git pull
+npm run sync:overlay     # 仅更新外置 overlay；如同时改动 Studio 面板改用 npm run sync:all
+# 执行后在 Antigravity 窗口按 Ctrl+Shift+P -> Reload Window 即可生效
+
+# Antigravity 客户端官方升级覆盖 app.asar 后恢复：
+git pull
+npm run sync:overlay
+python packages\deployer\patch_asar.py --apply
+# 务必手动彻底退出客户端后，用平时带 --remote-debugging-port=0 参数的快捷方式重启（避免影响 agy-capsule）
+```
+
+---
+
 > **安装前请留意**　Ad Astra 是独立社区项目，与 Google 或《明日方舟》官方无隶属关系。Studio 启动时会尝试修改本地 `app.asar`。请先保存工作，了解下方的[还原步骤](#快速安装)。
 
 ## 核心特性
