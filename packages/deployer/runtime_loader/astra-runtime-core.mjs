@@ -33,7 +33,7 @@ const LATIN_FONTS = new Set([
   'saira', 'tektur', 'bruno-ace', 'audiowide', 'jetbrains-mono', 'inter', 'segoe-ui', 'system', 'custom',
 ]);
 const CJK_FONTS = new Set([
-  'noto-sans-sc', 'glow-sans-sc', 'microsoft-yahei', 'pingfang-sc', 'sarasa-gothic', 'lxgw-wenkai',
+  'harmonyos-sans-sc', 'noto-sans-sc', 'glow-sans-sc', 'microsoft-yahei', 'pingfang-sc', 'sarasa-gothic', 'lxgw-wenkai',
   'noto-serif-sc', 'system', 'custom',
 ]);
 const HEADING_FONTS = new Set(['saira', 'tektur', 'astra-hud', 'bruno-ace', 'audiowide']);
