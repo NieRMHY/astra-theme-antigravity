@@ -804,7 +804,7 @@ function mountLaunchPod(preset: PhasePreset, callbacks: VintageDecksCallbacks): 
       <style>
         :host {
           display: block;
-          font-family: 'Space Grotesk', 'Archivo', 'Noto Sans SC', 'Microsoft YaHei UI', sans-serif;
+          font-family: 'Space Grotesk', 'Archivo', 'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei UI', sans-serif;
           -webkit-app-region: no-drag;
           user-select: none;
         }
@@ -890,7 +890,7 @@ function mountLaunchPod(preset: PhasePreset, callbacks: VintageDecksCallbacks): 
           border-bottom: 3px solid var(--deck-accent, #b93a32);
           background: var(--deck-launch-bg, var(--deck-chrome, #16181c));
           color: var(--deck-chrome-ink, #f4f2ea);
-          font-family: 'Archivo', 'Noto Sans SC', 'Microsoft YaHei UI', sans-serif;
+          font-family: 'Archivo', 'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei UI', sans-serif;
           font-size: 12px;
           font-weight: 700;
           display: inline-flex;
@@ -1026,7 +1026,7 @@ function mountCommandDeck(
       <style>
         :host {
           display: block;
-          font-family: 'Space Grotesk', 'Archivo', 'Noto Sans SC', 'Microsoft YaHei UI', sans-serif;
+          font-family: 'Space Grotesk', 'Archivo', 'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei UI', sans-serif;
           -webkit-app-region: no-drag;
           user-select: none;
         }
@@ -1140,7 +1140,7 @@ function mountCommandDeck(
           border-bottom: 2.5px solid var(--deck-line, #c6c1b3);
           background: var(--deck-elev, #faf9f3);
           color: var(--deck-ink, #181a1f);
-          font-family: 'Archivo', 'Noto Sans SC', 'Microsoft YaHei UI', sans-serif;
+          font-family: 'Archivo', 'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei UI', sans-serif;
           font-size: 12px;
           font-weight: 600;
           white-space: nowrap;
@@ -1307,12 +1307,12 @@ function mountCommandDeck(
         }
         .util-btn.polarity {
           border-bottom-color: var(--deck-accent, #b93a32);
-          font-family: 'IBM Plex Mono', 'Noto Sans SC', monospace;
+          font-family: 'IBM Plex Mono', 'HarmonyOS Sans SC', 'Noto Sans SC', monospace;
           font-size: 11px;
         }
         .util-btn.host-link {
           border-bottom-color: var(--deck-teal, #74b8ae);
-          font-family: 'IBM Plex Mono', 'Noto Sans SC', monospace;
+          font-family: 'IBM Plex Mono', 'HarmonyOS Sans SC', 'Noto Sans SC', monospace;
           font-size: 11px;
         }
         .util-btn.host-link[hidden] {
@@ -1830,7 +1830,7 @@ export function syncLoginHud(
       <style>
         :host {
           display: block;
-          font-family: 'Space Grotesk', 'Archivo', 'Noto Sans SC', 'Microsoft YaHei UI', sans-serif;
+          font-family: 'Space Grotesk', 'Archivo', 'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei UI', sans-serif;
           -webkit-app-region: no-drag;
           user-select: none;
         }
@@ -1922,7 +1922,7 @@ export function syncLoginHud(
         }
         .hud-btn.polarity {
           border-bottom-color: var(--deck-accent, #b93a32);
-          font-family: 'IBM Plex Mono', 'Noto Sans SC', monospace;
+          font-family: 'IBM Plex Mono', 'HarmonyOS Sans SC', 'Noto Sans SC', monospace;
           font-size: 10.5px;
         }
         .hud-btn.bypass {

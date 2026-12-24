@@ -128,7 +128,7 @@ export function mountOrUpdateTopbarBadge(
           border: 1px solid var(--badge-line, #d1cdc0);
           background: var(--badge-elev, #faf9f3);
           color: var(--badge-ink, #181a1f);
-          font-family: 'Space Grotesk', 'Bahnschrift', 'Noto Sans SC', sans-serif;
+          font-family: 'Space Grotesk', 'Bahnschrift', 'HarmonyOS Sans SC', 'Noto Sans SC', sans-serif;
           font-size: 10.5px;
           font-weight: 700;
           letter-spacing: 0.08em;

@@ -18,7 +18,7 @@ function buildDockCompatCss(preset: PhasePreset): string {
     `[data-testid="prism-dock-ctrl-cornerStyle"],[data-prism-control="cornerStyle"],[data-field-id="cornerStyle"]{display:none!important;}` +
     `:host,:host([data-theme="light"]),:host([data-theme="dark"]){` +
       `color-scheme:${preset.polarity} !important;` +
-      `--font-sans:'Space Grotesk','Noto Sans SC','PingFang SC',system-ui,sans-serif !important;` +
+      `--font-sans:'Space Grotesk','HarmonyOS Sans SC','Noto Sans SC','PingFang SC',system-ui,sans-serif !important;` +
       `--font-mono:'IBM Plex Mono','Cascadia Mono',ui-monospace,monospace !important;` +
       `--rail-bg:${p.side} !important;` +
       `--dock-bg:${p.bg} !important;` +

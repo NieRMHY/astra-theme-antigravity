@@ -22,6 +22,7 @@ export type LatinFontId =
   | 'custom';
 
 export type CjkFontId =
+  | 'harmonyos-sans-sc'
   | 'noto-sans-sc'
   | 'glow-sans-sc'
   | 'microsoft-yahei'
@@ -46,7 +47,7 @@ export interface TypographyConfig {
 
 export const DEFAULT_TYPOGRAPHY_CONFIG: TypographyConfig = {
   latinFont: 'jetbrains-mono',
-  cjkFont: 'noto-sans-sc',
+  cjkFont: 'harmonyos-sans-sc',
   headingFont: 'saira',
   hudBespoke: true,
   ceremonialSerif: true,
@@ -75,7 +76,8 @@ export const CJK_FONT_OPTIONS: ReadonlyArray<{
   labelZh: string;
   stack: string;
 }> = [
-  { id: 'noto-sans-sc', label: 'Noto Sans SC (Source Han)', labelZh: '思源黑体（Noto Sans SC）', stack: "'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI'" },
+  { id: 'harmonyos-sans-sc', label: 'HarmonyOS Sans SC (Recommended)', labelZh: '鸿蒙黑体（HarmonyOS Sans SC）', stack: "'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI'" },
+  { id: 'noto-sans-sc', label: 'Noto Sans SC (Source Han)', labelZh: '思源黑体（Noto Sans SC）', stack: "'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI'" },
   { id: 'glow-sans-sc', label: 'Glow Sans SC (Tight Counter)', labelZh: '未来荧黑（Glow Sans SC）', stack: "'Glow Sans SC', '未来荧黑', 'Noto Sans SC', 'Microsoft YaHei UI'" },
   { id: 'microsoft-yahei', label: 'Microsoft YaHei UI', labelZh: '微软雅黑 UI', stack: "'Microsoft YaHei UI', 'Microsoft YaHei'" },
   { id: 'pingfang-sc', label: 'PingFang SC', labelZh: '苹方（PingFang SC）', stack: "'PingFang SC', 'Hiragino Sans GB'" },
@@ -151,8 +153,8 @@ export function resolveTypographyStacks(typography?: Partial<TypographyConfig>) 
 
   const cjk =
     cjkId === 'custom'
-      ? customCjk || "'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI'"
-      : CJK_FONT_OPTIONS.find((x) => x.id === cjkId)?.stack || "'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI'";
+      ? customCjk || "'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI'"
+      : CJK_FONT_OPTIONS.find((x) => x.id === cjkId)?.stack || "'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI'";
 
   const heading =
     HEADING_FONT_OPTIONS.find((x) => x.id === headingId)?.stack || "'Saira Variable', 'Saira'";

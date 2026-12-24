@@ -518,7 +518,7 @@ function buildCapsuleCompatCss(
       `--border:${p.line} !important;` +
       `--dk-pop-shadow:${popShadow} !important;` +
     `}` +
-    `#deck-metrics-strip{font-family:var(--astra-font-ui,'Space Grotesk','Noto Sans SC',system-ui,sans-serif) !important;font-size:11px !important;line-height:18px !important;font-variant-numeric:tabular-nums !important;color:${p.ink} !important;}` +
+    `#deck-metrics-strip{font-family:var(--astra-font-ui,'Space Grotesk','HarmonyOS Sans SC','Noto Sans SC',system-ui,sans-serif) !important;font-size:11px !important;line-height:18px !important;font-variant-numeric:tabular-nums !important;color:${p.ink} !important;}` +
     `#deck-metrics-strip .dk-pill{border-radius:${radii.chip} !important;color:${p.ink} !important;line-height:18px !important;}` +
     `#deck-metrics-strip .dk-pill:hover{background:${p.sideHover} !important;color:${p.ink} !important;}` +
     `#deck-metrics-strip .dk-q-pair{gap:4px !important;}` +
@@ -612,7 +612,7 @@ function syncPulseNativeApi(
       api.setTheme({
         mode: preset.polarity,
         common: {
-          font: "'Space Grotesk', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif",
+          font: "'Space Grotesk', 'HarmonyOS Sans SC', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif",
           'font-mono': "'IBM Plex Mono', 'Cascadia Mono', ui-monospace, monospace",
         },
         dark: tokens,
