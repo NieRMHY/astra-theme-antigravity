@@ -8,17 +8,18 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: transparent;
-      --card: rgba(18, 23, 33, 0.72);
-      --card-2: rgba(28, 34, 46, 0.82);
-      --border: rgba(74, 88, 112, 0.56);
-      --ink: #f4f2ea;
-      --ink-2: #a8aeb8;
-      --ink-3: #7f8898;
-      --red: #d6493f;
-      --amber: #ebb04c;
-      --teal: #7ec5ba;
-      --tri: linear-gradient(90deg, #d6493f 0%, #d6493f 34%, #ebb04c 34%, #ebb04c 67%, #7ec5ba 67%, #7ec5ba 100%);
+      /* Prefix custom tokens with --aa-* so sidecar_sdk/preload.js theme-change (--card, --border, --background) can never overwrite our smoked translucent glass styling */
+      --aa-bg: transparent;
+      --aa-card: rgba(18, 23, 33, 0.72);
+      --aa-card-2: rgba(28, 34, 46, 0.80);
+      --aa-border: rgba(82, 98, 124, 0.56);
+      --aa-ink: #f4f2ea;
+      --aa-ink-2: #b4bcc9;
+      --aa-ink-3: #838d9f;
+      --aa-red: #d6493f;
+      --aa-amber: #ebb04c;
+      --aa-teal: #7ec5ba;
+      --aa-tri: linear-gradient(90deg, #d6493f 0%, #d6493f 34%, #ebb04c 34%, #ebb04c 67%, #7ec5ba 67%, #7ec5ba 100%);
     }
     * { box-sizing: border-box; }
     /* !important overrides sidecar_sdk/preload.js inline body.style.background = 'var(--background)' */
@@ -30,7 +31,7 @@
     body {
       margin: 0 !important;
       padding: 14px !important;
-      color: var(--ink) !important;
+      color: var(--aa-ink) !important;
       font-family: "HarmonyOS Sans SC", "Inter", "Segoe UI", system-ui, sans-serif !important;
       font-size: 13px;
       line-height: 1.5;
@@ -43,12 +44,12 @@
       gap: 12px;
     }
     .header {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--aa-card);
+      border: 1px solid var(--aa-border);
       border-radius: 10px;
       overflow: hidden;
     }
-    .tri { height: 3px; background: var(--tri); }
+    .tri { height: 3px; background: var(--aa-tri); }
     .header-inner {
       padding: 12px 14px;
       display: flex;
@@ -57,7 +58,7 @@
       gap: 10px;
     }
     .title { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
-    .sub { font-size: 11px; color: var(--ink-2); font-family: "JetBrains Mono", Consolas, monospace; margin-top: 2px; }
+    .sub { font-size: 11px; color: var(--aa-ink-2); font-family: "JetBrains Mono", Consolas, monospace; margin-top: 2px; }
     .badge {
       padding: 3px 9px;
       border-radius: 999px;
@@ -66,17 +67,17 @@
       font-family: "JetBrains Mono", Consolas, monospace;
       border: 1px solid rgba(126, 197, 186, 0.4);
       background: rgba(126, 197, 186, 0.12);
-      color: var(--teal);
+      color: var(--aa-teal);
       white-space: nowrap;
     }
     .badge.warn {
       border-color: rgba(235, 176, 76, 0.45);
       background: rgba(235, 176, 76, 0.12);
-      color: var(--amber);
+      color: var(--aa-amber);
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--aa-card);
+      border: 1px solid var(--aa-border);
       border-radius: 10px;
       padding: 12px 14px;
       display: flex;
@@ -88,27 +89,27 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--ink-2);
-      border-left: 3px solid var(--teal);
+      color: var(--aa-ink-2);
+      border-left: 3px solid var(--aa-teal);
       padding-left: 8px;
     }
     .row-group { display: flex; flex-direction: column; gap: 5px; }
-    .label { font-size: 12px; color: var(--ink-2); }
+    .label { font-size: 12px; color: var(--aa-ink-2); }
     .pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
       padding: 5px 10px;
       border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--ink-2);
+      border: 1px solid var(--aa-border);
+      background: var(--aa-card-2);
+      color: var(--aa-ink-2);
       font-size: 12px;
       cursor: pointer;
       font-family: inherit;
     }
-    .pill:hover { border-color: var(--teal); color: var(--ink); }
+    .pill:hover { border-color: var(--aa-teal); color: var(--aa-ink); }
     .pill.active {
-      background: rgba(126, 197, 186, 0.15);
-      border-color: var(--teal);
+      background: rgba(126, 197, 186, 0.16);
+      border-color: var(--aa-teal);
       color: #ffffff;
       font-weight: 600;
     }
@@ -122,53 +123,53 @@
       width: 100%;
       padding: 6px 9px;
       border-radius: 7px;
-      border: 1px solid var(--border);
-      background: #101319;
-      color: var(--ink);
+      border: 1px solid var(--aa-border);
+      background: rgba(12, 16, 22, 0.72);
+      color: var(--aa-ink);
       font-size: 12px;
       font-family: "JetBrains Mono", Consolas, monospace;
       outline: none;
     }
-    input[type="text"]:focus { border-color: var(--teal); }
+    input[type="text"]:focus { border-color: var(--aa-teal); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn {
       padding: 7px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--ink);
+      border: 1px solid var(--aa-border);
+      background: var(--aa-card-2);
+      color: var(--aa-ink);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
     }
-    .btn:hover { border-color: var(--amber); }
+    .btn:hover { border-color: var(--aa-amber); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn.primary {
-      background: var(--red);
-      border-color: var(--red);
+      background: var(--aa-red);
+      border-color: var(--aa-red);
       color: #ffffff;
     }
     .btn.primary:hover { filter: brightness(1.08); }
     .btn.teal {
       background: rgba(126, 197, 186, 0.14);
       border-color: rgba(126, 197, 186, 0.5);
-      color: var(--teal);
+      color: var(--aa-teal);
     }
     .log {
       font-family: "JetBrains Mono", Consolas, monospace;
       font-size: 11.5px;
-      color: var(--ink-2);
-      background: #0e1117;
-      border: 1px solid var(--border);
+      color: var(--aa-ink-2);
+      background: rgba(12, 16, 22, 0.72);
+      border: 1px solid var(--aa-border);
       border-radius: 7px;
       padding: 8px 10px;
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .log.ok { border-color: rgba(126, 197, 186, 0.45); color: var(--teal); }
+    .log.ok { border-color: rgba(126, 197, 186, 0.45); color: var(--aa-teal); }
     .log.err { border-color: rgba(214, 73, 63, 0.55); color: #ff8e84; }
-    .meta { font-size: 11px; color: var(--ink-3); font-family: "JetBrains Mono", Consolas, monospace; }
+    .meta { font-size: 11px; color: var(--aa-ink-3); font-family: "JetBrains Mono", Consolas, monospace; white-space: pre-wrap; }
   </style>
 </head>
 <body>
@@ -267,6 +268,7 @@
         <button class="btn primary" id="btnUpdateGithub">从 GitHub 一键更新</button>
         <button class="btn teal" id="btnUpdateLocal">本地仓库 git pull 并同步</button>
         <button class="btn" id="btnRefresh">刷新全部窗口</button>
+        <button class="btn" id="btnDiagnose">透底诊断</button>
         <button class="btn" id="btnRestart">重启插件服务</button>
       </div>
 
@@ -396,6 +398,7 @@
     const btnUpdateGithub = document.getElementById('btnUpdateGithub');
     const btnUpdateLocal = document.getElementById('btnUpdateLocal');
     const btnRefresh = document.getElementById('btnRefresh');
+    const btnDiagnose = document.getElementById('btnDiagnose');
     const btnRestart = document.getElementById('btnRestart');
 
     btnUpdateGithub.addEventListener('click', () => runUpdate('github'));
@@ -408,6 +411,28 @@
         setLog(`已刷新 ${res.applied} 个窗口的静态样式。`, 'ok');
       } catch (err) {
         setLog('刷新失败: ' + err.message, 'err');
+      }
+    });
+
+    btnDiagnose.addEventListener('click', async () => {
+      try {
+        const res = await api('/api/refresh');
+        renderStatus(res.status);
+        const selfHtmlBg = getComputedStyle(document.documentElement).backgroundColor;
+        const selfBodyBg = getComputedStyle(document.body).backgroundColor;
+        const selfScheme = getComputedStyle(document.documentElement).colorScheme;
+        const lines = [
+          `[Panel自身] html=${selfHtmlBg}, body=${selfBodyBg}, colorScheme=${selfScheme}, top==self:${window.top === window}`,
+          ...(res.status?.windows || []).map((w) => {
+            const list = Array.isArray(w.opaqueIframeAncestors) && w.opaqueIframeAncestors.length > 0
+              ? w.opaqueIframeAncestors.join(' -> ')
+              : '无不透明宿主层';
+            return `[${w.title}] frames=${w.frameCount ?? '?'} | ${list}`;
+          }),
+        ];
+        setLog(lines.join('\n'), 'ok');
+      } catch (err) {
+        setLog('诊断失败: ' + err.message, 'err');
       }
     });
 

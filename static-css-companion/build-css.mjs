@@ -532,25 +532,26 @@ body,
 .theme-dark,
 .theme-light,
 [data-theme] {
-  --background: var(--astra-bg) !important;
-  --content: var(--astra-bg) !important;
-  --shell: var(--astra-bg) !important;
-  --body-background: var(--astra-bg) !important;
-  --bg-canvas: var(--astra-bg) !important;
-  --bg-primary: var(--astra-bg) !important;
+  /* Make host canvas tokens transparent so ANY right-pane wrapper, empty tab, or SafeContentFrame reading var(--background/--content/--shell) reveals the continuous full-window orbital backdrop; html keeps solid --astra-bg floor behind body::before/::after. */
+  --background: transparent !important;
+  --content: transparent !important;
+  --shell: transparent !important;
+  --body-background: transparent !important;
+  --bg-canvas: transparent !important;
+  --bg-primary: transparent !important;
   --bg-secondary: var(--astra-bg-2) !important;
   --bg-surface: var(--astra-elev) !important;
-  --bg-app: var(--astra-bg) !important;
+  --bg-app: transparent !important;
   --bg-header: var(--astra-side) !important;
   --bg-titlebar: var(--astra-side) !important;
-  --color-background: var(--astra-bg) !important;
-  --color-bg: var(--astra-bg) !important;
-  --color-bg-primary: var(--astra-bg) !important;
+  --color-background: transparent !important;
+  --color-bg: transparent !important;
+  --color-bg-primary: transparent !important;
   --titlebar-bg: var(--astra-side) !important;
   --header-bg: var(--astra-side) !important;
-  --window-bg: var(--astra-bg) !important;
+  --window-bg: transparent !important;
   --surface: var(--astra-elev) !important;
-  --surface-primary: var(--astra-bg) !important;
+  --surface-primary: transparent !important;
   --surface-secondary: var(--astra-bg-2) !important;
   --sidebar: var(--astra-side) !important;
   --bg-sidebar: var(--astra-side) !important;
@@ -762,14 +763,39 @@ body[data-has-drawer-browser-hole="true"]::after {
   box-shadow: none !important;
 }
 
-/* Preserve crisp solid surfaces on dialogs, menus, popovers & aux pane */
+/* Preserve crisp solid surfaces on dialogs, menus, popovers, tooltips, editors & composer */
 [role="dialog"],
+[role="alertdialog"],
+dialog,
 [role="menu"],
 [role="listbox"],
+[role="tooltip"],
 [popover],
-[data-radix-menu-content] {
+[data-radix-menu-content],
+[data-radix-popper-content-wrapper] > *,
+[data-testid="model-selector-panel"],
+.agy-overlay {
+  --background: var(--astra-pop-bg) !important;
+  --content: var(--astra-pop-bg) !important;
+  --shell: var(--astra-pop-bg) !important;
+  --surface-primary: var(--astra-pop-bg) !important;
+  --color-background: var(--astra-pop-bg) !important;
   background-color: var(--astra-pop-bg) !important;
   border-color: var(--astra-side-border) !important;
+}
+
+.monaco-editor,
+.cm-editor,
+.xterm {
+  --background: var(--astra-terminal-bg) !important;
+  --content: var(--astra-terminal-bg) !important;
+  background-color: var(--astra-terminal-bg) !important;
+}
+
+.surface-composer,
+.surface-composer-card {
+  --background: var(--astra-elev) !important;
+  --content: var(--astra-elev) !important;
 }
 
 /* Left Sidebar: Colored translucent Lone Trail atmospheric wash over continuous full-window backdrop */

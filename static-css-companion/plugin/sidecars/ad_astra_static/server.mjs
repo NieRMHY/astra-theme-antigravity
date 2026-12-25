@@ -327,19 +327,30 @@ export function buildInjectScript(cssText, prefs) {
     el.textContent = ${JSON.stringify(cleanCss)};
 
     const opaqueIframeAncestors = [];
-    const sampleFrame = document.querySelector('iframe, webview');
-    if (sampleFrame && typeof getComputedStyle === 'function') {
-      let cur = sampleFrame;
-      for (let depth = 0; cur && cur !== document.body && depth < 12; depth += 1) {
-        const bg = getComputedStyle(cur).backgroundColor || '';
-        const nums = bg.match(/[\\d.]+/g);
-        const alpha = nums && nums.length >= 4 ? Number(nums[3]) : (nums && nums.length === 3 ? 1 : 0);
-        if (alpha > 0.35) {
-          const tid = cur.getAttribute('data-testid');
-          const cls = typeof cur.className === 'string' ? cur.className.trim().split(/\\s+/).slice(0, 3).join('.') : '';
-          opaqueIframeAncestors.push((cur.tagName || '').toLowerCase() + (tid ? '[data-testid=' + tid + ']' : '') + (cls ? '.' + cls : '') + '=' + bg);
+    const seen = new Set();
+    const frames = Array.from(document.querySelectorAll('iframe, webview'));
+    const probeEl = typeof document.elementFromPoint === 'function'
+      ? document.elementFromPoint(Math.max(10, window.innerWidth - 60), Math.max(80, Math.round(window.innerHeight / 2)))
+      : null;
+    const seeds = [...frames, ...(probeEl ? [probeEl] : [])];
+    if (typeof getComputedStyle === 'function') {
+      for (const seed of seeds) {
+        let cur = seed;
+        for (let depth = 0; cur && cur !== document.documentElement && depth < 40; depth += 1) {
+          if (!seen.has(cur)) {
+            seen.add(cur);
+            const cs = getComputedStyle(cur);
+            const bg = cs.backgroundColor || '';
+            const nums = bg.match(/[\\d.]+/g);
+            const alpha = nums && nums.length >= 4 ? Number(nums[3]) : (nums && nums.length === 3 ? 1 : 0);
+            if (alpha > 0.25) {
+              const tid = cur.getAttribute('data-testid');
+              const cls = typeof cur.className === 'string' ? cur.className.trim().split(/\\s+/).slice(0, 4).join('.') : '';
+              opaqueIframeAncestors.push((cur.tagName || '').toLowerCase() + (tid ? '[data-testid=' + tid + ']' : '') + (cls ? '.' + cls : '') + '=' + bg);
+            }
+          }
+          cur = cur.parentElement;
         }
-        cur = cur.parentElement;
       }
     }
 
@@ -353,7 +364,8 @@ export function buildInjectScript(cssText, prefs) {
       row: ${JSON.stringify(prefs.row)},
       replyRail: ${JSON.stringify(Boolean(prefs.replyRail))},
       title: document.title,
-      opaqueIframeAncestors,
+      frameCount: frames.length,
+      opaqueIframeAncestors: opaqueIframeAncestors.slice(0, 8),
     };
   } catch (err) {
     return { error: String(err) };
@@ -407,6 +419,7 @@ class StaticCssController {
         applied: Boolean(entry.lastResult?.applied),
         mode: entry.lastResult?.mode || null,
         contrast: entry.lastResult?.contrast || null,
+        frameCount: entry.lastResult?.frameCount ?? 0,
         opaqueIframeAncestors: Array.isArray(entry.lastResult?.opaqueIframeAncestors)
           ? entry.lastResult.opaqueIframeAncestors
           : [],

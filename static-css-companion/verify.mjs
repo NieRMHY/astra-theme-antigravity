@@ -56,6 +56,7 @@ for (const required of [
   'html[data-astra-contrast="strong"]',
   '--astra-grid-minor:',
   '--astra-grid-major:',
+  '--background: transparent !important;',
   '--astra-side-veil:',
   '--astra-side-tint-grad:',
   '--astra-side-divider:',
@@ -121,6 +122,8 @@ assert.equal(sidecar.ui_config?.views?.[0]?.entrypoint, 'SIDECAR_UI_ENTRYPOINT_A
 const panelHtml = fs.readFileSync(path.join(pluginRoot, 'sidecars', 'ad_astra_static', 'panel.html'), 'utf8');
 assert.equal(panelHtml.includes('/preload.js'), true);
 assert.equal(panelHtml.includes('background: transparent !important;'), true, 'panel.html must defeat sidecar_sdk/preload.js inline body background');
+assert.equal(panelHtml.includes('--aa-card:'), true, 'panel.html must namespace card tokens away from preload.js theme-change');
+assert.equal(panelHtml.includes('btnDiagnose'), true);
 assert.equal(panelHtml.includes('sidebarTintPills'), true);
 assert.equal(panelHtml.includes('/api/update'), true);
 assert.equal(panelHtml.includes('/api/restart'), true);
