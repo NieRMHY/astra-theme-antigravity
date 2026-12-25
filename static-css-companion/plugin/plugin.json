@@ -1,0 +1,8 @@
+{
+  "name": "ad-astra-static",
+  "displayName": "Ad Astra · 孤星纯静态主题",
+  "version": "1.0.0",
+  "description": "零修改 app.asar、零动画、零页面 JS 运行时的《明日方舟：孤星》纯静态 UI 主题插件（含高对比度兼容、三色条、莱茵气泡与一键更新面板）。",
+  "logo": "logo.svg",
+  "repository": "https://github.com/NieRMHY/astra-theme-antigravity"
+}

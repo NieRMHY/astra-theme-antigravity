@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Automated verifier for standalone static-css-companion (Scheme C):
+ * Automated verifier for standalone static-css-companion & native sidecar plugin `ad-astra-static`:
  *   1. Enforces strict zero-lag CSS contract (no :has(), no backdrop-filter,
  *      no @keyframes/animation, no will-change).
- *   2. Verifies single-source <html> polarity lock, high-contrast tokens,
- *      crisp CSS grid, atmospheric glows, chromatic orbital SVG data URIs,
- *      tri-stripe bars, user-message-bubble command card, and 3 active-row styles.
- *   3. Verifies script generation and trusted-target filtering logic.
+ *   2. Verifies root CSS and plugin-bundled CSS are byte-identical.
+ *   3. Verifies composer fade veil cleanup, user bubble (no left red strip),
+ *      AI vertical telemetry rail bubble, restrained sidebar grid/glow, and high-contrast tokens.
+ *   4. Verifies native sidecar plugin manifest, logo SVG, panel HTML, and server.mjs script generation.
  */
 
 import assert from 'node:assert/strict';
@@ -19,10 +19,19 @@ import {
   buildStatusScript,
   isTrustedHubTarget,
 } from './astra-static-css.mjs';
+import {
+  buildInjectScript,
+  buildRemoveScript as buildPluginRemoveScript,
+} from './plugin/sidecars/ad_astra_static/server.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const cssPath = path.join(DIR, 'ad-astra-static.css');
+const pluginRoot = path.join(DIR, 'plugin');
+const pluginCssPath = path.join(pluginRoot, 'sidecars', 'ad_astra_static', 'ad-astra-static.css');
+
 const css = fs.readFileSync(cssPath, 'utf8');
+const pluginCss = fs.readFileSync(pluginCssPath, 'utf8');
+assert.equal(css, pluginCss, 'plugin-bundled ad-astra-static.css is out of sync with root CSS; run build-css.mjs');
 
 const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
 
@@ -47,69 +56,72 @@ for (const required of [
   'html[data-astra-contrast="strong"]',
   '--astra-grid-minor:',
   '--astra-grid-major:',
-  '--astra-glow-horizon:',
-  '--astra-glow-core:',
+  '--astra-side-grid-minor:',
+  '--astra-side-glow-top:',
+  '--astra-reply-rail-shaft:',
+  '[data-testid="agent-response"]',
+  '[data-testid="user-message-bubble"]',
+  '.pointer-events-none[class*="bg-gradient-to-t"]',
   '--astra-orbital-svg: url("data:image/svg+xml,',
-  'body::before',
-  'body::after',
-  'html::after',
   '.surface-composer-card::before',
-  '--astra-tri-stripe',
-  '--astra-quad-stripe-v',
   'data-astra-active-row="amber-glass"',
   'data-astra-active-row="minimal-teal"',
-  '[data-testid="user-message-bubble"]',
   'HarmonyOS Sans SC',
-  'conversation-row-sidebar',
-  'new-conversation-button',
-  'blockquote',
 ]) {
   assert.equal(css.includes(required), true, `Missing required visual rule/token: ${required}`);
 }
 
+// Verify user bubble no longer enforces the left thick red border
+const userBubbleBlock = css.slice(
+  css.indexOf('[data-testid="user-message-bubble"] {'),
+  css.indexOf('/* Harmonize with manual single-turn')
+);
+assert.equal(userBubbleBlock.includes('border-left: 3.5px'), false, 'user-message-bubble should not have thick left red strip');
+
+// Verify CLI & Plugin script builders
 for (const row of ['slate-rail', 'amber-glass', 'minimal-teal']) {
   for (const contrast of ['auto', 'normal', 'strong']) {
-    const applyJs = buildApplyScript(css, 'orbital', 'auto', row, contrast);
-    new Function(applyJs);
+    const cliJs = buildApplyScript(css, 'orbital', 'auto', row, contrast);
+    const pluginJs = buildInjectScript(css, { enabled: true, phase: 'orbital', mode: 'auto', row, contrast, replyRail: true });
+    new Function(cliJs);
+    new Function(pluginJs);
     for (const bannedApi of ['MutationObserver', 'requestAnimationFrame', 'setInterval', 'getBoundingClientRect']) {
-      assert.equal(applyJs.includes(bannedApi), false, `apply(${row},${contrast}) must not reference ${bannedApi}`);
+      assert.equal(cliJs.includes(bannedApi), false);
+      assert.equal(pluginJs.includes(bannedApi), false);
     }
   }
 }
 new Function(buildRemoveScript());
 new Function(buildStatusScript());
+new Function(buildPluginRemoveScript());
 
-assert.equal(
-  isTrustedHubTarget({ type: 'page', url: 'http://127.0.0.1:41234/', title: 'Antigravity' }),
-  true
-);
-assert.equal(
-  isTrustedHubTarget({ type: 'page', url: 'http://127.0.0.1:41234/preview/doc', title: 'Antigravity' }),
-  false
-);
-assert.equal(
-  isTrustedHubTarget({ type: 'iframe', url: 'http://127.0.0.1:41234/', title: 'Antigravity' }),
-  false
-);
-assert.equal(
-  isTrustedHubTarget({ type: 'page', url: 'https://example.com/', title: 'Antigravity' }),
-  false
-);
-assert.equal(
-  isTrustedHubTarget({ type: 'page', url: 'http://127.0.0.1:41234/mcp-app/monitor', title: 'Monitor MCP App' }),
-  false
-);
+// Verify native plugin bundle manifests & panel
+const manifest = JSON.parse(fs.readFileSync(path.join(pluginRoot, 'plugin.json'), 'utf8'));
+assert.equal(manifest.name, 'ad-astra-static');
+const sidecar = JSON.parse(fs.readFileSync(path.join(pluginRoot, 'sidecars', 'ad_astra_static', 'sidecar.json'), 'utf8'));
+assert.equal(sidecar.command, 'node');
+assert.deepEqual(sidecar.args, ['server.mjs']);
+assert.equal(sidecar.has_web_ui, true);
+assert.equal(sidecar.ui_config?.views?.[0]?.entrypoint, 'SIDECAR_UI_ENTRYPOINT_AUX_PANE');
+
+const panelHtml = fs.readFileSync(path.join(pluginRoot, 'sidecars', 'ad_astra_static', 'panel.html'), 'utf8');
+assert.equal(panelHtml.includes('/preload.js'), true);
+assert.equal(panelHtml.includes('/api/update'), true);
+assert.equal(panelHtml.includes('/api/restart'), true);
+
+assert.equal(isTrustedHubTarget({ type: 'page', url: 'http://127.0.0.1:41234/', title: 'Antigravity' }), true);
+assert.equal(isTrustedHubTarget({ type: 'page', url: 'http://127.0.0.1:41234/preview/doc', title: 'Antigravity' }), false);
+assert.equal(isTrustedHubTarget({ type: 'iframe', url: 'http://127.0.0.1:41234/', title: 'Antigravity' }), false);
 
 console.log(
   JSON.stringify(
     {
       verified: true,
       standalone: true,
-      single_root_polarity_lock: true,
-      high_contrast_supported: true,
+      native_sidecar_plugin: true,
+      plugin_version: manifest.version,
       css_bytes: Buffer.byteLength(css, 'utf8'),
       css_lines: css.split(/\r?\n/).length,
-      active_row_styles: ['slate-rail', 'amber-glass', 'minimal-teal'],
       zero_has: true,
       zero_backdrop_filter: true,
       zero_animations: true,

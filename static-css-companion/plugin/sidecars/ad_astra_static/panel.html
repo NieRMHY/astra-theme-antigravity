@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ad Astra Static</title>
+  <script src="/preload.js"></script>
+  <style>
+    :root {
+      --bg: #111317;
+      --card: #181c24;
+      --card-2: #1f242e;
+      --border: #2e3646;
+      --ink: #f4f2ea;
+      --ink-2: #a8aeb8;
+      --ink-3: #7f8898;
+      --red: #d6493f;
+      --amber: #ebb04c;
+      --teal: #7ec5ba;
+      --tri: linear-gradient(90deg, #d6493f 0%, #d6493f 34%, #ebb04c 34%, #ebb04c 67%, #7ec5ba 67%, #7ec5ba 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "HarmonyOS Sans SC", "Inter", "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .shell {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .tri { height: 3px; background: var(--tri); }
+    .header-inner {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .title { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
+    .sub { font-size: 11px; color: var(--ink-2); font-family: "JetBrains Mono", Consolas, monospace; margin-top: 2px; }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      border: 1px solid rgba(126, 197, 186, 0.4);
+      background: rgba(126, 197, 186, 0.12);
+      color: var(--teal);
+      white-space: nowrap;
+    }
+    .badge.warn {
+      border-color: rgba(235, 176, 76, 0.45);
+      background: rgba(235, 176, 76, 0.12);
+      color: var(--amber);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-2);
+      border-left: 3px solid var(--teal);
+      padding-left: 8px;
+    }
+    .row-group { display: flex; flex-direction: column; gap: 5px; }
+    .label { font-size: 12px; color: var(--ink-2); }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--ink-2);
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pill:hover { border-color: var(--teal); color: var(--ink); }
+    .pill.active {
+      background: rgba(126, 197, 186, 0.15);
+      border-color: var(--teal);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #101319;
+      color: var(--ink);
+      font-size: 12px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--teal); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--amber); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.teal {
+      background: rgba(126, 197, 186, 0.14);
+      border-color: rgba(126, 197, 186, 0.5);
+      color: var(--teal);
+    }
+    .log {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      background: #0e1117;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .log.ok { border-color: rgba(126, 197, 186, 0.45); color: var(--teal); }
+    .log.err { border-color: rgba(214, 73, 63, 0.55); color: #ff8e84; }
+    .meta { font-size: 11px; color: var(--ink-3); font-family: "JetBrains Mono", Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="header">
+      <div class="tri"></div>
+      <div class="header-inner">
+        <div>
+          <div class="title">AD ASTRA // 孤星纯静态主题</div>
+          <div class="sub" id="versionLine">v1.0.0 · 零改 app.asar · 零动画 · 零 JS 监听</div>
+        </div>
+        <span class="badge" id="cdpBadge">连接中...</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">外观控制（实时同步所有 Win + SSH 窗口）</div>
+
+      <div class="switch-row">
+        <span class="label">主题总开关（关掉即恢复官方原生）</span>
+        <div class="pills" id="enabledPills">
+          <button class="pill" data-val="true">开启</button>
+          <button class="pill" data-val="false">关闭</button>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="label">配色相位</div>
+        <div class="pills" id="phasePills">
+          <button class="pill" data-val="orbital">Orbital 孤星经典</button>
+          <button class="pill" data-val="survey">Survey 先驱暖橙</button>
+          <button class="pill" data-val="crt">CRT 525i 灰阶</button>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="label">高对比度兼容</div>
+        <div class="pills" id="contrastPills">
+          <button class="pill" data-val="strong">Strong 高对比</button>
+          <button class="pill" data-val="normal">Normal 标准</button>
+          <button class="pill" data-val="auto">自动</button>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="label">深浅极性</div>
+        <div class="pills" id="modePills">
+          <button class="pill" data-val="auto">自动跟随</button>
+          <button class="pill" data-val="dark">强制深色</button>
+          <button class="pill" data-val="light">强制浅色</button>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="label">侧栏选中框设计</div>
+        <div class="pills" id="rowPills">
+          <button class="pill" data-val="slate-rail">暗岩 + 四色竖条</button>
+          <button class="pill" data-val="amber-glass">暖琥珀微透</button>
+          <button class="pill" data-val="minimal-teal">极简冷青</button>
+        </div>
+      </div>
+
+      <div class="switch-row">
+        <span class="label">AI 回复长竖条气泡（莱茵遥测纵轨）</span>
+        <div class="pills" id="replyRailPills">
+          <button class="pill" data-val="true">开启</button>
+          <button class="pill" data-val="false">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">一键更新与维护</div>
+
+      <div class="row-group">
+        <div class="label">HTTP 代理（GitHub 拉取用，留空则直连）</div>
+        <input id="proxyInput" type="text" placeholder="http://127.0.0.1:7897" />
+      </div>
+
+      <div class="row-group">
+        <div class="label">本地仓库路径（仅“本地同步”按钮使用）</div>
+        <input id="repoInput" type="text" placeholder="D:\Workspace\Antigravity\plugins\astra-theme-antigravity" />
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btnUpdateGithub">从 GitHub 一键更新</button>
+        <button class="btn teal" id="btnUpdateLocal">本地仓库 git pull 并同步</button>
+        <button class="btn" id="btnRefresh">刷新全部窗口</button>
+        <button class="btn" id="btnRestart">重启插件服务</button>
+      </div>
+
+      <div class="log" id="statusLog">就绪。改动选项后 1 秒内自动生效到所有已开 Win / SSH 窗口。</div>
+      <div class="meta" id="windowList"></div>
+    </div>
+  </div>
+
+  <script>
+    const api = async (path, body) => {
+      const fetcher = window.sidecar?.fetch || fetch;
+      const res = await fetcher(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body || {}),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+      return data;
+    };
+
+    const logBox = document.getElementById('statusLog');
+    const cdpBadge = document.getElementById('cdpBadge');
+    const versionLine = document.getElementById('versionLine');
+    const windowList = document.getElementById('windowList');
+    const proxyInput = document.getElementById('proxyInput');
+    const repoInput = document.getElementById('repoInput');
+
+    function setLog(text, kind = '') {
+      logBox.textContent = text;
+      logBox.className = 'log' + (kind ? ' ' + kind : '');
+    }
+
+    function markGroup(id, val) {
+      const str = String(val);
+      document.querySelectorAll('#' + id + ' .pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.val === str);
+      });
+    }
+
+    function renderStatus(st) {
+      if (!st) return;
+      versionLine.textContent = `v${st.version || '1.0.0'} · ${(st.cssBytes / 1024).toFixed(1)} KB 纯静态 CSS · 零动画`;
+      if (st.connected) {
+        cdpBadge.textContent = `CDP:${st.cdpPort} · ${st.appliedCount}/${st.windowCount} 窗口`;
+        cdpBadge.className = 'badge';
+      } else {
+        cdpBadge.textContent = '未连接 CDP';
+        cdpBadge.className = 'badge warn';
+      }
+      if (st.lastError && !st.connected) {
+        setLog(st.lastError, 'err');
+      }
+      if (st.prefs) {
+        markGroup('enabledPills', st.prefs.enabled);
+        markGroup('phasePills', st.prefs.phase);
+        markGroup('contrastPills', st.prefs.contrast);
+        markGroup('modePills', st.prefs.mode);
+        markGroup('rowPills', st.prefs.row);
+        markGroup('replyRailPills', st.prefs.replyRail);
+        if (document.activeElement !== proxyInput) proxyInput.value = st.prefs.proxyUrl || '';
+        if (document.activeElement !== repoInput) repoInput.value = st.prefs.localRepoDir || '';
+      }
+      if (Array.isArray(st.windows) && st.windows.length > 0) {
+        windowList.textContent = '已挂载窗口：' + st.windows.map((w) => `${w.title} (${w.mode || '-'}/${w.contrast || '-'})`).join('  |  ');
+      } else {
+        windowList.textContent = '暂无已挂载窗口（打开或切到任意窗口会自动挂载）';
+      }
+    }
+
+    async function loadStatus() {
+      try {
+        const st = await api('/api/status');
+        renderStatus(st);
+      } catch (err) {
+        setLog('读取状态失败: ' + err.message, 'err');
+      }
+    }
+
+    function bindPills(id, key, isBool = false) {
+      document.querySelectorAll('#' + id + ' .pill').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const val = isBool ? btn.dataset.val === 'true' : btn.dataset.val;
+          markGroup(id, val);
+          try {
+            const res = await api('/api/settings', { [key]: val });
+            renderStatus(res.status);
+            setLog(`已更新 ${key} = ${val}，已同步至全部窗口。`, 'ok');
+          } catch (err) {
+            setLog('保存设置失败: ' + err.message, 'err');
+          }
+        });
+      });
+    }
+
+    bindPills('enabledPills', 'enabled', true);
+    bindPills('phasePills', 'phase');
+    bindPills('contrastPills', 'contrast');
+    bindPills('modePills', 'mode');
+    bindPills('rowPills', 'row');
+    bindPills('replyRailPills', 'replyRail', true);
+
+    async function runUpdate(source, gitPull = false) {
+      const btns = [btnUpdateGithub, btnUpdateLocal, btnRefresh, btnRestart];
+      btns.forEach((b) => (b.disabled = true));
+      setLog(source === 'github' ? '正在从 GitHub 拉取最新版本...' : '正在从本地仓库拉取并同步...');
+      try {
+        const res = await api('/api/update', {
+          source,
+          gitPull,
+          proxyUrl: proxyInput.value.trim(),
+          localRepoDir: repoInput.value.trim(),
+        });
+        setLog(res.message + (res.updatedFiles?.length ? '\n更新文件: ' + res.updatedFiles.join(', ') : ''), 'ok');
+        await loadStatus();
+      } catch (err) {
+        setLog('更新失败: ' + err.message, 'err');
+      } finally {
+        btns.forEach((b) => (b.disabled = false));
+      }
+    }
+
+    const btnUpdateGithub = document.getElementById('btnUpdateGithub');
+    const btnUpdateLocal = document.getElementById('btnUpdateLocal');
+    const btnRefresh = document.getElementById('btnRefresh');
+    const btnRestart = document.getElementById('btnRestart');
+
+    btnUpdateGithub.addEventListener('click', () => runUpdate('github'));
+    btnUpdateLocal.addEventListener('click', () => runUpdate('local', true));
+
+    btnRefresh.addEventListener('click', async () => {
+      try {
+        const res = await api('/api/refresh');
+        renderStatus(res.status);
+        setLog(`已刷新 ${res.applied} 个窗口的静态样式。`, 'ok');
+      } catch (err) {
+        setLog('刷新失败: ' + err.message, 'err');
+      }
+    });
+
+    btnRestart.addEventListener('click', async () => {
+      try {
+        await api('/api/restart');
+        setLog('正在重启插件服务（Antigravity 会在 1–2 秒内自动拉起新版），随后自动刷新状态...', 'ok');
+        setTimeout(() => location.reload(), 1800);
+      } catch (err) {
+        setLog('重启请求失败: ' + err.message, 'err');
+      }
+    });
+
+    void loadStatus();
+  </script>
+</body>
+</html>

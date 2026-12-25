@@ -1,18 +1,17 @@
 #!/usr/bin/env node
 /**
- * Build standalone `ad-astra-static.css` (Scheme C — Zero-ASAR, Zero-JS, Zero-Animation).
+ * Build standalone `ad-astra-static.css` (Scheme C — Zero-ASAR, Zero-JS, Zero-Animation)
+ * and keep the packaged sidecar plugin copy in sync.
  *
  * Key design guarantees:
  *   - Single source of truth on `html` (`:root` defaults to Dark RL-02 Starfield;
- *     `html[data-astra-static-mode="light"]` switches all tokens cleanly to Light RL-01 Lunar),
- *     making half-light / half-dark splits impossible.
- *   - Full High-Contrast (`data-astra-contrast="strong"`) compatibility in both dark & light
- *     modes WITHOUT Antigravity's 55% dark wallpaper veil.
- *   - Crisp 1:1 DPI CSS blueprint grid (24px / 144px) + 3-layer atmospheric radial glows +
- *     transparent pure-static orbital SVG with subtle optical chromatic split strokes.
- *   - 3 switchable dark sidebar active-row designs (`slate-rail` | `amber-glass` | `minimal-teal`).
- *   - Rhine Lab Command Card styling for `[data-testid="user-message-bubble"]` harmonized with
- *     agy-capsule manual single-turn tags.
+ *     `html[data-astra-static-mode="light"]` switches cleanly to Light RL-01 Lunar).
+ *   - Full High-Contrast (`data-astra-contrast="strong"`) compatibility without 55% veil.
+ *   - Crisp 1:1 DPI CSS blueprint grid + 3-layer atmospheric glows + static chromatic orbits.
+ *   - Composer top tri-stripe with native opaque fade bar cleanly stripped (ZERO :has()).
+ *   - User bubble: top tri-stripe + right L caliper brackets, clean uniform 1px border.
+ *   - AI response: Rhine Vertical Telemetry Rail card (toggleable via data-astra-reply-rail).
+ *   - Left sidebar: restrained micro-grid + subtle top/bottom atmospheric tint.
  */
 
 import fs from 'node:fs';
@@ -21,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const OUT_CSS = path.join(DIR, 'ad-astra-static.css');
+const PLUGIN_CSS = path.join(DIR, 'plugin', 'sidecars', 'ad_astra_static', 'ad-astra-static.css');
 
 function buildCompassTicks(cx, cy, radius, count = 48) {
   const parts = [];
@@ -201,7 +201,6 @@ const css = `/* ================================================================
   --astra-shadow-card: 0 3px 14px rgba(0, 0, 0, 0.28);
   --astra-shadow-composer: 0 10px 28px rgba(0, 0, 0, 0.44);
   --astra-scrim: rgba(6, 8, 12, 0.68);
-  --astra-border-w: 1px;
 
   /* Crisp 1:1 DPI Blueprint Grid & 3-Layer Atmospheric Glows (RL-02 Starfield) */
   --astra-grid-minor: rgba(244, 242, 234, 0.064);
@@ -211,6 +210,18 @@ const css = `/* ================================================================
   --astra-glow-core-mid: rgba(126, 197, 186, 0.065);
   --astra-glow-secondary: rgba(214, 73, 63, 0.165);
   --astra-vignette: rgba(5, 7, 11, 0.42);
+
+  /* Restrained Sidebar Texture (subtle micro-grid + faint top/bottom glow) */
+  --astra-side-glow-top: rgba(126, 197, 186, 0.105);
+  --astra-side-glow-bot: rgba(214, 73, 63, 0.085);
+  --astra-side-grid-minor: rgba(244, 242, 234, 0.028);
+  --astra-side-grid-major: rgba(126, 197, 186, 0.075);
+
+  /* AI Reply Vertical Telemetry Rail Bubble */
+  --astra-reply-bg: rgba(16, 19, 25, 0.46);
+  --astra-reply-border: rgba(126, 197, 186, 0.15);
+  --astra-reply-rail-cap: #ebb04c;
+  --astra-reply-rail-shaft: linear-gradient(180deg, #ebb04c 0px, #ebb04c 24px, rgba(126, 197, 186, 0.72) 26px, rgba(126, 197, 186, 0.44) 68%, rgba(126, 197, 186, 0.24) 100%);
 
   --astra-tri-stripe: linear-gradient(90deg, #d6493f 0%, #d6493f 34%, #ebb04c 34%, #ebb04c 67%, #7ec5ba 67%, #7ec5ba 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #82b5a8 0%, #82b5a8 25%, #e5b24d 25%, #e5b24d 50%, #e6782e 50%, #e6782e 75%, #c6412d 75%, #c6412d 100%);
@@ -226,7 +237,7 @@ const css = `/* ================================================================
   --astra-active-rail-w: 3.5px;
 }
 
-/* Light Polarity Override (strictly on <html> — never splits child containers) */
+/* Light Polarity Override (strictly on <html>) */
 html[data-astra-static-mode="light"] {
   --astra-bg: #f3f1e8;
   --astra-bg-2: #eae7dc;
@@ -267,6 +278,16 @@ html[data-astra-static-mode="light"] {
   --astra-glow-secondary: rgba(185, 58, 50, 0.12);
   --astra-vignette: rgba(22, 24, 28, 0.07);
 
+  --astra-side-glow-top: rgba(116, 184, 174, 0.14);
+  --astra-side-glow-bot: rgba(229, 154, 56, 0.11);
+  --astra-side-grid-minor: rgba(22, 24, 28, 0.032);
+  --astra-side-grid-major: rgba(42, 120, 110, 0.08);
+
+  --astra-reply-bg: rgba(250, 249, 243, 0.66);
+  --astra-reply-border: rgba(42, 120, 110, 0.18);
+  --astra-reply-rail-cap: #d48522;
+  --astra-reply-rail-shaft: linear-gradient(180deg, #d48522 0px, #d48522 24px, rgba(42, 120, 110, 0.72) 26px, rgba(42, 120, 110, 0.40) 70%, rgba(42, 120, 110, 0.22) 100%);
+
   --astra-tri-stripe: linear-gradient(90deg, #b93a32 0%, #b93a32 34%, #e59a38 34%, #e59a38 67%, #74b8ae 67%, #74b8ae 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #74b8ae 0%, #74b8ae 25%, #e59a38 25%, #e59a38 50%, #e0641e 50%, #e0641e 75%, #b93a32 75%, #b93a32 100%);
   --astra-fastener: radial-gradient(circle, rgba(24, 26, 31, 0.34) 0 1.4px, transparent 1.6px);
@@ -280,7 +301,7 @@ html[data-astra-static-mode="light"] {
   --astra-active-rail-w: 4px;
 }
 
-/* Switchable Dark Active Row Design 2: amber-glass (Warm Amber Glass + Amber Strip) */
+/* Switchable Dark Active Row Design 2: amber-glass */
 html[data-astra-active-row="amber-glass"]:not([data-astra-static-mode="light"]) {
   --astra-active-bg: rgba(235, 176, 76, 0.11);
   --astra-active-border: rgba(235, 176, 76, 0.34);
@@ -290,7 +311,7 @@ html[data-astra-active-row="amber-glass"]:not([data-astra-static-mode="light"]) 
   --astra-active-rail-w: 3px;
 }
 
-/* Switchable Dark Active Row Design 3: minimal-teal (Calm IDE Slate + Rhine Teal Rail) */
+/* Switchable Dark Active Row Design 3: minimal-teal */
 html[data-astra-active-row="minimal-teal"]:not([data-astra-static-mode="light"]) {
   --astra-active-bg: #181d26;
   --astra-active-border: #2c3544;
@@ -322,6 +343,13 @@ html[data-astra-static-phase="survey"]:not([data-astra-static-mode="light"]) {
   --astra-glow-core: rgba(244, 168, 83, 0.12);
   --astra-glow-core-mid: rgba(235, 118, 38, 0.06);
   --astra-glow-secondary: rgba(194, 73, 29, 0.15);
+  --astra-side-glow-top: rgba(235, 118, 38, 0.11);
+  --astra-side-glow-bot: rgba(244, 168, 83, 0.08);
+  --astra-side-grid-major: rgba(235, 118, 38, 0.08);
+  --astra-reply-bg: rgba(26, 24, 22, 0.50);
+  --astra-reply-border: rgba(244, 168, 83, 0.18);
+  --astra-reply-rail-cap: #eb7626;
+  --astra-reply-rail-shaft: linear-gradient(180deg, #eb7626 0px, #eb7626 24px, rgba(244, 168, 83, 0.72) 26px, rgba(244, 168, 83, 0.36) 70%, rgba(194, 73, 29, 0.24) 100%);
   --astra-tri-stripe: linear-gradient(90deg, #eb7626 0%, #eb7626 34%, #f4a853 34%, #f4a853 67%, #c2491d 67%, #c2491d 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #c2491d 0%, #c2491d 25%, #eb7626 25%, #eb7626 50%, #f4a853 50%, #f4a853 75%, #b8421a 75%, #b8421a 100%);
   --astra-orbital-svg: ${surveyDarkSvg};
@@ -347,6 +375,13 @@ html[data-astra-static-phase="survey"][data-astra-static-mode="light"] {
   --astra-glow-horizon: rgba(224, 100, 30, 0.16);
   --astra-glow-core: rgba(240, 156, 70, 0.11);
   --astra-glow-secondary: rgba(184, 66, 26, 0.11);
+  --astra-side-glow-top: rgba(224, 100, 30, 0.12);
+  --astra-side-glow-bot: rgba(240, 156, 70, 0.10);
+  --astra-side-grid-major: rgba(224, 100, 30, 0.085);
+  --astra-reply-bg: rgba(250, 246, 236, 0.68);
+  --astra-reply-border: rgba(224, 100, 30, 0.20);
+  --astra-reply-rail-cap: #e0641e;
+  --astra-reply-rail-shaft: linear-gradient(180deg, #e0641e 0px, #e0641e 24px, rgba(217, 130, 43, 0.68) 26px, rgba(184, 66, 26, 0.28) 100%);
   --astra-tri-stripe: linear-gradient(90deg, #e0641e 0%, #e0641e 34%, #f09c46 34%, #f09c46 67%, #b8421a 67%, #b8421a 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #b8421a 0%, #b8421a 25%, #e0641e 25%, #e0641e 50%, #f09c46 50%, #f09c46 75%, #9e3e0b 75%, #9e3e0b 100%);
   --astra-orbital-svg: ${surveyLightSvg};
@@ -375,6 +410,13 @@ html[data-astra-static-phase="crt"]:not([data-astra-static-mode="light"]) {
   --astra-glow-core: rgba(240, 240, 240, 0.05);
   --astra-glow-core-mid: rgba(240, 240, 240, 0.02);
   --astra-glow-secondary: rgba(200, 200, 200, 0.07);
+  --astra-side-glow-top: rgba(240, 240, 240, 0.06);
+  --astra-side-glow-bot: rgba(180, 180, 180, 0.05);
+  --astra-side-grid-major: rgba(240, 240, 240, 0.06);
+  --astra-reply-bg: rgba(24, 24, 24, 0.52);
+  --astra-reply-border: rgba(240, 240, 240, 0.16);
+  --astra-reply-rail-cap: #ffffff;
+  --astra-reply-rail-shaft: linear-gradient(180deg, #ffffff 0px, #ffffff 24px, rgba(212, 212, 212, 0.62) 26px, rgba(160, 160, 160, 0.24) 100%);
   --astra-tri-stripe: linear-gradient(90deg, #e6e6e6 0%, #e6e6e6 34%, #9a9a9a 34%, #9a9a9a 67%, #5c5c5c 67%, #5c5c5c 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #d4d4d4 0%, #d4d4d4 25%, #a0a0a0 25%, #a0a0a0 50%, #6b6b6b 50%, #6b6b6b 75%, #3a3a3a 75%, #3a3a3a 100%);
   --astra-orbital-svg: ${crtDarkSvg};
@@ -400,6 +442,13 @@ html[data-astra-static-phase="crt"][data-astra-static-mode="light"] {
   --astra-glow-horizon: rgba(20, 20, 20, 0.06);
   --astra-glow-core: rgba(20, 20, 20, 0.04);
   --astra-glow-secondary: rgba(20, 20, 20, 0.05);
+  --astra-side-glow-top: rgba(20, 20, 20, 0.05);
+  --astra-side-glow-bot: rgba(20, 20, 20, 0.04);
+  --astra-side-grid-major: rgba(20, 20, 20, 0.06);
+  --astra-reply-bg: rgba(252, 252, 252, 0.68);
+  --astra-reply-border: rgba(20, 20, 20, 0.16);
+  --astra-reply-rail-cap: #181818;
+  --astra-reply-rail-shaft: linear-gradient(180deg, #181818 0px, #181818 24px, rgba(92, 92, 92, 0.56) 26px, rgba(140, 140, 140, 0.24) 100%);
   --astra-tri-stripe: linear-gradient(90deg, #181818 0%, #181818 34%, #5c5c5c 34%, #5c5c5c 67%, #9e9e9e 67%, #9e9e9e 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #181818 0%, #181818 25%, #4d4d4d 25%, #4d4d4d 50%, #858585 50%, #858585 75%, #bcbcbc 75%, #bcbcbc 100%);
   --astra-orbital-svg: ${crtLightSvg};
@@ -419,6 +468,9 @@ html[data-astra-contrast="strong"]:not([data-astra-static-mode="light"]) {
   --astra-side-border: #5c6a82;
   --astra-grid-minor: rgba(244, 242, 234, 0.072);
   --astra-grid-major: rgba(126, 197, 186, 0.175);
+  --astra-side-grid-minor: rgba(244, 242, 234, 0.036);
+  --astra-side-grid-major: rgba(126, 197, 186, 0.095);
+  --astra-reply-border: rgba(126, 197, 186, 0.28);
   --astra-active-border: rgba(244, 242, 234, 0.34);
 }
 html[data-astra-contrast="strong"][data-astra-static-mode="light"] {
@@ -433,6 +485,7 @@ html[data-astra-contrast="strong"][data-astra-static-mode="light"] {
   --astra-side-border: #7a7464;
   --astra-grid-minor: rgba(22, 24, 28, 0.075);
   --astra-grid-major: rgba(42, 120, 110, 0.18);
+  --astra-reply-border: rgba(42, 120, 110, 0.30);
 }
 
 /* --------------------------------------------------------------------------
@@ -505,12 +558,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
- * 2. Static Full-Viewport Backdrop:
- *    - html: base canvas color
- *    - body::before (z -2): 3-layer atmospheric radial glows + crisp 1:1 DPI
- *      144px major & 24px minor blueprint grid (ZERO 55% veil, ZERO scaling blur)
- *    - body::after  (z -1): transparent orbital SVG with subtle chromatic split
- *    - ZERO reading-column left/right vertical borders
+ * 2. Static Full-Viewport Backdrop & Composer Fade Veil Cleanup
  * -------------------------------------------------------------------------- */
 html {
   background-color: var(--astra-bg) !important;
@@ -613,7 +661,38 @@ body[data-has-drawer-browser-hole="true"]::after {
   background-color: transparent !important;
 }
 
-/* Preserve crisp solid surfaces on dialogs, menus, popovers, sidebar & aux pane */
+/* Remove native opaque fade-to-background bar floating above the composer (Tailwind v3 & v4, ZERO :has()) */
+:is(div, span).pointer-events-none:empty:is(
+  [class*="gradient"],
+  [class*="bg-linear"],
+  [class*="from-background"],
+  [class*="from-surface"],
+  [class*="from-canvas"],
+  [class*="to-transparent"],
+  [style*="gradient"],
+  [style*="mask"]
+),
+.pointer-events-none[class*="bg-gradient-to-t"],
+.pointer-events-none[class*="bg-gradient-to-b"],
+.pointer-events-none[class*="bg-linear-to-t"],
+.pointer-events-none[class*="bg-linear-to-b"],
+.pointer-events-none[class*="from-background"],
+[class*="bg-gradient-to-t"][class*="from-background"],
+[class*="bg-gradient-to-b"][class*="from-background"],
+[class*="bg-linear-to-t"][class*="from-background"],
+[class*="bg-linear-to-b"][class*="from-background"],
+[data-testid="conversation-view"] [class*="bg-gradient-to-t"]:not(.surface-composer):not(.surface-composer-card),
+[data-testid="conversation-view"] [class*="bg-linear-to-t"]:not(.surface-composer):not(.surface-composer-card),
+[data-testid="conversation-view"] [class*="from-background"]:not(.surface-composer):not(.surface-composer-card):not([role="dialog"]):not([role="menu"]):not(button) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Preserve crisp solid surfaces on dialogs, menus, popovers & aux pane */
 [role="dialog"],
 [role="menu"],
 [role="listbox"],
@@ -623,9 +702,38 @@ body[data-has-drawer-browser-hole="true"]::after {
   border-color: var(--astra-side-border) !important;
 }
 
+/* Left Sidebar: Restrained Rhine Drafting Grid + Subtle Top/Bottom Glow */
 div[role="navigation"].bg-sidebar,
 div[role="navigation"][aria-label="Sidebar"] {
   background-color: var(--astra-side) !important;
+  background-image:
+    radial-gradient(ellipse 135% 32% at 15% 0%, var(--astra-side-glow-top) 0%, transparent 72%),
+    radial-gradient(ellipse 125% 28% at 12% 100%, var(--astra-side-glow-bot) 0%, transparent 70%),
+    linear-gradient(to right, var(--astra-side-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--astra-side-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--astra-side-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--astra-side-grid-minor) 1px, transparent 1px) !important;
+  background-size:
+    100% 100%,
+    100% 100%,
+    144px 144px,
+    144px 144px,
+    24px 24px,
+    24px 24px !important;
+  background-position:
+    0 0,
+    0 0,
+    -1px -1px,
+    -1px -1px,
+    -1px -1px,
+    -1px -1px !important;
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    repeat,
+    repeat,
+    repeat,
+    repeat !important;
   color: var(--astra-ink) !important;
   border-right: 1px solid var(--astra-line) !important;
 }
@@ -727,7 +835,6 @@ button[data-testid="input-send-button"][aria-disabled="true"],
 
 /* --------------------------------------------------------------------------
  * 6. Left Sidebar: New Chat Top Stripe & Tasteful Active Conversation Row
- *    3 switchable dark active-row designs (slate-rail | amber-glass | minimal-teal)
  * -------------------------------------------------------------------------- */
 a[data-testid="new-conversation-button"] {
   border: 1px solid var(--astra-side-border) !important;
@@ -783,9 +890,9 @@ div[data-testid="conversation-row-sidebar"][aria-selected="true"] * {
 }
 
 /* --------------------------------------------------------------------------
- * 7. Conversation Cards & 4-Layer Markdown Editorial Hierarchy (ZERO :has())
+ * 7. User Command Bubble & AI Vertical Telemetry Rail Bubble (ZERO :has())
  * -------------------------------------------------------------------------- */
-/* Sent User Message Bubble: Rhine Lab Telemetry Command Card */
+/* Sent User Message Bubble: Top Tri-Stripe + Right Caliper Corner Brackets (clean 1px left edge) */
 [data-testid="user-message-bubble"] {
   position: relative !important;
   background-color: var(--astra-elev) !important;
@@ -805,17 +912,46 @@ div[data-testid="conversation-row-sidebar"][aria-selected="true"] * {
     right 8px bottom 6px, right 8px bottom 6px !important;
   background-repeat: no-repeat !important;
   border: 1px solid var(--astra-side-border) !important;
-  border-left: 3.5px solid var(--astra-accent) !important;
   border-radius: 10px !important;
   padding-top: 12px !important;
   color: var(--astra-ink) !important;
   box-shadow: var(--astra-shadow-card), inset 0 1px 0 rgba(244, 242, 234, 0.06) !important;
 }
 
-/* Harmonize with manual single-turn agy-capsule color tags without clashing */
+/* Harmonize with manual single-turn agy-capsule color tags cleanly */
 [data-agy-turn-color] [data-testid="user-message-bubble"] {
-  border-left-color: var(--agy-turn-accent) !important;
+  border-color: color-mix(in srgb, var(--agy-turn-accent) 48%, var(--astra-side-border)) !important;
   background-color: color-mix(in srgb, var(--agy-turn-accent) 11%, var(--astra-elev)) !important;
+}
+
+/* AI Reply Vertical Telemetry Rail Bubble (Amber pip -> Rhine Teal shaft + soft translucent veil) */
+html:not([data-astra-reply-rail="off"]) [data-testid="agent-response"] {
+  position: relative !important;
+  background-color: var(--astra-reply-bg) !important;
+  background-image:
+    var(--astra-reply-rail-shaft),
+    linear-gradient(var(--astra-reply-rail-cap), var(--astra-reply-rail-cap)),
+    linear-gradient(var(--astra-teal), var(--astra-teal)) !important;
+  background-size:
+    2.5px calc(100% - 12px),
+    10px 1.5px,
+    10px 1.5px !important;
+  background-position:
+    0 6px,
+    0 6px,
+    0 calc(100% - 6px) !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid var(--astra-reply-border) !important;
+  border-left: none !important;
+  border-radius: 3px 10px 10px 3px !important;
+  padding: 12px 18px 14px 18px !important;
+  margin-top: 6px !important;
+}
+
+/* Respect manual single-turn agy-capsule color tag on AI response */
+html:not([data-astra-reply-rail="off"]) [data-agy-turn-color] > [data-testid="agent-response"]:not([data-agy-no-rail]) {
+  border-left: 2.5px solid color-mix(in srgb, var(--agy-turn-accent) 72%, transparent) !important;
+  background-image: none !important;
 }
 
 [data-testid="thinking-block"] {
@@ -832,6 +968,9 @@ div[data-testid="conversation-row-sidebar"][aria-selected="true"] * {
   border-radius: 8px !important;
 }
 
+/* --------------------------------------------------------------------------
+ * 8. 4-Layer Markdown Editorial Hierarchy
+ * -------------------------------------------------------------------------- */
 :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) {
   font-family: var(--astra-font-ui) !important;
   line-height: 1.72 !important;
@@ -931,4 +1070,6 @@ div[data-testid="conversation-row-sidebar"][aria-selected="true"] * {
 `;
 
 fs.writeFileSync(OUT_CSS, css, 'utf8');
-console.log(`Generated ${OUT_CSS} (${Buffer.byteLength(css, 'utf8')} bytes, ${css.split('\n').length} lines)`);
+fs.mkdirSync(path.dirname(PLUGIN_CSS), { recursive: true });
+fs.writeFileSync(PLUGIN_CSS, css, 'utf8');
+console.log(`Generated ${OUT_CSS} & synced plugin copy (${Buffer.byteLength(css, 'utf8')} bytes, ${css.split('\n').length} lines)`);

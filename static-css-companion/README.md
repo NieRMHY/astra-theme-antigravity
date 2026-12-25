@@ -1,45 +1,34 @@
-# Ad Astra // LONE TRAIL — 独立零改客户端纯静态 CSS 主题（Scheme C）
+# Ad Astra // LONE TRAIL — 独立零改客户端纯静态插件（`ad-astra-static`）
 
 > **原作致谢 / Upstream Attribution**  
 > 本方案基于 MIT 协议二次开发自原项目 **[Apollyonin/astra-theme-antigravity](https://github.com/Apollyonin/astra-theme-antigravity)**（作者 [@Apollyon_33](https://space.bilibili.com/38275638)）。
 
-完全独立运行，**不需要任何原生 Theme 插件**（Antigravity 的 **Settings → Appearance → Preset** 保持 `Default` 即可），**绝不修改 `app.asar`**，通过复用 `agy-capsule` 已开启的 `--remote-debugging-port=0` 仅向 Antigravity 页面挂载一段纯静态 `<style id="ad-astra-static-css">`。
+封装为 **Antigravity 原生 Sidecar 插件**（机制与 `agy-capsule` 一致），**零修改 `app.asar`、零动画、零页面 JS 运行时、零手动守护进程**：
+
+- **插件生命周期全自动托管**：在 Antigravity **插件（`This computer`）** 开启即自动美化全部 Win + SSH + 新开窗口；关闭插件即自动清掉样式、瞬间还原官方原生界面；
+- **自带右侧栏控制面板 + 一键更新按钮**：在右侧栏打开 **`Ad Astra Static`** 可实时切换相位、高对比度兼容、侧栏选中框（3 套）、AI 回复长竖条气泡开关，并支持**从 GitHub 一键更新（含本地代理配置）**或**从本地仓库 `git pull` 同步**，CSS 变更 1 秒热生效；
+- **视觉与性能契约（`verify.mjs` 强制把关）**：
+  - 1:1 清晰 24px/144px 蓝图方格 + 3 层光晕 + 红/青光学色差静态轨道（兼容高对比度且无 55% 遮罩）；
+  - 彻底清除对话框上方原生大黑条；
+  - 提问气泡：顶三色条 + 右上/右下 `L` 角标（无左侧红条，兼容 `agy-capsule` 单条标色）；
+  - AI 回复：莱茵遥测纵轨长竖条气泡（琥珀起标 → 莱茵青绿渐隐纵轨 + 微透暗底）；
+  - 左侧栏：克制微方格 + 上下淡光晕 + 3 套暗色选中框；
+  - **`0` `:has()`、`0` `backdrop-filter`、`0` `@keyframes`/`animation`、`0` `will-change`、`0` 页面内 JS 运行时**。
 
 ---
 
-## 核心特性
-
-- **单一根源极性锁定**：所有深/浅色变量统一绑定在 `<html>` 上，彻底杜绝半白半黑错位。
-- **完整兼容高对比度（`--contrast strong`）**：支持与 Antigravity 的 `Strong` 高对比度模式共存，提供更锐利的边框（`#495468` / `#5c6a82`）、更高对比文字（`#ffffff` / `#cbd2de`）与更深侧栏层次，**且不会触发官方壁纸的 55% 暗色遮罩**。
-- **1:1 像素级清晰方格 + 3 层光晕 + 静态光学色差轨道**：`144px` 莱茵青主网格 + `24px` 暖白微网格 + 3 层径向光晕 + 红/青微偏移色差静态轨道（无阅读栏左右竖线）。
-- **核心色条与卡片齐全**：顶栏/窗口顶边三色条、对话框顶边 3.5px 三色条+铆钉、莱茵提问指令卡（兼容 `agy-capsule` 单条标色）、3 套暗色侧栏选中框（`slate-rail` / `amber-glass` / `minimal-teal`）、4 层 Markdown 排版 + 鸿蒙黑体 `HarmonyOS Sans SC`。
-- **覆盖全部已开 / 新开 / SSH / 重载窗口**：`watch` 模式事件驱动自动监听新窗口与 `Reload Window`，并支持一键注册 Windows 开机静默自启（`-InstallAutoStart`）。
-- **绝对零卡顿契约（`verify.mjs` 强制校验）**：`0` `:has()`、`0` `backdrop-filter`、`0` `@keyframes`/`animation`、`0` `will-change`、`0` 页面内 JS 运行时。
-
----
-
-## Windows 使用速查（Node 22+）
+## Windows 端安装（只需装在 Windows 本机，覆盖 Win + SSH 全部窗口）
 
 ```powershell
 cd D:\Workspace\Antigravity\plugins\astra-theme-antigravity
 git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 pull
 
-# 1) 单次注入当前所有已打开窗口（深色 + 兼容高对比度示例）
-node static-css-companion\astra-static-css.mjs apply --contrast strong --row slate-rail
-
-# 2) 实时对比 3 套侧栏选中样式（1 秒生效）
-node static-css-companion\astra-static-css.mjs apply --contrast strong --row slate-rail
-node static-css-companion\astra-static-css.mjs apply --contrast strong --row amber-glass
-node static-css-companion\astra-static-css.mjs apply --contrast strong --row minimal-teal
-
-# 3) 后台静默守护（自动覆盖已开 + 后续新开 Win / SSH + Reload Window 所有窗口）
-.\static-css-companion\apply-static-css.ps1 -Action watch -Contrast strong -Row slate-rail -Hidden
-
-# 4) 一步配置 Windows 开机静默自启 + 立即启动守护
-.\static-css-companion\apply-static-css.ps1 -InstallAutoStart -Contrast strong -Row slate-rail
-
-# 5) 停止守护 / 取消开机自启 / 一键还原官方原生界面
-.\static-css-companion\apply-static-css.ps1 -Action stop
-.\static-css-companion\apply-static-css.ps1 -UninstallAutoStart
-node static-css-companion\astra-static-css.mjs remove
+# 安装到 %USERPROFILE%\.gemini\config\plugins\ad-astra-static
+# （会自动停止旧版手动 watch 进程并清理旧开机自启快捷方式）
+.\static-css-companion\install-plugin.ps1 -Action install
 ```
+
+安装完成后：
+1. 在 Antigravity 左下角切到 **`This computer`** → 打开 **插件** → 启用 **`Ad Astra · 孤星纯静态主题`**（如首次未出现在列表，点刷新或重启一次 Antigravity 即可发现）；
+2. 在窗口右侧栏 `+` / 插件扩展入口打开 **`Ad Astra Static`** 面板，即可实时调参数或点 **「从 GitHub 一键更新」**；
+3. 后续卸载：在插件页停用后执行 `.\static-css-companion\install-plugin.ps1 -Action uninstall`。

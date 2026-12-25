@@ -1,0 +1,20 @@
+{
+  "command": "node",
+  "args": [
+    "server.mjs"
+  ],
+  "description": "Ad Astra pure-static zero-ASAR UI theme engine & live control panel",
+  "display_name": "Ad Astra Static",
+  "has_web_ui": true,
+  "restart_policy": "always",
+  "ui_config": {
+    "display_name": "Ad Astra Static",
+    "views": [
+      {
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "path": "/",
+        "title": "Ad Astra Static"
+      }
+    ]
+  }
+}
