@@ -57,6 +57,7 @@ for (const required of [
   '--astra-quad-stripe-v',
   'data-astra-active-row="amber-glass"',
   'data-astra-active-row="minimal-teal"',
+  '[data-testid="user-message-bubble"]',
   'HarmonyOS Sans SC',
   'conversation-row-sidebar',
   'new-conversation-button',
@@ -94,7 +95,7 @@ assert.equal(
   false
 );
 assert.equal(
-  isTrustedHubTarget({ type: 'page', url: 'http://127.0.0.1:41234/', title: 'Monitor MCP App' }),
+  isTrustedHubTarget({ type: 'page', url: 'http://127.0.0.1:41234/mcp-app/monitor', title: 'Monitor MCP App' }),
   false
 );
 

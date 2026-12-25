@@ -94,8 +94,11 @@ export function isTrustedHubTarget(target) {
   if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
   if (!LOOPBACK_HOSTS.has(u.hostname.toLowerCase())) return false;
   if (DENIED_PATH_RX.test(u.pathname)) return false;
-  if (!/antigravity/i.test(String(target.title || ''))) return false;
-  return true;
+  const title = String(target.title || '');
+  // Match standard Antigravity desktop & SSH windows; page-side guard still enforces electronNative/nativeStorage
+  if (/antigravity/i.test(title)) return true;
+  if (u.pathname === '/' || /^\/(?:chat|conversation|session)(?:\/|$)/i.test(u.pathname)) return true;
+  return false;
 }
 
 class MiniCdp {
@@ -196,7 +199,7 @@ export function buildApplyScript(cssText, phase, mode, activeRow = 'slate-rail')
   return `(() => {
   try {
     if (window.top !== window) return { skipped: 'iframe' };
-    const isHub = Boolean(window.electronNative || window.nativeStorage || document.querySelector('#root, .surface-composer, [data-testid="sidebar-split"]'));
+    const isHub = Boolean(window.electronNative || window.nativeStorage || document.querySelector('.surface-composer, [data-testid="sidebar-split"]'));
     if (!isHub) return { skipped: 'not-hub' };
     const root = document.documentElement;
     if (!root) return { skipped: 'no-root' };

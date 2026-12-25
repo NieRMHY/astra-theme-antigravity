@@ -766,11 +766,37 @@ div[data-testid="conversation-row-sidebar"][aria-selected="true"] * {
 /* --------------------------------------------------------------------------
  * 7. Conversation Cards & 4-Layer Markdown Editorial Hierarchy (ZERO :has())
  * -------------------------------------------------------------------------- */
-[data-testid="user-message"] > div[class*="rounded"],
-[data-testid="user-message"] div.bg-card {
-  border-left: 3px solid var(--astra-teal) !important;
+/* Sent User Message Bubble: Rhine Lab Telemetry Command Card */
+[data-testid="user-message-bubble"] {
+  position: relative !important;
+  background-color: var(--astra-elev) !important;
+  background-image:
+    var(--astra-tri-stripe),
+    linear-gradient(var(--astra-accent), var(--astra-accent)),
+    linear-gradient(var(--astra-ochre), var(--astra-ochre)),
+    linear-gradient(var(--astra-teal), var(--astra-teal)),
+    linear-gradient(var(--astra-teal), var(--astra-teal)) !important;
+  background-size:
+    100% 2.5px,
+    12px 1.5px, 1.5px 12px,
+    10px 1.5px, 1.5px 10px !important;
+  background-position:
+    0 0,
+    right 8px top 7px, right 8px top 7px,
+    right 8px bottom 6px, right 8px bottom 6px !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid var(--astra-side-border) !important;
+  border-left: 3.5px solid var(--astra-accent) !important;
   border-radius: 10px !important;
-  box-shadow: var(--astra-shadow-card) !important;
+  padding-top: 12px !important;
+  color: var(--astra-ink) !important;
+  box-shadow: var(--astra-shadow-card), inset 0 1px 0 rgba(244, 242, 234, 0.06) !important;
+}
+
+/* Harmonize with manual single-turn agy-capsule color tags without clashing */
+[data-agy-turn-color] [data-testid="user-message-bubble"] {
+  border-left-color: var(--agy-turn-accent) !important;
+  background-color: color-mix(in srgb, var(--agy-turn-accent) 11%, var(--astra-elev)) !important;
 }
 
 [data-testid="thinking-block"] {
