@@ -2,24 +2,24 @@
 /**
  * Ad Astra // LONE TRAIL — Standalone Pure Static CSS Theme (Scheme C)
  *
- * Attaches to an ALREADY-RUNNING Antigravity Desktop instance via its local
- * DevTools port (`--remote-debugging-port=0`, the same flag already used by
- * agy-capsule) and injects ONLY a single static <style id="ad-astra-static-css">
- * stylesheet into Antigravity Hub pages.
- *
- * Self-contained: keep Antigravity's native Appearance Preset on `Default`.
+ * Attaches to Antigravity Desktop via its existing local DevTools port
+ * (`--remote-debugging-port=0`, shared safely with agy-capsule) and injects
+ * ONLY a single static <style id="ad-astra-static-css"> into every Antigravity
+ * Hub window (both local `This computer` and `SSH` windows).
  *
  * Guarantees:
  *   - NEVER touches app.asar, language_server, or any Antigravity installation file.
  *   - Injects ZERO runtime JS, ZERO MutationObserver, ZERO timers, ZERO Canvas.
- *   - Coexists cleanly with agy-capsule and right-side MCP App iframes (Monitor).
- *   - Requires Node 22+ (built-in global WebSocket, zero npm dependencies).
+ *   - Auto-detects host Dark/Light polarity and Strong/High-Contrast mode cleanly
+ *     so <html>, backdrop, sidebar, and cards never split into half-light/half-dark.
+ *   - `watch` mode automatically styles ALL currently open + newly opened + reloaded
+ *     local & SSH windows with a single-instance PID lock.
  *
  * Usage:
- *   node astra-static-css.mjs apply   [--phase orbital|survey|crt] [--mode auto|dark|light] [--row slate-rail|amber-glass|minimal-teal]
+ *   node astra-static-css.mjs apply   [--phase orbital|survey|crt] [--mode auto|dark|light] [--contrast auto|normal|strong] [--row slate-rail|amber-glass|minimal-teal]
+ *   node astra-static-css.mjs watch   [--phase orbital|survey|crt] [--mode auto|dark|light] [--contrast auto|normal|strong] [--row slate-rail|amber-glass|minimal-teal]
  *   node astra-static-css.mjs remove
  *   node astra-static-css.mjs status
- *   node astra-static-css.mjs watch   [--phase orbital|survey|crt] [--mode auto|dark|light] [--row slate-rail|amber-glass|minimal-teal]
  */
 
 import fs from 'node:fs';
@@ -29,9 +29,11 @@ import { fileURLToPath } from 'node:url';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const CSS_PATH = path.join(SCRIPT_DIR, 'ad-astra-static.css');
+const PID_FILE = path.join(os.tmpdir(), 'ad-astra-static-css-watch.pid');
 const STYLE_ID = 'ad-astra-static-css';
 const VALID_PHASES = new Set(['orbital', 'survey', 'crt']);
 const VALID_MODES = new Set(['auto', 'dark', 'light']);
+const VALID_CONTRASTS = new Set(['auto', 'normal', 'strong']);
 const VALID_ROWS = new Set(['slate-rail', 'amber-glass', 'minimal-teal']);
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1', '[::1]']);
 const DENIED_PATH_RX = /^\/(?:viewer|preview|sandbox|stream|api|assets|static|files|devtools|__devtools__|node_modules)(?:\/|$)/i;
@@ -95,7 +97,6 @@ export function isTrustedHubTarget(target) {
   if (!LOOPBACK_HOSTS.has(u.hostname.toLowerCase())) return false;
   if (DENIED_PATH_RX.test(u.pathname)) return false;
   const title = String(target.title || '');
-  // Match standard Antigravity desktop & SSH windows; page-side guard still enforces electronNative/nativeStorage
   if (/antigravity/i.test(title)) return true;
   if (u.pathname === '/' || /^\/(?:chat|conversation|session)(?:\/|$)/i.test(u.pathname)) return true;
   return false;
@@ -194,7 +195,7 @@ class MiniCdp {
   }
 }
 
-export function buildApplyScript(cssText, phase, mode, activeRow = 'slate-rail') {
+export function buildApplyScript(cssText, phase, mode, activeRow = 'slate-rail', contrast = 'auto') {
   const cleanCss = String(cssText).replace(/\/\*[\s\S]*?\*\//g, '').trim();
   return `(() => {
   try {
@@ -203,21 +204,84 @@ export function buildApplyScript(cssText, phase, mode, activeRow = 'slate-rail')
     if (!isHub) return { skipped: 'not-hub' };
     const root = document.documentElement;
     if (!root) return { skipped: 'no-root' };
-    root.setAttribute('data-astra-static-phase', ${JSON.stringify(phase)});
-    root.setAttribute('data-astra-active-row', ${JSON.stringify(activeRow)});
-    if (${JSON.stringify(mode)} === 'auto') {
-      root.removeAttribute('data-astra-static-mode');
-    } else {
-      root.setAttribute('data-astra-static-mode', ${JSON.stringify(mode)});
+
+    const existing = document.getElementById(${JSON.stringify(STYLE_ID)});
+    if (existing) existing.disabled = true;
+
+    let resolvedMode = ${JSON.stringify(mode)};
+    if (resolvedMode === 'auto') {
+      const hasDarkClass = Boolean(
+        root.classList.contains('dark') ||
+        root.classList.contains('theme-dark') ||
+        document.body?.classList.contains('dark') ||
+        document.body?.classList.contains('theme-dark') ||
+        document.querySelector('[data-theme="dark"], .dark, .theme-dark')
+      );
+      const hasLightClass = Boolean(
+        root.classList.contains('light') ||
+        root.classList.contains('theme-light') ||
+        document.body?.classList.contains('light') ||
+        document.body?.classList.contains('theme-light')
+      );
+      if (hasDarkClass) {
+        resolvedMode = 'dark';
+      } else if (hasLightClass) {
+        resolvedMode = 'light';
+      } else {
+        const probe = document.querySelector('div[role="navigation"]') || document.body || root;
+        const bg = probe && typeof getComputedStyle === 'function' ? getComputedStyle(probe).backgroundColor : '';
+        const nums = bg ? bg.match(/[\\d.]+/g) : null;
+        if (nums && nums.length >= 3 && (nums.length < 4 || Number(nums[3]) >= 0.4)) {
+          const lum = (0.2126 * Number(nums[0]) + 0.7152 * Number(nums[1]) + 0.0722 * Number(nums[2])) / 255;
+          resolvedMode = lum < 0.5 ? 'dark' : 'light';
+        } else if (typeof matchMedia === 'function') {
+          resolvedMode = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        } else {
+          resolvedMode = 'dark';
+        }
+      }
     }
-    let el = document.getElementById(${JSON.stringify(STYLE_ID)});
+
+    let resolvedContrast = ${JSON.stringify(contrast)};
+    if (resolvedContrast === 'auto') {
+      const hasStrongMarker = Boolean(
+        root.getAttribute('data-contrast') === 'strong' ||
+        document.body?.getAttribute('data-contrast') === 'strong' ||
+        root.classList.contains('contrast-strong') ||
+        root.classList.contains('high-contrast') ||
+        document.body?.classList.contains('contrast-strong') ||
+        document.body?.classList.contains('high-contrast') ||
+        document.querySelector('[data-contrast="strong"], .contrast-strong, .high-contrast') ||
+        (typeof matchMedia === 'function' && matchMedia('(prefers-contrast: more)').matches)
+      );
+      resolvedContrast = hasStrongMarker ? 'strong' : 'normal';
+    }
+
+    root.setAttribute('data-astra-static-phase', ${JSON.stringify(phase)});
+    root.setAttribute('data-astra-static-mode', resolvedMode);
+    root.setAttribute('data-astra-active-row', ${JSON.stringify(activeRow)});
+    if (resolvedContrast === 'strong') {
+      root.setAttribute('data-astra-contrast', 'strong');
+    } else {
+      root.removeAttribute('data-astra-contrast');
+    }
+
+    let el = existing;
     if (!el) {
       el = document.createElement('style');
       el.id = ${JSON.stringify(STYLE_ID)};
       (document.head || root).appendChild(el);
     }
+    el.disabled = false;
     el.textContent = ${JSON.stringify(cleanCss)};
-    return { applied: true, bytes: el.textContent.length, phase: ${JSON.stringify(phase)}, mode: ${JSON.stringify(mode)}, row: ${JSON.stringify(activeRow)} };
+    return {
+      applied: true,
+      bytes: el.textContent.length,
+      phase: ${JSON.stringify(phase)},
+      mode: resolvedMode,
+      contrast: resolvedContrast,
+      row: ${JSON.stringify(activeRow)},
+    };
   } catch (err) {
     return { error: String(err) };
   }
@@ -229,9 +293,11 @@ export function buildRemoveScript() {
   const el = document.getElementById(${JSON.stringify(STYLE_ID)});
   const removed = Boolean(el);
   if (el) el.remove();
-  document.documentElement?.removeAttribute('data-astra-static-phase');
-  document.documentElement?.removeAttribute('data-astra-static-mode');
-  document.documentElement?.removeAttribute('data-astra-active-row');
+  const root = document.documentElement;
+  root?.removeAttribute('data-astra-static-phase');
+  root?.removeAttribute('data-astra-static-mode');
+  root?.removeAttribute('data-astra-active-row');
+  root?.removeAttribute('data-astra-contrast');
   return { removed };
 })();`;
 }
@@ -239,15 +305,34 @@ export function buildRemoveScript() {
 export function buildStatusScript() {
   return `(() => {
   const el = document.getElementById(${JSON.stringify(STYLE_ID)});
+  const root = document.documentElement;
   return {
     active: Boolean(el),
     bytes: el ? el.textContent.length : 0,
-    phase: document.documentElement?.getAttribute('data-astra-static-phase') || null,
-    mode: document.documentElement?.getAttribute('data-astra-static-mode') || 'auto',
-    row: document.documentElement?.getAttribute('data-astra-active-row') || 'slate-rail',
+    phase: root?.getAttribute('data-astra-static-phase') || null,
+    mode: root?.getAttribute('data-astra-static-mode') || 'dark',
+    contrast: root?.getAttribute('data-astra-contrast') || 'normal',
+    row: root?.getAttribute('data-astra-active-row') || 'slate-rail',
     title: document.title,
   };
 })();`;
+}
+
+function replacePreviousWatcher() {
+  try {
+    const prev = Number(fs.readFileSync(PID_FILE, 'utf8').trim());
+    if (Number.isInteger(prev) && prev > 0 && prev !== process.pid) {
+      try { process.kill(prev, 'SIGTERM'); } catch { /* already gone */ }
+    }
+  } catch { /* no previous pid */ }
+  try { fs.writeFileSync(PID_FILE, String(process.pid), 'utf8'); } catch { /* ignore */ }
+}
+
+function clearWatcherPid() {
+  try {
+    const cur = Number(fs.readFileSync(PID_FILE, 'utf8').trim());
+    if (cur === process.pid) fs.unlinkSync(PID_FILE);
+  } catch { /* ignore */ }
 }
 
 async function evalOnTarget(cdp, targetId, expression, registerOnNewDocument = false) {
@@ -271,12 +356,20 @@ async function evalOnTarget(cdp, targetId, expression, registerOnNewDocument = f
 }
 
 function parseArgs(argv) {
-  const opts = { action: 'apply', phase: 'orbital', mode: 'auto', row: 'slate-rail', portFile: null };
+  const opts = {
+    action: 'apply',
+    phase: 'orbital',
+    mode: 'auto',
+    contrast: 'auto',
+    row: 'slate-rail',
+    portFile: null,
+  };
   const positional = [];
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--phase' && argv[i + 1]) { opts.phase = argv[++i]; continue; }
     if (a === '--mode' && argv[i + 1]) { opts.mode = argv[++i]; continue; }
+    if (a === '--contrast' && argv[i + 1]) { opts.contrast = argv[++i]; continue; }
     if (a === '--row' && argv[i + 1]) { opts.row = argv[++i]; continue; }
     if (a === '--port-file' && argv[i + 1]) { opts.portFile = argv[++i]; continue; }
     if (a === '-h' || a === '--help') { opts.action = 'help'; continue; }
@@ -288,6 +381,9 @@ function parseArgs(argv) {
   }
   if (!VALID_MODES.has(opts.mode)) {
     throw new Error(`无效 --mode=${opts.mode}，可选: auto | dark | light`);
+  }
+  if (!VALID_CONTRASTS.has(opts.contrast)) {
+    throw new Error(`无效 --contrast=${opts.contrast}，可选: auto | normal | strong`);
   }
   if (!VALID_ROWS.has(opts.row)) {
     throw new Error(`无效 --row=${opts.row}，可选: slate-rail | amber-glass | minimal-teal`);
@@ -309,7 +405,7 @@ async function runOnce(opts) {
     const cssText = opts.action === 'apply' ? fs.readFileSync(CSS_PATH, 'utf8') : '';
     const script =
       opts.action === 'apply'
-        ? buildApplyScript(cssText, opts.phase, opts.mode, opts.row)
+        ? buildApplyScript(cssText, opts.phase, opts.mode, opts.row, opts.contrast)
         : opts.action === 'remove'
           ? buildRemoveScript()
           : buildStatusScript();
@@ -319,17 +415,17 @@ async function runOnce(opts) {
       const { value } = await evalOnTarget(cdp, t.targetId, script, false);
       if (opts.action === 'apply' && value?.applied) {
         hitCount += 1;
-        log('info', `已注入静态主题到窗口「${t.title}」(${value.bytes} bytes, phase=${value.phase}, mode=${value.mode}, row=${value.row})`);
+        log('info', `已注入窗口「${t.title}」(${value.bytes} bytes, phase=${value.phase}, mode=${value.mode}, contrast=${value.contrast}, row=${value.row})`);
       } else if (opts.action === 'remove') {
         hitCount += value?.removed ? 1 : 0;
         log('info', `窗口「${t.title}」: ${value?.removed ? '已移除静态主题' : '未注入，无需移除'}`);
       } else if (opts.action === 'status') {
-        log('info', `窗口「${t.title}」: active=${Boolean(value?.active)}, bytes=${value?.bytes ?? 0}, phase=${value?.phase ?? '-'}, mode=${value?.mode ?? 'auto'}, row=${value?.row ?? 'slate-rail'}`);
+        log('info', `窗口「${t.title}」: active=${Boolean(value?.active)}, mode=${value?.mode ?? '-'}, contrast=${value?.contrast ?? 'normal'}, row=${value?.row ?? 'slate-rail'}`);
       }
     }
 
     if (opts.action === 'apply') {
-      log('info', `完成：共注入 ${hitCount}/${targets.length} 个窗口（零 JS 运行时，脚本已断开退出）。`);
+      log('info', `完成：共注入 ${hitCount}/${targets.length} 个当前已打开窗口（如需后续新开/SSH/重载窗口自动生效，请运行 watch 模式）。`);
     }
   } finally {
     cdp.close();
@@ -337,15 +433,17 @@ async function runOnce(opts) {
 }
 
 async function runWatch(opts) {
+  replacePreviousWatcher();
   const cssText = fs.readFileSync(CSS_PATH, 'utf8');
-  const script = buildApplyScript(cssText, opts.phase, opts.mode, opts.row);
+  const script = buildApplyScript(cssText, opts.phase, opts.mode, opts.row, opts.contrast);
   let stopping = false;
   let currentCdp = null;
 
   const stop = () => {
     stopping = true;
     currentCdp?.close();
-    log('info', '收到退出信号，停止监听（页面已有静态样式可保留，或运行 remove 移除）。');
+    clearWatcherPid();
+    log('info', '收到退出信号，停止监听。');
     process.exit(0);
   };
   process.on('SIGINT', stop);
@@ -356,35 +454,72 @@ async function runWatch(opts) {
       const { wsUrl, port } = resolveDevToolsWsUrl(opts.portFile);
       const cdp = await MiniCdp.connect(wsUrl);
       currentCdp = cdp;
-      const attachedTargets = new Set();
+      const sessionsByTarget = new Map();
+      const targetMetaBySession = new Map();
 
-      const attachAndApply = async (targetInfo) => {
-        if (!isTrustedHubTarget(targetInfo) || attachedTargets.has(targetInfo.targetId)) return;
-        attachedTargets.add(targetInfo.targetId);
+      const evaluateSession = async (sessionId, title, retryLeft = 2) => {
+        if (cdp.closed) return;
         try {
-          const { value } = await evalOnTarget(cdp, targetInfo.targetId, script, true);
-          if (value?.applied) {
-            log('info', `[watch] 已挂载静态主题到「${targetInfo.title}」(${value.bytes} bytes, phase=${opts.phase}, row=${opts.row})`);
+          const res = await cdp.send(
+            'Runtime.evaluate',
+            { expression: script, returnByValue: true, awaitPromise: false },
+            sessionId
+          );
+          const v = res?.result?.value;
+          if (v?.applied) {
+            log('info', `[watch] 已挂载到「${title || 'Antigravity'}」(mode=${v.mode}, contrast=${v.contrast}, row=${v.row})`);
+          } else if (v?.skipped === 'not-hub' && retryLeft > 0) {
+            setTimeout(() => { void evaluateSession(sessionId, title, retryLeft - 1); }, retryLeft === 2 ? 900 : 2200);
           }
         } catch {
-          attachedTargets.delete(targetInfo.targetId);
+          // Session closed or navigating
+        }
+      };
+
+      const attachTarget = async (targetInfo) => {
+        if (!isTrustedHubTarget(targetInfo)) return;
+        const existingSid = sessionsByTarget.get(targetInfo.targetId);
+        if (existingSid) {
+          targetMetaBySession.set(existingSid, targetInfo.title || 'Antigravity');
+          return;
+        }
+        sessionsByTarget.set(targetInfo.targetId, 'attaching');
+        try {
+          const { sessionId, value } = await evalOnTarget(cdp, targetInfo.targetId, script, true);
+          sessionsByTarget.set(targetInfo.targetId, sessionId);
+          targetMetaBySession.set(sessionId, targetInfo.title || 'Antigravity');
+          if (value?.applied) {
+            log('info', `[watch] 已挂载到「${targetInfo.title || 'Antigravity'}」(mode=${value.mode}, contrast=${value.contrast}, row=${value.row})`);
+          } else if (value?.skipped === 'not-hub') {
+            setTimeout(() => { void evaluateSession(sessionId, targetInfo.title, 2); }, 900);
+          }
+        } catch {
+          sessionsByTarget.delete(targetInfo.targetId);
         }
       };
 
       await cdp.send('Target.setDiscoverTargets', { discover: true });
       cdp.onEvent((msg) => {
         if (msg.method === 'Target.targetCreated' || msg.method === 'Target.targetInfoChanged') {
-          void attachAndApply(msg.params?.targetInfo);
+          void attachTarget(msg.params?.targetInfo);
         } else if (msg.method === 'Target.targetDestroyed') {
-          attachedTargets.delete(msg.params?.targetId);
+          const sid = sessionsByTarget.get(msg.params?.targetId);
+          if (sid) targetMetaBySession.delete(sid);
+          sessionsByTarget.delete(msg.params?.targetId);
+        } else if (
+          (msg.method === 'Page.domContentLoaded' || msg.method === 'Page.loadEventFired') &&
+          msg.sessionId &&
+          targetMetaBySession.has(msg.sessionId)
+        ) {
+          void evaluateSession(msg.sessionId, targetMetaBySession.get(msg.sessionId), 1);
         }
       });
 
       const { targetInfos = [] } = await cdp.send('Target.getTargets');
       for (const t of targetInfos) {
-        await attachAndApply(t);
+        await attachTarget(t);
       }
-      log('info', `[watch] 正在监听 Antigravity (127.0.0.1:${port})，Reload Window 或新窗口会自动重挂静态 CSS。`);
+      log('info', `[watch] 正在守护 Antigravity (127.0.0.1:${port})，所有已开/新开/SSH/重载窗口均会自动挂载静态 CSS。`);
 
       await new Promise((resolve) => cdp.onClose(resolve));
       currentCdp = null;
@@ -410,10 +545,10 @@ if (isMain) {
       console.log(
         'Ad Astra Standalone Static CSS Theme (Zero-ASAR, Zero-JS, Zero-Animation)\n\n' +
         'Usage:\n' +
-        '  node astra-static-css.mjs apply   [--phase orbital|survey|crt] [--mode auto|dark|light] [--row slate-rail|amber-glass|minimal-teal]\n' +
+        '  node astra-static-css.mjs apply   [--phase orbital|survey|crt] [--mode auto|dark|light] [--contrast auto|normal|strong] [--row slate-rail|amber-glass|minimal-teal]\n' +
+        '  node astra-static-css.mjs watch   [--phase orbital|survey|crt] [--mode auto|dark|light] [--contrast auto|normal|strong] [--row slate-rail|amber-glass|minimal-teal]\n' +
         '  node astra-static-css.mjs remove\n' +
-        '  node astra-static-css.mjs status\n' +
-        '  node astra-static-css.mjs watch   [--phase orbital|survey|crt] [--mode auto|dark|light] [--row slate-rail|amber-glass|minimal-teal]\n'
+        '  node astra-static-css.mjs status\n'
       );
       process.exit(0);
     }
@@ -422,7 +557,7 @@ if (isMain) {
     } else if (opts.action === 'apply' || opts.action === 'remove' || opts.action === 'status') {
       await runOnce(opts);
     } else {
-      throw new Error(`未知命令: ${opts.action}（支持 apply | remove | status | watch）`);
+      throw new Error(`未知命令: ${opts.action}（支持 apply | watch | remove | status）`);
     }
   } catch (err) {
     log('error', err instanceof Error ? err.message : String(err));

@@ -3,8 +3,9 @@
  * Automated verifier for standalone static-css-companion (Scheme C):
  *   1. Enforces strict zero-lag CSS contract (no :has(), no backdrop-filter,
  *      no @keyframes/animation, no will-change).
- *   2. Verifies standalone grid, atmospheric glows, chromatic orbital SVG data URI,
- *      tri-stripe bars, and all 3 dark active-row designs are present.
+ *   2. Verifies single-source <html> polarity lock, high-contrast tokens,
+ *      crisp CSS grid, atmospheric glows, chromatic orbital SVG data URIs,
+ *      tri-stripe bars, user-message-bubble command card, and 3 active-row styles.
  *   3. Verifies script generation and trusted-target filtering logic.
  */
 
@@ -23,7 +24,6 @@ const DIR = path.dirname(fileURLToPath(import.meta.url));
 const cssPath = path.join(DIR, 'ad-astra-static.css');
 const css = fs.readFileSync(cssPath, 'utf8');
 
-// 1. Strip comments before scanning rules
 const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 const forbidden = [
@@ -42,8 +42,9 @@ for (const item of forbidden) {
   );
 }
 
-// 2. Verify required visual & standalone theme elements exist
 for (const required of [
+  'html[data-astra-static-mode="light"]',
+  'html[data-astra-contrast="strong"]',
   '--astra-grid-minor:',
   '--astra-grid-major:',
   '--astra-glow-horizon:',
@@ -66,18 +67,18 @@ for (const required of [
   assert.equal(css.includes(required), true, `Missing required visual rule/token: ${required}`);
 }
 
-// 3. Verify generated scripts are valid JS syntax and contain zero MutationObserver / rAF / setInterval
 for (const row of ['slate-rail', 'amber-glass', 'minimal-teal']) {
-  const applyJs = buildApplyScript(css, 'orbital', 'auto', row);
-  new Function(applyJs);
-  for (const bannedApi of ['MutationObserver', 'requestAnimationFrame', 'setInterval', 'getBoundingClientRect']) {
-    assert.equal(applyJs.includes(bannedApi), false, `apply(${row}) must not reference ${bannedApi}`);
+  for (const contrast of ['auto', 'normal', 'strong']) {
+    const applyJs = buildApplyScript(css, 'orbital', 'auto', row, contrast);
+    new Function(applyJs);
+    for (const bannedApi of ['MutationObserver', 'requestAnimationFrame', 'setInterval', 'getBoundingClientRect']) {
+      assert.equal(applyJs.includes(bannedApi), false, `apply(${row},${contrast}) must not reference ${bannedApi}`);
+    }
   }
 }
 new Function(buildRemoveScript());
 new Function(buildStatusScript());
 
-// 4. Verify target trust guard rejects preview/iframe/non-loopback pages
 assert.equal(
   isTrustedHubTarget({ type: 'page', url: 'http://127.0.0.1:41234/', title: 'Antigravity' }),
   true
@@ -104,6 +105,8 @@ console.log(
     {
       verified: true,
       standalone: true,
+      single_root_polarity_lock: true,
+      high_contrast_supported: true,
       css_bytes: Buffer.byteLength(css, 'utf8'),
       css_lines: css.split(/\r?\n/).length,
       active_row_styles: ['slate-rail', 'amber-glass', 'minimal-teal'],
