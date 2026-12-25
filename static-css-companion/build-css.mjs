@@ -525,14 +525,73 @@ html[data-astra-sidebar-tint="crimson-dusk"]:not([data-astra-static-mode="light"
  * 1. Standalone Host Theme Token Bridge (inherits single source from <html>)
  * -------------------------------------------------------------------------- */
 :root,
-body,
+body {
+  /* Keep solid --astra-bg on <html>/<body> so third-party sidecar iframes (e.g. agy-capsule) that receive theme-change --background from documentElement stay crisp dark instead of falling back to Chromium's white canvas. */
+  --background: var(--astra-bg) !important;
+  --content: var(--astra-bg) !important;
+  --shell: var(--astra-bg) !important;
+  --body-background: var(--astra-bg) !important;
+  --bg-canvas: var(--astra-bg) !important;
+  --bg-primary: var(--astra-bg) !important;
+  --bg-secondary: var(--astra-bg-2) !important;
+  --bg-surface: var(--astra-elev) !important;
+  --bg-app: var(--astra-bg) !important;
+  --bg-header: var(--astra-side) !important;
+  --bg-titlebar: var(--astra-side) !important;
+  --color-background: var(--astra-bg) !important;
+  --color-bg: var(--astra-bg) !important;
+  --color-bg-primary: var(--astra-bg) !important;
+  --titlebar-bg: var(--astra-side) !important;
+  --header-bg: var(--astra-side) !important;
+  --window-bg: var(--astra-bg) !important;
+  --surface: var(--astra-elev) !important;
+  --surface-primary: var(--astra-bg) !important;
+  --surface-secondary: var(--astra-bg-2) !important;
+  --sidebar: var(--astra-side) !important;
+  --bg-sidebar: var(--astra-side) !important;
+  --color-sidebar: var(--astra-side) !important;
+  --sidebar-background: var(--astra-side) !important;
+  --sidebar-foreground: var(--astra-ink) !important;
+  --sidebar-primary: var(--astra-accent) !important;
+  --sidebar-primary-foreground: var(--astra-accent-ink) !important;
+  --sidebar-secondary: var(--astra-active-bg) !important;
+  --sidebar-accent: var(--astra-side-hover) !important;
+  --sidebar-accent-foreground: var(--astra-ink) !important;
+  --sidebar-border: var(--astra-line) !important;
+  --card: var(--astra-elev) !important;
+  --card-border: var(--astra-line) !important;
+  --card-foreground: var(--astra-ink) !important;
+  --color-card: var(--astra-elev) !important;
+  --popover: var(--astra-pop-bg) !important;
+  --color-popover: var(--astra-pop-bg) !important;
+  --popover-foreground: var(--astra-ink) !important;
+  --secondary: var(--astra-bg-2) !important;
+  --secondary-foreground: var(--astra-ink) !important;
+  --muted: var(--astra-bg-2) !important;
+  --muted-foreground: var(--astra-ink-2) !important;
+  --placeholder: var(--astra-ink-3) !important;
+  --link: var(--astra-teal) !important;
+  --scrim: var(--astra-scrim) !important;
+  --accent: var(--astra-accent-soft) !important;
+  --accent-foreground: var(--astra-ink) !important;
+  --border: var(--astra-line) !important;
+  --color-border: var(--astra-line) !important;
+  --input: var(--astra-line) !important;
+  --ring: var(--astra-accent-ring) !important;
+  --foreground: var(--astra-ink) !important;
+  --color-foreground: var(--astra-ink) !important;
+  --primary: var(--astra-accent) !important;
+  --primary-foreground: var(--astra-accent-ink) !important;
+  --color-brand-primary: var(--astra-accent) !important;
+}
+
+/* Inside #root React layout tree, make canvas tokens transparent so all panes, empty tabs, Monitor & Ad Astra Static reveal body::before/::after continuously */
 #root,
-.dark,
-.light,
-.theme-dark,
-.theme-light,
-[data-theme] {
-  /* Make host canvas tokens transparent so ANY right-pane wrapper, empty tab, or SafeContentFrame reading var(--background/--content/--shell) reveals the continuous full-window orbital backdrop; html keeps solid --astra-bg floor behind body::before/::after. */
+#root .dark,
+#root .light,
+#root .theme-dark,
+#root .theme-light,
+#root [data-theme] {
   --background: transparent !important;
   --content: transparent !important;
   --shell: transparent !important;
