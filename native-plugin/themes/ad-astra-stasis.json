@@ -56,7 +56,7 @@
     "chatColumn": {
       "src": "assets/survey-dark-col.svg",
       "rendering": "auto",
-      "opacity": 0.9
+      "opacity": 0.92
     }
   }
 }

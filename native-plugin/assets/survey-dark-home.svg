@@ -1,42 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">
-  <style>
-    @keyframes orbitDrift {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    @keyframes pulseNode {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 0.95; }
-    }
-    .orbit-spin {
-      transform-origin: 800px 410px;
-      animation: orbitDrift 180s linear infinite;
-    }
-    .compass-spin {
-      transform-origin: 1320px 250px;
-      animation: orbitDrift 140s linear infinite reverse;
-    }
-    .node-pulse {
-      animation: pulseNode 4.2s ease-in-out infinite;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .orbit-spin, .compass-spin, .node-pulse { animation: none; }
-    }
-  </style>
   <defs>
     <pattern id="gridMinor" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M24 0H0V24" stroke="#f2ece0" stroke-width="0.7" stroke-opacity="0.045"/>
+      <path d="M24 0H0V24" stroke="#f2ece0" stroke-width="0.7" stroke-opacity="0.052"/>
     </pattern>
     <pattern id="gridMajor" width="144" height="144" patternUnits="userSpaceOnUse">
       <rect width="144" height="144" fill="url(#gridMinor)"/>
-      <path d="M144 0H0V144" stroke="#c2491d" stroke-width="0.9" stroke-opacity="0.11"/>
+      <path d="M144 0H0V144" stroke="#c2491d" stroke-width="0.9" stroke-opacity="0.125"/>
     </pattern>
-    <radialGradient id="glowA" cx="76%" cy="18%" r="48%">
-      <stop offset="0%" stop-color="#eb7626" stop-opacity="0.15"/>
+    <radialGradient id="glowA" cx="76%" cy="20%" r="48%">
+      <stop offset="0%" stop-color="#eb7626" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#161615" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowB" cx="20%" cy="62%" r="42%">
-      <stop offset="0%" stop-color="#f4a853" stop-opacity="0.15"/>
+    <radialGradient id="glowB" cx="22%" cy="62%" r="42%">
+      <stop offset="0%" stop-color="#f4a853" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#161615" stop-opacity="0"/>
     </radialGradient>
   </defs>
@@ -48,22 +24,50 @@
   <rect width="1600" height="900" fill="url(#gridMajor)"/>
   
 
-  <!-- Top Rhine Lab Quad-Stripe Crown Hairline -->
-  <g opacity="0.88">
-    <rect x="0" y="0" width="400" height="3" fill="#c2491d"/>
-    <rect x="400" y="0" width="400" height="3" fill="#eb7626"/>
-    <rect x="800" y="0" width="400" height="3" fill="#f4a853"/>
-    <rect x="1200" y="0" width="400" height="3" fill="#b8421a"/>
+  <!-- Top Rhine Lab Signature 3-Color Crown Bar -->
+  <g opacity="0.94">
+    <rect x="0" y="0" width="544" height="3.5" fill="#eb7626"/>
+    <rect x="544" y="0" width="528" height="3.5" fill="#f4a853"/>
+    <rect x="1072" y="0" width="528" height="3.5" fill="#c2491d"/>
+  </g>
+
+  <!-- Static micro-stars (dark phases) -->
+  <g>
+    <rect x="136.6" y="121.7" width="2.0" height="2.0" fill="#f4a853" fill-opacity="0.52"/>
+    <rect x="448.5" y="389.7" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="760.4" y="657.7" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="1072.3" y="115.7" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="1384.2" y="383.6" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.52"/>
+    <rect x="176.2" y="651.6" width="1.3" height="1.3" fill="#f4a853" fill-opacity="0.30"/>
+    <rect x="488.1" y="109.6" width="2.0" height="2.0" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="800.0" y="377.6" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="1111.9" y="645.6" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.52"/>
+    <rect x="1423.8" y="103.6" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="215.8" y="371.6" width="1.3" height="1.3" fill="#f4a853" fill-opacity="0.30"/>
+    <rect x="527.7" y="639.6" width="1.3" height="1.3" fill="#eb7626" fill-opacity="0.30"/>
+    <rect x="839.6" y="97.6" width="2.0" height="2.0" fill="#f2ece0" fill-opacity="0.52"/>
+    <rect x="1151.5" y="365.6" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="1463.4" y="633.5" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="255.3" y="91.5" width="1.3" height="1.3" fill="#f4a853" fill-opacity="0.30"/>
+    <rect x="567.2" y="359.5" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.52"/>
+    <rect x="879.2" y="627.5" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="1191.1" y="85.5" width="2.0" height="2.0" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="1503.0" y="353.5" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="294.9" y="621.5" width="1.3" height="1.3" fill="#f4a853" fill-opacity="0.52"/>
+    <rect x="606.8" y="79.5" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="918.8" y="347.5" width="1.3" height="1.3" fill="#eb7626" fill-opacity="0.30"/>
+    <rect x="1230.7" y="615.4" width="1.3" height="1.3" fill="#f2ece0" fill-opacity="0.30"/>
+    <rect x="1542.6" y="73.4" width="2.0" height="2.0" fill="#f2ece0" fill-opacity="0.52"/>
+    <rect x="334.5" y="341.4" width="1.3" height="1.3" fill="#f4a853" fill-opacity="0.30"/>
   </g>
 
   <!-- Upper Telemetry Header Strip -->
   <g font-family="ui-monospace, 'IBM Plex Mono', Consolas, monospace" font-size="10" letter-spacing="1.4">
     <rect x="64" y="34" width="196" height="18" fill="#f2ece0" fill-opacity="0.82"/>
     <text x="74" y="46.5" fill="#161615" font-weight="700">OP. LONE TRAIL // RL-OS</text>
-    <circle cx="278" cy="43" r="3" fill="#eb7626" class="node-pulse"/>
-    <text x="290" y="46.5" fill="#eb7626" fill-opacity="0.88">RL-04 // ARC-01</text>
+    <circle cx="278" cy="43" r="3" fill="#eb7626"/>
+    <text x="290" y="46.5" fill="#eb7626" fill-opacity="0.90">RL-04 // ARC-01</text>
     <text x="462" y="46.5" fill="#f2ece0" fill-opacity="0.48">31°14'N · 121°28'E · ALT 408.2 KM</text>
-    <!-- Mini quad-stripe legend -->
     <rect x="758" y="39" width="9" height="8" fill="#c2491d"/>
     <rect x="767" y="39" width="9" height="8" fill="#eb7626"/>
     <rect x="776" y="39" width="9" height="8" fill="#f4a853"/>
@@ -72,40 +76,36 @@
     <line x1="64" y1="62" x2="1536" y2="62" stroke="#f2ece0" stroke-width="0.8" stroke-opacity="0.16"/>
   </g>
 
-  <!-- Signature Rhine Lab Inclined Orbital Trajectory Field -->
+  <!-- Signature Rhine Lab Inclined Orbital Trajectory Field (100% Static) -->
   <g opacity="0.44">
-    <!-- Primary inclined orbital ellipse (apogee top-right, perigee lower-left) -->
     <g transform="rotate(-17 800 410)">
-      <ellipse cx="800" cy="410" rx="590" ry="188" stroke="#f4a853" stroke-width="1.25" stroke-opacity="0.88"/>
-      <ellipse cx="800" cy="410" rx="648" ry="214" stroke="#c2491d" stroke-width="1" stroke-dasharray="6 9" stroke-opacity="0.72"/>
-      <ellipse cx="800" cy="410" rx="512" ry="156" stroke="#f2ece0" stroke-width="0.8" stroke-dasharray="2 10" stroke-opacity="0.45"/>
-      <!-- Apogee & Perigee markers -->
+      <ellipse cx="800" cy="410" rx="590" ry="188" stroke="#f4a853" stroke-width="1.3" stroke-opacity="0.90"/>
+      <ellipse cx="800" cy="410" rx="648" ry="214" stroke="#c2491d" stroke-width="1" stroke-dasharray="6 9" stroke-opacity="0.74"/>
+      <ellipse cx="800" cy="410" rx="512" ry="156" stroke="#f2ece0" stroke-width="0.8" stroke-dasharray="2 10" stroke-opacity="0.44"/>
       <circle cx="1390" cy="410" r="6" stroke="#f4a853" stroke-width="1.2"/>
       <circle cx="1390" cy="410" r="2.5" fill="#f4a853"/>
       <circle cx="210" cy="410" r="5" stroke="#eb7626" stroke-width="1.2"/>
       <circle cx="210" cy="410" r="2.2" fill="#eb7626"/>
-      <!-- Orbital node on upper arc -->
       <circle cx="980" cy="231" r="4" fill="#c2491d"/>
       <line x1="800" y1="196" x2="800" y2="624" stroke="#f2ece0" stroke-width="0.7" stroke-dasharray="3 9" stroke-opacity="0.28"/>
       <line x1="152" y1="410" x2="1448" y2="410" stroke="#f2ece0" stroke-width="0.7" stroke-dasharray="3 9" stroke-opacity="0.28"/>
     </g>
     <!-- Concentric polar orbital reference rings -->
-    <g class="orbit-spin">
-      <circle cx="800" cy="410" r="310" stroke="#f2ece0" stroke-width="0.8" stroke-dasharray="28 16 6 16" stroke-opacity="0.34"/>
-      <circle cx="800" cy="410" r="430" stroke="#c2491d" stroke-width="0.75" stroke-dasharray="4 12" stroke-opacity="0.30"/>
+    <circle cx="800" cy="410" r="310" stroke="#f2ece0" stroke-width="0.8" stroke-dasharray="28 16 6 16" stroke-opacity="0.34"/>
+    <circle cx="800" cy="410" r="430" stroke="#c2491d" stroke-width="0.75" stroke-dasharray="4 12" stroke-opacity="0.30"/>
+    <!-- Upper-right precision orbital compass reticle -->
+    <g opacity="0.78">
+      <circle cx="1310" cy="260" r="118" stroke="#f2ece0" stroke-width="0.85" stroke-dasharray="22 10 5 10" stroke-opacity="0.45"/>
+      <path d="M1417.4 260.0L1433.9 260.0M1423.2 274.9L1427.6 275.5M1420.3 289.6L1424.5 290.7M1415.5 303.7L1419.6 305.4M1406.6 315.8L1414.2 320.2M1400.6 329.5L1404.1 332.2M1390.8 340.8L1393.9 343.9M1379.5 350.6L1382.2 354.1M1365.8 356.6L1370.2 364.2M1353.7 365.5L1355.4 369.6M1339.6 370.3L1340.7 374.5M1324.9 373.2L1325.5 377.6M1310.0 367.4L1310.0 383.9M1295.1 373.2L1294.5 377.6M1280.4 370.3L1279.3 374.5M1266.3 365.5L1264.6 369.6M1254.2 356.6L1249.8 364.2M1240.5 350.6L1237.8 354.1M1229.2 340.8L1226.1 343.9M1219.4 329.5L1215.9 332.2M1213.4 315.8L1205.8 320.2M1204.5 303.7L1200.4 305.4M1199.7 289.6L1195.5 290.7M1196.8 274.9L1192.4 275.5M1202.6 260.0L1186.1 260.0M1196.8 245.1L1192.4 244.5M1199.7 230.4L1195.5 229.3M1204.5 216.3L1200.4 214.6M1213.4 204.2L1205.8 199.8M1219.4 190.5L1215.9 187.8M1229.2 179.2L1226.1 176.1M1240.5 169.4L1237.8 165.9M1254.2 163.4L1249.8 155.8M1266.3 154.5L1264.6 150.4M1280.4 149.7L1279.3 145.5M1295.1 146.8L1294.5 142.4M1310.0 152.6L1310.0 136.1M1324.9 146.8L1325.5 142.4M1339.6 149.7L1340.7 145.5M1353.7 154.5L1355.4 150.4M1365.8 163.4L1370.2 155.8M1379.5 169.4L1382.2 165.9M1390.8 179.2L1393.9 176.1M1400.6 190.5L1404.1 187.8M1406.6 204.2L1414.2 199.8M1415.5 216.3L1419.6 214.6M1420.3 230.4L1424.5 229.3M1423.2 245.1L1427.6 244.5" stroke="#f2ece0" stroke-width="0.85" stroke-opacity="0.38"/>
+      <circle cx="1310" cy="260" r="82" stroke="#f4a853" stroke-width="0.85" stroke-dasharray="14 8" stroke-opacity="0.54"/>
+      <path d="M1310 130V146M1310 374V390M1180 260H1196M1424 260H1440" stroke="#f2ece0" stroke-width="1" stroke-opacity="0.55"/>
     </g>
-    <!-- Secondary upper-right orbital compass reticle -->
-    <g class="compass-spin" opacity="0.72">
-      <circle cx="1320" cy="250" r="118" stroke="#f2ece0" stroke-width="0.85" stroke-dasharray="22 10 5 10" stroke-opacity="0.45"/>
-      <circle cx="1320" cy="250" r="82" stroke="#f4a853" stroke-width="0.8" stroke-dasharray="14 8" stroke-opacity="0.52"/>
-      <path d="M1320 120V136M1320 364V380M1190 250H1206M1434 250H1450" stroke="#f2ece0" stroke-width="1" stroke-opacity="0.55"/>
-    </g>
-    <!-- Sweeping horizon arc -->
+    <!-- Sweeping horizon arcs -->
     <path d="M110 740 Q 800 470 1520 620" stroke="#f2ece0" stroke-width="1" stroke-opacity="0.38"/>
     <path d="M170 764 Q 820 510 1520 656" stroke="#c2491d" stroke-width="0.9" stroke-dasharray="5 8" stroke-opacity="0.46"/>
   </g>
 
-  <!-- Rhine Lab Infinity (+/-) Emblem & Telemetry Callouts -->
+  <!-- Rhine Lab Infinity (+/-) Emblem -->
   <g transform="translate(1418, 86)" stroke="#f2ece0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42">
     <path d="M10 18c-3.3 0-6-2.7-6-6s2.7-6 6-6c4.2 0 7.2 4.2 10 6 2.8 1.8 5.8 6 10 6 3.3 0 6-2.7 6-6s-2.7-6-6-6c-4.2 0-7.2 4.2-10 6-2.8 1.8-5.8 6-10 6z"/>
     <line x1="7.5" y1="12" x2="12.5" y2="12" stroke-width="1.3"/>
@@ -115,16 +115,20 @@
 
   <!-- Subtle Aerospace Coordinate Callouts -->
   <g font-family="ui-monospace, 'IBM Plex Mono', Consolas, monospace" font-size="9.5" letter-spacing="1.6" fill="#f2ece0" fill-opacity="0.42">
-    <text x="1228" y="218" fill="#f4a853" fill-opacity="0.62">APOGEE SYNC // INC 51.6°</text>
+    <text x="1220" y="226" fill="#f4a853" fill-opacity="0.65">APOGEE SYNC // INC 51.6°</text>
     <text x="64" y="420">SEC-01</text>
     <text x="64" y="436">ARC-09</text>
     <text x="1536" y="420" text-anchor="end">TRM-04</text>
     <text x="1536" y="436" text-anchor="end">ORB-12</text>
     <text x="64" y="648">PIONEER SURVEY // ARC-01</text>
+    <text x="1536" y="868" text-anchor="end" fill-opacity="0.34">CRT-01 // AD ASTRA · STATIC</text>
   </g>
 
   <!-- Corner Precision Caliper Registration Brackets -->
-  <g stroke="#eb7626" stroke-width="1.4" stroke-opacity="0.58">
-    <path d="M36 92V76H52M1564 92V76H1548M36 694V710H52M1564 694V710H1548"/>
+  <g stroke-width="1.5">
+    <path d="M32 90V74H48" stroke="#eb7626" stroke-opacity="0.72"/>
+    <path d="M1568 90V74H1552" stroke="#c2491d" stroke-opacity="0.64"/>
+    <path d="M32 850V866H48" stroke="#f2ece0" stroke-opacity="0.46"/>
+    <path d="M1568 850V866H1552" stroke="#f4a853" stroke-opacity="0.62"/>
   </g>
 </svg>

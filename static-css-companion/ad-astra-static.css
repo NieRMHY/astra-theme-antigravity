@@ -1,0 +1,404 @@
+/* ==========================================================================
+ * Ad Astra // LONE TRAIL — Pure Static CSS Companion (Scheme C)
+ *
+ * Layered on top of the official `ad-astra-native` UI theme plugin via CDP.
+ * Strict Performance & Cleanliness Contract:
+ *   - ZERO @keyframes / CSS animations
+ *   - ZERO :has() selectors (O(1) Bloom-filter-friendly selectors only)
+ *   - ZERO backdrop-filter / blur
+ *   - ZERO will-change compositor layer explosion
+ *   - ZERO runtime JS / MutationObserver / forced reflow / DOM hijacking
+ *   - Preserves native topbar, SSH switcher, Overview menu, agy-capsule,
+ *     and right-side Endfield Monitor iframe untouched.
+ * ========================================================================== */
+
+:root {
+  --astra-font-ui: "HarmonyOS Sans SC", "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --astra-font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, ui-monospace, monospace;
+
+  /* Default Light Phase: RL-01 Lunar */
+  --astra-bg: #f3f1e8;
+  --astra-bg-2: #eae7dc;
+  --astra-side: #e6e3d8;
+  --astra-elev: #faf9f3;
+  --astra-ink: #181a1f;
+  --astra-ink-2: #3b4048;
+  --astra-ink-3: #59606b;
+  --astra-line: #d1cdc0;
+  --astra-line-soft: #e2dfd4;
+  --astra-side-border: #c6c1b3;
+  --astra-chrome: #16181c;
+  --astra-accent: #b93a32;
+  --astra-accent-soft: rgba(185, 58, 50, 0.14);
+  --astra-ochre: #e59a38;
+  --astra-teal: #2a786e;
+  --astra-teal-bright: #74b8ae;
+  --astra-code-bg: rgba(24, 26, 31, 0.055);
+  --astra-code-ink: #8c3024;
+  --astra-row-active-bg: #16181c;
+  --astra-row-active-ink: #f4f2ea;
+  --astra-row-active-sub: rgba(244, 242, 234, 0.72);
+  --astra-send-bg: #16181c;
+  --astra-send-ink: #f4f2ea;
+  --astra-shadow-card: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --astra-shadow-composer: 0 6px 22px rgba(22, 24, 28, 0.10);
+
+  --astra-tri-stripe: linear-gradient(90deg, #b93a32 0%, #b93a32 34%, #e59a38 34%, #e59a38 67%, #74b8ae 67%, #74b8ae 100%);
+  --astra-quad-stripe-v: linear-gradient(180deg, #74b8ae 0%, #74b8ae 25%, #e59a38 25%, #e59a38 50%, #e0641e 50%, #e0641e 75%, #b93a32 75%, #b93a32 100%);
+  --astra-fastener: radial-gradient(circle, rgba(24, 26, 31, 0.34) 0 1.4px, transparent 1.6px);
+}
+
+/* Dark Phase: RL-02 Starfield (auto-matched to Antigravity native dark mode) */
+:root.dark,
+:root.theme-dark,
+html.dark,
+html.theme-dark,
+body.dark,
+body.theme-dark,
+[data-theme="dark"],
+html[data-astra-static-mode="dark"] {
+  --astra-bg: #111317;
+  --astra-bg-2: #171a20;
+  --astra-side: #0d0f13;
+  --astra-elev: #1b1f26;
+  --astra-ink: #f4f2ea;
+  --astra-ink-2: #a8aeb8;
+  --astra-ink-3: #868e9c;
+  --astra-line: #2a2f3a;
+  --astra-line-soft: #1f242d;
+  --astra-side-border: #343b48;
+  --astra-chrome: #0b0d10;
+  --astra-accent: #d6493f;
+  --astra-accent-soft: rgba(214, 73, 63, 0.20);
+  --astra-ochre: #ebb04c;
+  --astra-teal: #7ec5ba;
+  --astra-teal-bright: #7ec5ba;
+  --astra-code-bg: rgba(255, 255, 255, 0.055);
+  --astra-code-ink: #f0c57b;
+  --astra-row-active-bg: #f4f2ea;
+  --astra-row-active-ink: #16181c;
+  --astra-row-active-sub: rgba(22, 24, 28, 0.68);
+  --astra-send-bg: #f4f2ea;
+  --astra-send-ink: #16181c;
+  --astra-shadow-card: 0 3px 14px rgba(0, 0, 0, 0.28);
+  --astra-shadow-composer: 0 10px 28px rgba(0, 0, 0, 0.42);
+
+  --astra-tri-stripe: linear-gradient(90deg, #d6493f 0%, #d6493f 34%, #ebb04c 34%, #ebb04c 67%, #7ec5ba 67%, #7ec5ba 100%);
+  --astra-quad-stripe-v: linear-gradient(180deg, #82b5a8 0%, #82b5a8 25%, #e5b24d 25%, #e5b24d 50%, #e6782e 50%, #e6782e 75%, #c6412d 75%, #c6412d 100%);
+  --astra-fastener: radial-gradient(circle, rgba(244, 242, 234, 0.34) 0 1.4px, transparent 1.6px);
+}
+
+/* Optional Survey Phase (Stasis dark / Rhine light) */
+html[data-astra-static-phase="survey"] {
+  --astra-accent: #e0641e;
+  --astra-accent-soft: rgba(224, 100, 30, 0.16);
+  --astra-ochre: #f09c46;
+  --astra-teal: #b8421a;
+  --astra-tri-stripe: linear-gradient(90deg, #e0641e 0%, #e0641e 34%, #f09c46 34%, #f09c46 67%, #b8421a 67%, #b8421a 100%);
+  --astra-quad-stripe-v: linear-gradient(180deg, #b8421a 0%, #b8421a 25%, #e0641e 25%, #e0641e 50%, #f09c46 50%, #f09c46 75%, #9e3e0b 75%, #9e3e0b 100%);
+}
+html.dark[data-astra-static-phase="survey"],
+html.theme-dark[data-astra-static-phase="survey"],
+html[data-astra-static-phase="survey"] body.dark,
+html[data-astra-static-phase="survey"] body.theme-dark,
+html[data-astra-static-mode="dark"][data-astra-static-phase="survey"] {
+  --astra-accent: #eb7626;
+  --astra-ochre: #f4a853;
+  --astra-teal: #f4a853;
+  --astra-code-ink: #f4a853;
+  --astra-tri-stripe: linear-gradient(90deg, #eb7626 0%, #eb7626 34%, #f4a853 34%, #f4a853 67%, #c2491d 67%, #c2491d 100%);
+}
+
+/* Optional CRT 525i Phase (Cathode dark / Monochrome light) */
+html[data-astra-static-phase="crt"] {
+  --astra-accent: #181818;
+  --astra-accent-soft: rgba(24, 24, 24, 0.14);
+  --astra-ochre: #5c5c5c;
+  --astra-teal: #333333;
+  --astra-tri-stripe: linear-gradient(90deg, #181818 0%, #181818 34%, #5c5c5c 34%, #5c5c5c 67%, #9e9e9e 67%, #9e9e9e 100%);
+  --astra-quad-stripe-v: linear-gradient(180deg, #181818 0%, #181818 25%, #4d4d4d 25%, #4d4d4d 50%, #858585 50%, #858585 75%, #bcbcbc 75%, #bcbcbc 100%);
+}
+html.dark[data-astra-static-phase="crt"],
+html.theme-dark[data-astra-static-phase="crt"],
+html[data-astra-static-phase="crt"] body.dark,
+html[data-astra-static-phase="crt"] body.theme-dark,
+html[data-astra-static-mode="dark"][data-astra-static-phase="crt"] {
+  --astra-accent: #e6e6e6;
+  --astra-accent-soft: rgba(230, 230, 230, 0.18);
+  --astra-ochre: #a6a6a6;
+  --astra-teal: #d4d4d4;
+  --astra-code-ink: #d4d4d4;
+  --astra-tri-stripe: linear-gradient(90deg, #e6e6e6 0%, #e6e6e6 34%, #9a9a9a 34%, #9a9a9a 67%, #5c5c5c 67%, #5c5c5c 100%);
+  --astra-quad-stripe-v: linear-gradient(180deg, #d4d4d4 0%, #d4d4d4 25%, #a0a0a0 25%, #a0a0a0 50%, #6b6b6b 50%, #6b6b6b 75%, #3a3a3a 75%, #3a3a3a 100%);
+}
+
+/* --------------------------------------------------------------------------
+ * 1. Typography: HarmonyOS Sans SC Chinese-first UI & readable code mono
+ * -------------------------------------------------------------------------- */
+body {
+  font-family: var(--astra-font-ui) !important;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--astra-font-mono) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Top Window / Titlebar Signature Full-Width Tri-Stripe Bar
+ *    Uses background-image on the titlebar bottom edge (zero layout impact)
+ *    plus a subtle 2px fixed top-edge crown fallback.
+ * -------------------------------------------------------------------------- */
+body::before {
+  content: "" !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 2px !important;
+  background: var(--astra-tri-stripe) !important;
+  pointer-events: none !important;
+  z-index: 2147483000 !important;
+}
+
+[data-testid="title-bar"],
+.titlebar {
+  background-image: var(--astra-tri-stripe) !important;
+  background-size: 100% 2px !important;
+  background-position: 0 100% !important;
+  background-repeat: no-repeat !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Composer ("对话框色条"): Signature 3-Color Top Bar + Corner Rivets
+ *    Strictly static, zero overflow clipping issues for agy-capsule popovers.
+ * -------------------------------------------------------------------------- */
+.surface-composer {
+  position: relative !important;
+  border: 1.5px solid var(--astra-side-border) !important;
+  border-radius: 14px !important;
+  background: var(--astra-elev) !important;
+  box-shadow: var(--astra-shadow-composer) !important;
+  overflow: visible !important;
+}
+
+.surface-composer:focus-within {
+  border-color: var(--astra-accent) !important;
+  box-shadow: 0 0 0 2px var(--astra-accent-soft), var(--astra-shadow-composer) !important;
+}
+
+.surface-composer-card {
+  position: relative !important;
+  border-radius: 12.5px !important;
+  overflow: visible !important;
+}
+
+.surface-composer-card::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  background-color: transparent !important;
+  background-image: var(--astra-tri-stripe), var(--astra-fastener), var(--astra-fastener) !important;
+  background-size: 100% 3.5px, 5px 5px, 5px 5px !important;
+  background-position: 0 0, left 7px top 7px, right 7px top 7px !important;
+  background-repeat: no-repeat !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+}
+
+/* Crisp Lunar Ivory / Obsidian Send Button matching RL-02 screenshot */
+button[data-testid="input-send-button"],
+.surface-composer button[type="submit"]:not([aria-haspopup]) {
+  background: var(--astra-send-bg) !important;
+  color: var(--astra-send-ink) !important;
+  border: 1.5px solid var(--astra-accent) !important;
+  border-radius: 10px !important;
+}
+
+button[data-testid="input-send-button"]:disabled,
+button[data-testid="input-send-button"][aria-disabled="true"],
+.surface-composer button[type="submit"]:not([aria-haspopup]):disabled,
+.surface-composer button[type="submit"]:not([aria-haspopup])[aria-disabled="true"] {
+  background: var(--astra-bg-2) !important;
+  color: var(--astra-ink-3) !important;
+  border-color: var(--astra-line) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Left Sidebar: New Chat Top Stripe & Active Conversation Quad-Stripe Pill
+ * -------------------------------------------------------------------------- */
+a[data-testid="new-conversation-button"] {
+  border: 1px solid var(--astra-side-border) !important;
+  border-radius: 10px !important;
+  background-image: var(--astra-tri-stripe) !important;
+  background-size: 100% 2px !important;
+  background-position: 0 0 !important;
+  background-repeat: no-repeat !important;
+}
+
+div[data-testid="conversation-row-sidebar"] {
+  position: relative !important;
+  contain: layout style;
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+}
+
+div[data-testid="conversation-row-sidebar"]:hover {
+  border-color: var(--astra-side-border) !important;
+}
+
+div[data-testid="conversation-row-sidebar"][data-selected="true"],
+div[data-testid="conversation-row-sidebar"].bg-sidebar-secondary,
+div[data-testid="conversation-row-sidebar"][aria-selected="true"] {
+  background: var(--astra-row-active-bg) !important;
+  background-color: var(--astra-row-active-bg) !important;
+  border-color: var(--astra-row-active-bg) !important;
+  color: var(--astra-row-active-ink) !important;
+  padding-left: 16px !important;
+}
+
+div[data-testid="conversation-row-sidebar"][data-selected="true"]::before,
+div[data-testid="conversation-row-sidebar"].bg-sidebar-secondary::before,
+div[data-testid="conversation-row-sidebar"][aria-selected="true"]::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 6px !important;
+  border-radius: 8px 0 0 8px !important;
+  background: var(--astra-quad-stripe-v) !important;
+  pointer-events: none !important;
+}
+
+div[data-testid="conversation-row-sidebar"][data-selected="true"] *,
+div[data-testid="conversation-row-sidebar"].bg-sidebar-secondary *,
+div[data-testid="conversation-row-sidebar"][aria-selected="true"] * {
+  color: var(--astra-row-active-ink) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Conversation Cards & 4-Layer Markdown Editorial Hierarchy (ZERO :has())
+ * -------------------------------------------------------------------------- */
+[data-testid="user-message"] > div[class*="rounded"],
+[data-testid="user-message"] div.bg-card {
+  border-left: 3.5px solid var(--astra-row-active-bg) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--astra-shadow-card) !important;
+}
+
+[data-testid="thinking-block"] {
+  border: 1px solid var(--astra-line) !important;
+  border-left: 3.5px solid var(--astra-teal) !important;
+  border-radius: 8px !important;
+}
+
+[data-testid="tool-call-card"] {
+  border: 1px solid var(--astra-line) !important;
+  border-left: 3.5px solid var(--astra-ochre) !important;
+  border-radius: 8px !important;
+}
+
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) {
+  font-family: var(--astra-font-ui) !important;
+  line-height: 1.72 !important;
+}
+
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(h1, h2) {
+  font-weight: 700 !important;
+  border-left: 3.5px solid var(--astra-accent) !important;
+  border-bottom: 1px solid var(--astra-line) !important;
+  padding: 2px 0 6px 11px !important;
+  margin-top: 16px !important;
+}
+
+:is(html.dark, html.theme-dark, body.dark, body.theme-dark, [data-theme="dark"], html[data-astra-static-mode="dark"])
+  :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :is(h1, h2, strong, b) {
+  color: #ffffff !important;
+}
+
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) h3 {
+  font-weight: 700 !important;
+  border-left: 3px solid var(--astra-teal) !important;
+  padding-left: 9px !important;
+  margin-top: 14px !important;
+}
+
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) h4 {
+  font-weight: 700 !important;
+  color: var(--astra-ochre) !important;
+}
+
+/* Signature Amber-Striped Callout Blockquote (exact match to screenshot) */
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) blockquote {
+  background: color-mix(in srgb, var(--astra-ochre) 8%, var(--astra-elev)) !important;
+  border: 1px solid var(--astra-line) !important;
+  border-left: 3.5px solid var(--astra-ochre) !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+}
+
+/* Code Blocks: crisp top accent bar */
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) pre {
+  border: 1px solid var(--astra-line) !important;
+  border-top: 3px solid var(--astra-accent) !important;
+  border-radius: 8px !important;
+}
+
+/* Inline Code: clean borderless warm-amber tint */
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) :not(pre):not(a) > code {
+  background: var(--astra-code-bg) !important;
+  color: var(--astra-code-ink) !important;
+  border: none !important;
+  border-radius: 3px !important;
+  padding: 0 3px !important;
+  font-size: 0.9em !important;
+  font-weight: 500 !important;
+}
+
+/* Clickable Links: Rhine Teal dashed underline -> hover Solar Amber solid (NO :has()) */
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) a[href] {
+  color: var(--astra-teal) !important;
+  text-decoration: none !important;
+  border-bottom: 1px dashed var(--astra-teal) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) a[href]:hover {
+  color: var(--astra-ochre) !important;
+  border-bottom: 1px solid var(--astra-ochre) !important;
+}
+
+/* Tables: crisp rounded frame & mono header */
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) table {
+  border-collapse: collapse !important;
+  border: 1px solid var(--astra-line) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) th {
+  font-family: var(--astra-font-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.04em !important;
+  background: var(--astra-bg-2) !important;
+  border-bottom: 1px solid var(--astra-line) !important;
+}
+
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) td {
+  border-top: 1px solid var(--astra-line-soft) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) ul > li::marker {
+  color: var(--astra-teal) !important;
+}
+
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) ol > li::marker {
+  color: var(--astra-ochre) !important;
+  font-weight: 600 !important;
+}

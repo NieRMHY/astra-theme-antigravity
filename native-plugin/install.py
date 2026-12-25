@@ -43,6 +43,9 @@ def verify_dir(target: Path) -> dict:
                 raw = asset.read_bytes()
                 if len(raw) > 512 * 1024 or b"<!DOCTYPE" in raw:
                     raise RuntimeError(f"Invalid SVG asset: {asset}")
+                for bad in (b"@keyframes", b"animation:", b"animation-", b"<animate"):
+                    if bad in raw:
+                        raise RuntimeError(f"Non-static animation token {bad!r} found in {asset}")
                 ET.fromstring(raw.decode("utf-8"))
             checked_assets.add(src)
         checked_themes.append({
@@ -55,8 +58,10 @@ def verify_dir(target: Path) -> dict:
         "verified": True,
         "plugin_dir": str(target),
         "name": manifest.get("name"),
+        "version": manifest.get("version"),
         "themes": checked_themes,
         "asset_count": len(checked_assets),
+        "static_only": True,
         "asar_touched": False,
     }
 

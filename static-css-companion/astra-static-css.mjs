@@ -1,0 +1,418 @@
+#!/usr/bin/env node
+/**
+ * Ad Astra // LONE TRAIL — Zero-JS Static CSS Companion (Scheme C)
+ *
+ * Attaches to an ALREADY-RUNNING Antigravity Desktop instance via its local
+ * DevTools port (`--remote-debugging-port=0`, the same flag already used by
+ * agy-capsule) and injects ONLY a single static <style id="ad-astra-static-css">
+ * stylesheet into Antigravity Hub pages.
+ *
+ * Guarantees:
+ *   - NEVER touches app.asar, language_server, or any Antigravity installation file.
+ *   - Injects ZERO runtime JS, ZERO MutationObserver, ZERO timers, ZERO Canvas.
+ *   - Coexists cleanly with agy-capsule and right-side MCP App iframes (Monitor).
+ *   - Requires Node 22+ (built-in global WebSocket, zero npm dependencies).
+ *
+ * Usage:
+ *   node astra-static-css.mjs apply   [--phase orbital|survey|crt] [--mode auto|dark|light]
+ *   node astra-static-css.mjs remove
+ *   node astra-static-css.mjs status
+ *   node astra-static-css.mjs watch   [--phase orbital|survey|crt] [--mode auto|dark|light]
+ */
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const CSS_PATH = path.join(SCRIPT_DIR, 'ad-astra-static.css');
+const STYLE_ID = 'ad-astra-static-css';
+const VALID_PHASES = new Set(['orbital', 'survey', 'crt']);
+const VALID_MODES = new Set(['auto', 'dark', 'light']);
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1', '[::1]']);
+const DENIED_PATH_RX = /^\/(?:viewer|preview|sandbox|stream|api|assets|static|files|devtools|__devtools__|node_modules)(?:\/|$)/i;
+const DEVTOOLS_PATH_RX = /^\/devtools\/browser\/[A-Za-z0-9._-]{8,}$/;
+
+function log(level, msg) {
+  const ts = new Date().toISOString().slice(11, 19);
+  const out = level === 'error' || level === 'warn' ? process.stderr : process.stdout;
+  out.write(`[astra-css ${ts}] ${msg}\n`);
+}
+
+function defaultPortFileCandidates() {
+  const home = os.homedir();
+  if (process.platform === 'win32') {
+    const appData = process.env.APPDATA || path.join(home, 'AppData', 'Roaming');
+    const localAppData = process.env.LOCALAPPDATA || path.join(home, 'AppData', 'Local');
+    return [
+      path.join(appData, 'Antigravity', 'DevToolsActivePort'),
+      path.join(localAppData, 'Antigravity', 'DevToolsActivePort'),
+    ];
+  }
+  if (process.platform === 'darwin') {
+    return [path.join(home, 'Library', 'Application Support', 'Antigravity', 'DevToolsActivePort')];
+  }
+  const xdg = process.env.XDG_CONFIG_HOME || path.join(home, '.config');
+  return [path.join(xdg, 'Antigravity', 'DevToolsActivePort')];
+}
+
+export function resolveDevToolsWsUrl(portFileOverride) {
+  const candidates = portFileOverride ? [portFileOverride] : defaultPortFileCandidates();
+  for (const filePath of candidates) {
+    try {
+      const stat = fs.lstatSync(filePath);
+      if (stat.isSymbolicLink() || !stat.isFile() || stat.size === 0 || stat.size > 512) continue;
+      const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) continue;
+      const port = Number(lines[0].trim());
+      const browserPath = lines[1].trim();
+      if (!Number.isInteger(port) || port <= 0 || port > 65535) continue;
+      if (!DEVTOOLS_PATH_RX.test(browserPath)) continue;
+      return { wsUrl: `ws://127.0.0.1:${port}${browserPath}`, portFile: filePath, port };
+    } catch {
+      // Try next candidate
+    }
+  }
+  throw new Error(
+    `未找到有效的 Antigravity DevToolsActivePort（已检查: ${candidates.join(', ')}）。\n` +
+    '请确认 Antigravity 正在运行且启动快捷方式带有 --remote-debugging-port=0 --remote-debugging-address=127.0.0.1。'
+  );
+}
+
+export function isTrustedHubTarget(target) {
+  if (!target || target.type !== 'page') return false;
+  let u;
+  try {
+    u = new URL(target.url);
+  } catch {
+    return false;
+  }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+  if (!LOOPBACK_HOSTS.has(u.hostname.toLowerCase())) return false;
+  if (DENIED_PATH_RX.test(u.pathname)) return false;
+  if (!/antigravity/i.test(String(target.title || ''))) return false;
+  return true;
+}
+
+class MiniCdp {
+  #ws;
+  #id = 1;
+  #pending = new Map();
+  #events = new Set();
+  #closeHandlers = new Set();
+  #closed = false;
+
+  constructor(ws) {
+    this.#ws = ws;
+    ws.addEventListener('message', async (ev) => {
+      let text = ev.data;
+      if (typeof text !== 'string') {
+        text = typeof text?.text === 'function' ? await text.text() : String(text);
+      }
+      let msg;
+      try {
+        msg = JSON.parse(text);
+      } catch {
+        return;
+      }
+      if (msg.id !== undefined && this.#pending.has(msg.id)) {
+        const entry = this.#pending.get(msg.id);
+        this.#pending.delete(msg.id);
+        clearTimeout(entry.timer);
+        if (msg.error) entry.reject(new Error(`${entry.method}: ${msg.error.message || 'CDP error'}`));
+        else entry.resolve(msg.result ?? {});
+        return;
+      }
+      if (msg.method) {
+        for (const fn of this.#events) {
+          try { fn(msg); } catch { /* ignore */ }
+        }
+      }
+    });
+    ws.addEventListener('close', () => {
+      this.#closed = true;
+      for (const entry of this.#pending.values()) {
+        clearTimeout(entry.timer);
+        entry.reject(new Error('CDP connection closed'));
+      }
+      this.#pending.clear();
+      for (const fn of this.#closeHandlers) fn();
+    });
+  }
+
+  static async connect(wsUrl, timeoutMs = 6000) {
+    if (typeof globalThis.WebSocket !== 'function') {
+      throw new Error('当前 Node.js 缺少原生 WebSocket，请使用 Node 22 或更高版本。');
+    }
+    const ws = new globalThis.WebSocket(wsUrl);
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        try { ws.close(); } catch { /* ignore */ }
+        reject(new Error(`连接 DevTools 超时 (${wsUrl})`));
+      }, timeoutMs);
+      ws.addEventListener('open', () => { clearTimeout(timer); resolve(); }, { once: true });
+      ws.addEventListener('error', () => { clearTimeout(timer); reject(new Error(`无法连接 DevTools (${wsUrl})，请确认 Antigravity 正在运行`)); }, { once: true });
+    });
+    return new MiniCdp(ws);
+  }
+
+  get closed() { return this.#closed; }
+
+  onEvent(fn) {
+    this.#events.add(fn);
+    return () => this.#events.delete(fn);
+  }
+
+  onClose(fn) {
+    this.#closeHandlers.add(fn);
+    return () => this.#closeHandlers.delete(fn);
+  }
+
+  send(method, params = {}, sessionId, timeoutMs = 6000) {
+    if (this.#closed) return Promise.reject(new Error('CDP connection is closed'));
+    const id = this.#id++;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.#pending.delete(id);
+        reject(new Error(`CDP call timed out: ${method}`));
+      }, timeoutMs);
+      this.#pending.set(id, { resolve, reject, timer, method });
+      this.#ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
+    });
+  }
+
+  close() {
+    this.#closed = true;
+    try { this.#ws.close(); } catch { /* ignore */ }
+  }
+}
+
+export function buildApplyScript(cssText, phase, mode) {
+  const cleanCss = String(cssText).replace(/\/\*[\s\S]*?\*\//g, '').trim();
+  return `(() => {
+  try {
+    if (window.top !== window) return { skipped: 'iframe' };
+    const isHub = Boolean(window.electronNative || window.nativeStorage || document.querySelector('#root, .surface-composer, [data-testid="sidebar-split"]'));
+    if (!isHub) return { skipped: 'not-hub' };
+    const root = document.documentElement;
+    if (!root) return { skipped: 'no-root' };
+    root.setAttribute('data-astra-static-phase', ${JSON.stringify(phase)});
+    if (${JSON.stringify(mode)} === 'auto') {
+      root.removeAttribute('data-astra-static-mode');
+    } else {
+      root.setAttribute('data-astra-static-mode', ${JSON.stringify(mode)});
+    }
+    let el = document.getElementById(${JSON.stringify(STYLE_ID)});
+    if (!el) {
+      el = document.createElement('style');
+      el.id = ${JSON.stringify(STYLE_ID)};
+      (document.head || root).appendChild(el);
+    }
+    el.textContent = ${JSON.stringify(cleanCss)};
+    return { applied: true, bytes: el.textContent.length, phase: ${JSON.stringify(phase)}, mode: ${JSON.stringify(mode)} };
+  } catch (err) {
+    return { error: String(err) };
+  }
+})();`;
+}
+
+export function buildRemoveScript() {
+  return `(() => {
+  const el = document.getElementById(${JSON.stringify(STYLE_ID)});
+  const removed = Boolean(el);
+  if (el) el.remove();
+  document.documentElement?.removeAttribute('data-astra-static-phase');
+  document.documentElement?.removeAttribute('data-astra-static-mode');
+  return { removed };
+})();`;
+}
+
+export function buildStatusScript() {
+  return `(() => {
+  const el = document.getElementById(${JSON.stringify(STYLE_ID)});
+  return {
+    active: Boolean(el),
+    bytes: el ? el.textContent.length : 0,
+    phase: document.documentElement?.getAttribute('data-astra-static-phase') || null,
+    mode: document.documentElement?.getAttribute('data-astra-static-mode') || 'auto',
+    title: document.title,
+  };
+})();`;
+}
+
+async function evalOnTarget(cdp, targetId, expression, registerOnNewDocument = false) {
+  const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
+  try {
+    if (registerOnNewDocument) {
+      await cdp.send('Page.enable', {}, sessionId);
+      await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: expression }, sessionId);
+    }
+    const res = await cdp.send(
+      'Runtime.evaluate',
+      { expression, returnByValue: true, awaitPromise: false },
+      sessionId
+    );
+    return { sessionId, value: res?.result?.value ?? null };
+  } finally {
+    if (!registerOnNewDocument) {
+      try { await cdp.send('Target.detachFromTarget', { sessionId }); } catch { /* ignore */ }
+    }
+  }
+}
+
+function parseArgs(argv) {
+  const opts = { action: 'apply', phase: 'orbital', mode: 'auto', portFile: null };
+  const positional = [];
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i];
+    if (a === '--phase' && argv[i + 1]) { opts.phase = argv[++i]; continue; }
+    if (a === '--mode' && argv[i + 1]) { opts.mode = argv[++i]; continue; }
+    if (a === '--port-file' && argv[i + 1]) { opts.portFile = argv[++i]; continue; }
+    if (a === '-h' || a === '--help') { opts.action = 'help'; continue; }
+    positional.push(a);
+  }
+  if (positional[0]) opts.action = positional[0];
+  if (!VALID_PHASES.has(opts.phase)) {
+    throw new Error(`无效 --phase=${opts.phase}，可选: orbital | survey | crt`);
+  }
+  if (!VALID_MODES.has(opts.mode)) {
+    throw new Error(`无效 --mode=${opts.mode}，可选: auto | dark | light`);
+  }
+  return opts;
+}
+
+async function runOnce(opts) {
+  const { wsUrl, port } = resolveDevToolsWsUrl(opts.portFile);
+  const cdp = await MiniCdp.connect(wsUrl);
+  try {
+    const { targetInfos = [] } = await cdp.send('Target.getTargets');
+    const targets = targetInfos.filter(isTrustedHubTarget);
+    if (targets.length === 0) {
+      log('warn', `已连接 CDP (127.0.0.1:${port})，但未发现 Antigravity Hub 页面窗口。`);
+      return;
+    }
+
+    const cssText = opts.action === 'apply' ? fs.readFileSync(CSS_PATH, 'utf8') : '';
+    const script =
+      opts.action === 'apply'
+        ? buildApplyScript(cssText, opts.phase, opts.mode)
+        : opts.action === 'remove'
+          ? buildRemoveScript()
+          : buildStatusScript();
+
+    let hitCount = 0;
+    for (const t of targets) {
+      const { value } = await evalOnTarget(cdp, t.targetId, script, false);
+      if (opts.action === 'apply' && value?.applied) {
+        hitCount += 1;
+        log('info', `已注入静态样式到窗口「${t.title}」(${value.bytes} bytes, phase=${value.phase}, mode=${value.mode})`);
+      } else if (opts.action === 'remove') {
+        hitCount += value?.removed ? 1 : 0;
+        log('info', `窗口「${t.title}」: ${value?.removed ? '已移除静态样式' : '未注入，无需移除'}`);
+      } else if (opts.action === 'status') {
+        log('info', `窗口「${t.title}」: active=${Boolean(value?.active)}, bytes=${value?.bytes ?? 0}, phase=${value?.phase ?? '-'}, mode=${value?.mode ?? 'auto'}`);
+      }
+    }
+
+    if (opts.action === 'apply') {
+      log('info', `完成：共注入 ${hitCount}/${targets.length} 个窗口（零 JS 运行时，脚本已断开退出）。`);
+    }
+  } finally {
+    cdp.close();
+  }
+}
+
+async function runWatch(opts) {
+  const cssText = fs.readFileSync(CSS_PATH, 'utf8');
+  const script = buildApplyScript(cssText, opts.phase, opts.mode);
+  let stopping = false;
+  let currentCdp = null;
+
+  const stop = () => {
+    stopping = true;
+    currentCdp?.close();
+    log('info', '收到退出信号，停止监听（页面已有静态样式可保留，或运行 remove 移除）。');
+    process.exit(0);
+  };
+  process.on('SIGINT', stop);
+  process.on('SIGTERM', stop);
+
+  while (!stopping) {
+    try {
+      const { wsUrl, port } = resolveDevToolsWsUrl(opts.portFile);
+      const cdp = await MiniCdp.connect(wsUrl);
+      currentCdp = cdp;
+      const attachedTargets = new Set();
+
+      const attachAndApply = async (targetInfo) => {
+        if (!isTrustedHubTarget(targetInfo) || attachedTargets.has(targetInfo.targetId)) return;
+        attachedTargets.add(targetInfo.targetId);
+        try {
+          const { value } = await evalOnTarget(cdp, targetInfo.targetId, script, true);
+          if (value?.applied) {
+            log('info', `[watch] 已挂载静态样式到「${targetInfo.title}」(${value.bytes} bytes, phase=${opts.phase})`);
+          }
+        } catch {
+          attachedTargets.delete(targetInfo.targetId);
+        }
+      };
+
+      await cdp.send('Target.setDiscoverTargets', { discover: true });
+      cdp.onEvent((msg) => {
+        if (msg.method === 'Target.targetCreated' || msg.method === 'Target.targetInfoChanged') {
+          void attachAndApply(msg.params?.targetInfo);
+        } else if (msg.method === 'Target.targetDestroyed') {
+          attachedTargets.delete(msg.params?.targetId);
+        }
+      });
+
+      const { targetInfos = [] } = await cdp.send('Target.getTargets');
+      for (const t of targetInfos) {
+        await attachAndApply(t);
+      }
+      log('info', `[watch] 正在监听 Antigravity (127.0.0.1:${port})，Reload Window 或新窗口会自动重挂静态 CSS。`);
+
+      await new Promise((resolve) => cdp.onClose(resolve));
+      currentCdp = null;
+      if (!stopping) {
+        log('warn', '[watch] Antigravity 已关闭或重启，3 秒后尝试重连...');
+      }
+    } catch (err) {
+      if (!stopping) {
+        log('warn', `[watch] 等待 Antigravity CDP 就绪 (${err.message.split('\n')[0]})，3 秒后重试...`);
+      }
+    }
+    if (!stopping) {
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  try {
+    const opts = parseArgs(process.argv.slice(2));
+    if (opts.action === 'help') {
+      console.log(
+        'Ad Astra Static CSS Companion (Zero-ASAR, Zero-JS, Zero-Animation)\n\n' +
+        'Usage:\n' +
+        '  node astra-static-css.mjs apply   [--phase orbital|survey|crt] [--mode auto|dark|light]\n' +
+        '  node astra-static-css.mjs remove\n' +
+        '  node astra-static-css.mjs status\n' +
+        '  node astra-static-css.mjs watch   [--phase orbital|survey|crt] [--mode auto|dark|light]\n'
+      );
+      process.exit(0);
+    }
+    if (opts.action === 'watch') {
+      await runWatch(opts);
+    } else if (opts.action === 'apply' || opts.action === 'remove' || opts.action === 'status') {
+      await runOnce(opts);
+    } else {
+      throw new Error(`未知命令: ${opts.action}（支持 apply | remove | status | watch）`);
+    }
+  } catch (err) {
+    log('error', err instanceof Error ? err.message : String(err));
+    process.exit(1);
+  }
+}

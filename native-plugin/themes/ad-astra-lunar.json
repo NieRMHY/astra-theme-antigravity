@@ -7,12 +7,12 @@
     "foreground": "#181a1f",
     "primary": "#b0322b",
     "primaryForeground": "#faf9f3",
-    "codeForeground": "#1f6a62",
+    "codeForeground": "#8c3024",
     "sidebar": "#e6e3d8",
     "card": "#faf9f3",
-    "homeGlow": "#74b8ae30",
-    "border": "#c6c1b3cc",
-    "cardBorder": "#d1cdc0d9",
+    "homeGlow": "#74b8ae28",
+    "border": "#c6c1b3d9",
+    "cardBorder": "#d1cdc0e0",
     "link": "#1f6a62",
     "success": "#246e63",
     "warning": "#9c5f0e",
@@ -56,7 +56,7 @@
     "chatColumn": {
       "src": "assets/orbital-light-col.svg",
       "rendering": "auto",
-      "opacity": 0.9
+      "opacity": 0.92
     }
   }
 }

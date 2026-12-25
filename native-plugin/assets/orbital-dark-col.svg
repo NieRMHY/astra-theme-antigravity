@@ -1,15 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" fill="none">
   <!-- Left & right 1px precision caliper rails pinned cleanly to reading-column edges -->
-  <line x1="6" y1="0" x2="6" y2="1000" stroke="#f4f2ea" stroke-width="1" stroke-opacity="0.22" vector-effect="non-scaling-stroke"/>
-  <line x1="994" y1="0" x2="994" y2="1000" stroke="#f4f2ea" stroke-width="1" stroke-opacity="0.22" vector-effect="non-scaling-stroke"/>
-  <!-- Accent tick segments along left/right rails (non-scaling vertical ticks) -->
-  <line x1="6" y1="36" x2="6" y2="92" stroke="#d6493f" stroke-width="2" stroke-opacity="0.62" vector-effect="non-scaling-stroke"/>
-  <line x1="994" y1="36" x2="994" y2="92" stroke="#7ec5ba" stroke-width="2" stroke-opacity="0.52" vector-effect="non-scaling-stroke"/>
-  <line x1="6" y1="908" x2="6" y2="964" stroke="#ebb04c" stroke-width="2" stroke-opacity="0.52" vector-effect="non-scaling-stroke"/>
-  <line x1="994" y1="908" x2="994" y2="964" stroke="#d6493f" stroke-width="2" stroke-opacity="0.62" vector-effect="non-scaling-stroke"/>
-  <!-- Subtle horizontal top caliper crown -->
-  <line x1="6" y1="2" x2="256" y2="2" stroke="#82b5a8" stroke-width="2" stroke-opacity="0.52" vector-effect="non-scaling-stroke"/>
-  <line x1="256" y1="2" x2="500" y2="2" stroke="#e5b24d" stroke-width="2" stroke-opacity="0.52" vector-effect="non-scaling-stroke"/>
-  <line x1="500" y1="2" x2="750" y2="2" stroke="#e6782e" stroke-width="2" stroke-opacity="0.52" vector-effect="non-scaling-stroke"/>
-  <line x1="750" y1="2" x2="994" y2="2" stroke="#c6412d" stroke-width="2" stroke-opacity="0.52" vector-effect="non-scaling-stroke"/>
+  <line x1="6" y1="0" x2="6" y2="1000" stroke="#f4f2ea" stroke-width="1" stroke-opacity="0.24" vector-effect="non-scaling-stroke"/>
+  <line x1="994" y1="0" x2="994" y2="1000" stroke="#f4f2ea" stroke-width="1" stroke-opacity="0.24" vector-effect="non-scaling-stroke"/>
+  <!-- Corner accent tick segments along left/right rails (non-scaling vertical ticks) -->
+  <line x1="6" y1="28" x2="6" y2="82" stroke="#d6493f" stroke-width="2" stroke-opacity="0.66" vector-effect="non-scaling-stroke"/>
+  <line x1="994" y1="28" x2="994" y2="82" stroke="#7ec5ba" stroke-width="2" stroke-opacity="0.56" vector-effect="non-scaling-stroke"/>
+  <line x1="6" y1="918" x2="6" y2="972" stroke="#ebb04c" stroke-width="2" stroke-opacity="0.56" vector-effect="non-scaling-stroke"/>
+  <line x1="994" y1="918" x2="994" y2="972" stroke="#d6493f" stroke-width="2" stroke-opacity="0.66" vector-effect="non-scaling-stroke"/>
+  <!-- Top 3-color Rhine hairline aligned to reading column -->
+  <line x1="6" y1="2" x2="342" y2="2" stroke="#d6493f" stroke-width="2" stroke-opacity="0.58" vector-effect="non-scaling-stroke"/>
+  <line x1="342" y1="2" x2="668" y2="2" stroke="#ebb04c" stroke-width="2" stroke-opacity="0.58" vector-effect="non-scaling-stroke"/>
+  <line x1="668" y1="2" x2="994" y2="2" stroke="#7ec5ba" stroke-width="2" stroke-opacity="0.58" vector-effect="non-scaling-stroke"/>
 </svg>
