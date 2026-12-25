@@ -56,8 +56,8 @@ for (const required of [
   'html[data-astra-contrast="strong"]',
   '--astra-grid-minor:',
   '--astra-grid-major:',
-  '--astra-side-grid-minor:',
-  '--astra-side-glow-top:',
+  '--astra-side-veil:',
+  '--astra-aux-veil:',
   '--astra-reply-rail-shaft:',
   '[data-testid="agent-response"]',
   '[data-testid="user-message-bubble"]',
@@ -71,12 +71,18 @@ for (const required of [
   assert.equal(css.includes(required), true, `Missing required visual rule/token: ${required}`);
 }
 
-// Verify user bubble no longer enforces the left thick red border
+// Verify user bubble has no thick left red strip and AI response has no outer box/fill
 const userBubbleBlock = css.slice(
   css.indexOf('[data-testid="user-message-bubble"] {'),
   css.indexOf('/* Harmonize with manual single-turn')
 );
 assert.equal(userBubbleBlock.includes('border-left: 3.5px'), false, 'user-message-bubble should not have thick left red strip');
+const agentBlock = css.slice(
+  css.indexOf('html:not([data-astra-reply-rail="off"]) [data-testid="agent-response"] {'),
+  css.indexOf('/* Respect manual single-turn')
+);
+assert.equal(agentBlock.includes('background-color: transparent !important;'), true, 'agent-response should be rail-only without box fill');
+assert.equal(agentBlock.includes('border: none !important;'), true, 'agent-response should have no outer box border');
 
 // Verify CLI & Plugin script builders
 for (const row of ['slate-rail', 'amber-glass', 'minimal-teal']) {

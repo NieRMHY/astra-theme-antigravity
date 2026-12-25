@@ -57,17 +57,13 @@
   --astra-glow-secondary: rgba(214, 73, 63, 0.165);
   --astra-vignette: rgba(5, 7, 11, 0.42);
 
-  /* Restrained Sidebar Texture (subtle micro-grid + faint top/bottom glow) */
-  --astra-side-glow-top: rgba(126, 197, 186, 0.105);
-  --astra-side-glow-bot: rgba(214, 73, 63, 0.085);
-  --astra-side-grid-minor: rgba(244, 242, 234, 0.028);
-  --astra-side-grid-major: rgba(126, 197, 186, 0.075);
+  /* Unified Continuous Canvas Veils (left sidebar + right aux pane let main backdrop show through) */
+  --astra-side-veil: rgba(9, 11, 16, 0.36);
+  --astra-aux-veil: rgba(10, 13, 19, 0.28);
 
-  /* AI Reply Vertical Telemetry Rail Bubble */
-  --astra-reply-bg: rgba(16, 19, 25, 0.46);
-  --astra-reply-border: rgba(126, 197, 186, 0.15);
+  /* AI Reply Left Vertical Telemetry Marker (rail-only, no box or fill) */
   --astra-reply-rail-cap: #ebb04c;
-  --astra-reply-rail-shaft: linear-gradient(180deg, #ebb04c 0px, #ebb04c 24px, rgba(126, 197, 186, 0.72) 26px, rgba(126, 197, 186, 0.44) 68%, rgba(126, 197, 186, 0.24) 100%);
+  --astra-reply-rail-shaft: linear-gradient(180deg, #ebb04c 0px, #ebb04c 24px, rgba(126, 197, 186, 0.78) 26px, rgba(126, 197, 186, 0.48) 68%, rgba(126, 197, 186, 0.24) 100%);
 
   --astra-tri-stripe: linear-gradient(90deg, #d6493f 0%, #d6493f 34%, #ebb04c 34%, #ebb04c 67%, #7ec5ba 67%, #7ec5ba 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #82b5a8 0%, #82b5a8 25%, #e5b24d 25%, #e5b24d 50%, #e6782e 50%, #e6782e 75%, #c6412d 75%, #c6412d 100%);
@@ -124,15 +120,11 @@ html[data-astra-static-mode="light"] {
   --astra-glow-secondary: rgba(185, 58, 50, 0.12);
   --astra-vignette: rgba(22, 24, 28, 0.07);
 
-  --astra-side-glow-top: rgba(116, 184, 174, 0.14);
-  --astra-side-glow-bot: rgba(229, 154, 56, 0.11);
-  --astra-side-grid-minor: rgba(22, 24, 28, 0.032);
-  --astra-side-grid-major: rgba(42, 120, 110, 0.08);
+  --astra-side-veil: rgba(230, 227, 216, 0.44);
+  --astra-aux-veil: rgba(243, 241, 232, 0.36);
 
-  --astra-reply-bg: rgba(250, 249, 243, 0.66);
-  --astra-reply-border: rgba(42, 120, 110, 0.18);
   --astra-reply-rail-cap: #d48522;
-  --astra-reply-rail-shaft: linear-gradient(180deg, #d48522 0px, #d48522 24px, rgba(42, 120, 110, 0.72) 26px, rgba(42, 120, 110, 0.40) 70%, rgba(42, 120, 110, 0.22) 100%);
+  --astra-reply-rail-shaft: linear-gradient(180deg, #d48522 0px, #d48522 24px, rgba(42, 120, 110, 0.76) 26px, rgba(42, 120, 110, 0.44) 70%, rgba(42, 120, 110, 0.24) 100%);
 
   --astra-tri-stripe: linear-gradient(90deg, #b93a32 0%, #b93a32 34%, #e59a38 34%, #e59a38 67%, #74b8ae 67%, #74b8ae 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #74b8ae 0%, #74b8ae 25%, #e59a38 25%, #e59a38 50%, #e0641e 50%, #e0641e 75%, #b93a32 75%, #b93a32 100%);
@@ -189,13 +181,10 @@ html[data-astra-static-phase="survey"]:not([data-astra-static-mode="light"]) {
   --astra-glow-core: rgba(244, 168, 83, 0.12);
   --astra-glow-core-mid: rgba(235, 118, 38, 0.06);
   --astra-glow-secondary: rgba(194, 73, 29, 0.15);
-  --astra-side-glow-top: rgba(235, 118, 38, 0.11);
-  --astra-side-glow-bot: rgba(244, 168, 83, 0.08);
-  --astra-side-grid-major: rgba(235, 118, 38, 0.08);
-  --astra-reply-bg: rgba(26, 24, 22, 0.50);
-  --astra-reply-border: rgba(244, 168, 83, 0.18);
+  --astra-side-veil: rgba(16, 15, 14, 0.38);
+  --astra-aux-veil: rgba(18, 17, 16, 0.30);
   --astra-reply-rail-cap: #eb7626;
-  --astra-reply-rail-shaft: linear-gradient(180deg, #eb7626 0px, #eb7626 24px, rgba(244, 168, 83, 0.72) 26px, rgba(244, 168, 83, 0.36) 70%, rgba(194, 73, 29, 0.24) 100%);
+  --astra-reply-rail-shaft: linear-gradient(180deg, #eb7626 0px, #eb7626 24px, rgba(244, 168, 83, 0.76) 26px, rgba(244, 168, 83, 0.40) 70%, rgba(194, 73, 29, 0.24) 100%);
   --astra-tri-stripe: linear-gradient(90deg, #eb7626 0%, #eb7626 34%, #f4a853 34%, #f4a853 67%, #c2491d 67%, #c2491d 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #c2491d 0%, #c2491d 25%, #eb7626 25%, #eb7626 50%, #f4a853 50%, #f4a853 75%, #b8421a 75%, #b8421a 100%);
   --astra-orbital-svg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%20fill%3D%22none%22%3E%3Cg%20opacity%3D%220.92%22%3E%3Crect%20x%3D%22136.6%22%20y%3D%22131.2%22%20width%3D%222.0%22%20height%3D%222.0%22%20fill%3D%22%23f4a853%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%22448.5%22%20y%3D%22432.2%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%22760.4%22%20y%3D%22733.3%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%221072.3%22%20y%3D%22124.4%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%221384.3%22%20y%3D%22425.5%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%22176.2%22%20y%3D%22726.5%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f4a853%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%22488.1%22%20y%3D%22117.6%22%20width%3D%222.0%22%20height%3D%222.0%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%22800.0%22%20y%3D%22418.7%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%221111.9%22%20y%3D%22719.8%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%221423.8%22%20y%3D%22110.8%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%22215.8%22%20y%3D%22411.9%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f4a853%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%22527.7%22%20y%3D%22713.0%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23eb7626%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%22839.6%22%20y%3D%22104.1%22%20width%3D%222.0%22%20height%3D%222.0%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%221151.5%22%20y%3D%22405.1%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%221463.4%22%20y%3D%22706.2%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%22255.3%22%20y%3D%2297.3%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f4a853%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%22567.3%22%20y%3D%22398.4%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%22879.2%22%20y%3D%22699.4%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%221191.1%22%20y%3D%2290.5%22%20width%3D%222.0%22%20height%3D%222.0%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%221503.0%22%20y%3D%22391.6%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%22294.9%22%20y%3D%22692.6%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f4a853%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%22606.8%22%20y%3D%2283.7%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%22918.8%22%20y%3D%22384.8%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23eb7626%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%221230.7%22%20y%3D%22685.9%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%221542.6%22%20y%3D%2276.9%22%20width%3D%222.0%22%20height%3D%222.0%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%22334.5%22%20y%3D%22378.0%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f4a853%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%22646.4%22%20y%3D%22679.1%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%22958.3%22%20y%3D%2270.2%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3Crect%20x%3D%221270.3%22%20y%3D%22371.2%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%2262.2%22%20y%3D%22672.3%22%20width%3D%221.3%22%20height%3D%221.3%22%20fill%3D%22%23f2ece0%22%20fill-opacity%3D%220.32%22%2F%3E%3C%2Fg%3E%3Cg%20opacity%3D%220.48%22%3E%3Cg%20transform%3D%22rotate(-14%20840%20510)%22%3E%3Cellipse%20cx%3D%22838.6%22%20cy%3D%22509.3%22%20rx%3D%22642%22%20ry%3D%22206%22%20stroke%3D%22%23eb7626%22%20stroke-width%3D%221.05%22%20stroke-opacity%3D%220.30%22%2F%3E%3Cellipse%20cx%3D%22841.4%22%20cy%3D%22510.7%22%20rx%3D%22642%22%20ry%3D%22206%22%20stroke%3D%22%23c2491d%22%20stroke-width%3D%221.05%22%20stroke-opacity%3D%220.32%22%2F%3E%3Cellipse%20cx%3D%22840%22%20cy%3D%22510%22%20rx%3D%22642%22%20ry%3D%22206%22%20stroke%3D%22%23f4a853%22%20stroke-width%3D%221.3%22%20stroke-opacity%3D%220.78%22%2F%3E%3Cellipse%20cx%3D%22840%22%20cy%3D%22510%22%20rx%3D%22560%22%20ry%3D%22172%22%20stroke%3D%22%23f2ece0%22%20stroke-width%3D%220.8%22%20stroke-dasharray%3D%223%2011%22%20stroke-opacity%3D%220.32%22%2F%3E%3Ccircle%20cx%3D%221482%22%20cy%3D%22510%22%20r%3D%226.5%22%20stroke%3D%22%23f4a853%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%221482%22%20cy%3D%22510%22%20r%3D%222.4%22%20fill%3D%22%23f4a853%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%22510%22%20r%3D%225%22%20stroke%3D%22%23eb7626%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%22510%22%20r%3D%222.1%22%20fill%3D%22%23eb7626%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(12%20850%20500)%22%3E%3Cellipse%20cx%3D%22850%22%20cy%3D%22500%22%20rx%3D%22690%22%20ry%3D%22230%22%20stroke%3D%22%23c2491d%22%20stroke-width%3D%221.05%22%20stroke-dasharray%3D%227%2010%22%20stroke-opacity%3D%220.68%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22336%22%20r%3D%223.6%22%20fill%3D%22%23c2491d%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22336%22%20r%3D%2210%22%20stroke%3D%22%23c2491d%22%20stroke-width%3D%220.85%22%20stroke-opacity%3D%220.45%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22830%22%20cy%3D%22505%22%20r%3D%22330%22%20stroke%3D%22%23f2ece0%22%20stroke-width%3D%220.85%22%20stroke-dasharray%3D%2228%2016%206%2016%22%20stroke-opacity%3D%220.24%22%2F%3E%3Ccircle%20cx%3D%22830%22%20cy%3D%22505%22%20r%3D%22465%22%20stroke%3D%22%23c2491d%22%20stroke-width%3D%220.8%22%20stroke-dasharray%3D%224%2014%22%20stroke-opacity%3D%220.24%22%2F%3E%3Cline%20x1%3D%22830%22%20y1%3D%22120%22%20x2%3D%22830%22%20y2%3D%22890%22%20stroke%3D%22%23f2ece0%22%20stroke-width%3D%220.7%22%20stroke-dasharray%3D%223%2011%22%20stroke-opacity%3D%220.16%22%2F%3E%3Cline%20x1%3D%22180%22%20y1%3D%22505%22%20x2%3D%221480%22%20y2%3D%22505%22%20stroke%3D%22%23f2ece0%22%20stroke-width%3D%220.7%22%20stroke-dasharray%3D%223%2011%22%20stroke-opacity%3D%220.16%22%2F%3E%3Cg%20opacity%3D%220.88%22%3E%3Ccircle%20cx%3D%221208.8%22%20cy%3D%22444.4%22%20r%3D%22120%22%20stroke%3D%22%23eb7626%22%20stroke-width%3D%220.75%22%20stroke-dasharray%3D%2214%209%22%20stroke-opacity%3D%220.24%22%2F%3E%3Ccircle%20cx%3D%221211.2%22%20cy%3D%22445.6%22%20r%3D%22120%22%20stroke%3D%22%23c2491d%22%20stroke-width%3D%220.75%22%20stroke-dasharray%3D%2214%209%22%20stroke-opacity%3D%220.26%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%22168%22%20stroke%3D%22%23f2ece0%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%2224%2012%206%2012%22%20stroke-opacity%3D%220.38%22%2F%3E%3Cpath%20d%3D%22M1362.0%20445.0L1387.2%20445.0M1371.2%20466.2L1377.6%20467.1M1367.1%20487.1L1373.2%20488.7M1360.2%20507.2L1366.1%20509.7M1347.1%20524.1L1358.7%20530.8M1339.0%20544.0L1344.1%20547.9M1325.0%20560.0L1329.5%20564.5M1309.0%20574.0L1312.9%20579.1M1289.1%20582.1L1295.8%20593.7M1272.2%20595.2L1274.7%20601.1M1252.1%20602.1L1253.7%20608.2M1231.2%20606.2L1232.1%20612.6M1210.0%20597.0L1210.0%20622.2M1188.8%20606.2L1187.9%20612.6M1167.9%20602.1L1166.3%20608.2M1147.8%20595.2L1145.3%20601.1M1130.9%20582.1L1124.2%20593.7M1111.0%20574.0L1107.1%20579.1M1095.0%20560.0L1090.5%20564.5M1081.0%20544.0L1075.9%20547.9M1072.9%20524.1L1061.3%20530.8M1059.8%20507.2L1053.9%20509.7M1052.9%20487.1L1046.8%20488.7M1048.8%20466.2L1042.4%20467.1M1058.0%20445.0L1032.8%20445.0M1048.8%20423.8L1042.4%20422.9M1052.9%20402.9L1046.8%20401.3M1059.8%20382.8L1053.9%20380.3M1072.9%20365.9L1061.3%20359.2M1081.0%20346.0L1075.9%20342.1M1095.0%20330.0L1090.5%20325.5M1111.0%20316.0L1107.1%20310.9M1130.9%20307.9L1124.2%20296.3M1147.8%20294.8L1145.3%20288.9M1167.9%20287.9L1166.3%20281.8M1188.8%20283.8L1187.9%20277.4M1210.0%20293.0L1210.0%20267.8M1231.2%20283.8L1232.1%20277.4M1252.1%20287.9L1253.7%20281.8M1272.2%20294.8L1274.7%20288.9M1289.1%20307.9L1295.8%20296.3M1309.0%20316.0L1312.9%20310.9M1325.0%20330.0L1329.5%20325.5M1339.0%20346.0L1344.1%20342.1M1347.1%20365.9L1358.7%20359.2M1360.2%20382.8L1366.1%20380.3M1367.1%20402.9L1373.2%20401.3M1371.2%20423.8L1377.6%20422.9%22%20stroke%3D%22%23f2ece0%22%20stroke-width%3D%220.9%22%20stroke-opacity%3D%220.34%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%22120%22%20stroke%3D%22%23f4a853%22%20stroke-width%3D%220.95%22%20stroke-dasharray%3D%2214%209%22%20stroke-opacity%3D%220.52%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%2256%22%20stroke%3D%22%23c2491d%22%20stroke-width%3D%220.85%22%20stroke-opacity%3D%220.36%22%2F%3E%3Cline%20x1%3D%221210%22%20y1%3D%22445%22%20x2%3D%221406%22%20y2%3D%22386%22%20stroke%3D%22%23f4a853%22%20stroke-width%3D%221.2%22%20stroke-opacity%3D%220.62%22%2F%3E%3Cpath%20d%3D%22M1396%20383L1406%20386L1400%20395%22%20stroke%3D%22%23f4a853%22%20stroke-width%3D%221.2%22%20stroke-opacity%3D%220.68%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%223%22%20fill%3D%22%23f4a853%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M90%20865%20Q%20820%20575%201560%20735%22%20stroke%3D%22%23f2ece0%22%20stroke-width%3D%220.9%22%20stroke-opacity%3D%220.24%22%2F%3E%3Cpath%20d%3D%22M160%20895%20Q%20840%20615%201560%20770%22%20stroke%3D%22%23c2491d%22%20stroke-width%3D%220.85%22%20stroke-dasharray%3D%226%209%22%20stroke-opacity%3D%220.34%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22ui-monospace%2C%20Consolas%2C%20monospace%22%20font-size%3D%2210.5%22%20letter-spacing%3D%221.8%22%20fill%3D%22%23f2ece0%22%3E%3Ctext%20x%3D%221246%22%20y%3D%22346%22%20fill%3D%22%23f4a853%22%20fill-opacity%3D%220.56%22%3EINC%2051.6%C2%B0%3C%2Ftext%3E%3Ctext%20x%3D%22410%22%20y%3D%22726%22%20fill-opacity%3D%220.26%22%3ERHINE%20LAB%20%C2%B7%20ARC-01%20%2F%2F%20SURVEY%20PLATE%3C%2Ftext%3E%3Ctext%20x%3D%221556%22%20y%3D%22972%22%20text-anchor%3D%22end%22%20fill-opacity%3D%220.30%22%3ECRT-01%20%2F%2F%20AD%20ASTRA%20%C2%B7%20STATIC%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M1576%2058V40H1558%22%20stroke%3D%22%23c2491d%22%20stroke-opacity%3D%220.54%22%2F%3E%3Cpath%20d%3D%22M1576%20958V976H1558%22%20stroke%3D%22%23f4a853%22%20stroke-opacity%3D%220.56%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
@@ -221,13 +210,10 @@ html[data-astra-static-phase="survey"][data-astra-static-mode="light"] {
   --astra-glow-horizon: rgba(224, 100, 30, 0.16);
   --astra-glow-core: rgba(240, 156, 70, 0.11);
   --astra-glow-secondary: rgba(184, 66, 26, 0.11);
-  --astra-side-glow-top: rgba(224, 100, 30, 0.12);
-  --astra-side-glow-bot: rgba(240, 156, 70, 0.10);
-  --astra-side-grid-major: rgba(224, 100, 30, 0.085);
-  --astra-reply-bg: rgba(250, 246, 236, 0.68);
-  --astra-reply-border: rgba(224, 100, 30, 0.20);
+  --astra-side-veil: rgba(228, 219, 201, 0.44);
+  --astra-aux-veil: rgba(242, 236, 223, 0.36);
   --astra-reply-rail-cap: #e0641e;
-  --astra-reply-rail-shaft: linear-gradient(180deg, #e0641e 0px, #e0641e 24px, rgba(217, 130, 43, 0.68) 26px, rgba(184, 66, 26, 0.28) 100%);
+  --astra-reply-rail-shaft: linear-gradient(180deg, #e0641e 0px, #e0641e 24px, rgba(217, 130, 43, 0.72) 26px, rgba(184, 66, 26, 0.28) 100%);
   --astra-tri-stripe: linear-gradient(90deg, #e0641e 0%, #e0641e 34%, #f09c46 34%, #f09c46 67%, #b8421a 67%, #b8421a 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #b8421a 0%, #b8421a 25%, #e0641e 25%, #e0641e 50%, #f09c46 50%, #f09c46 75%, #9e3e0b 75%, #9e3e0b 100%);
   --astra-orbital-svg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%20fill%3D%22none%22%3E%3Cg%20opacity%3D%220.92%22%3E%3C%2Fg%3E%3Cg%20opacity%3D%220.34%22%3E%3Cg%20transform%3D%22rotate(-14%20840%20510)%22%3E%3Cellipse%20cx%3D%22840%22%20cy%3D%22510%22%20rx%3D%22642%22%20ry%3D%22206%22%20stroke%3D%22%23d9822b%22%20stroke-width%3D%221.3%22%20stroke-opacity%3D%220.78%22%2F%3E%3Cellipse%20cx%3D%22840%22%20cy%3D%22510%22%20rx%3D%22560%22%20ry%3D%22172%22%20stroke%3D%22%231e1c1a%22%20stroke-width%3D%220.8%22%20stroke-dasharray%3D%223%2011%22%20stroke-opacity%3D%220.32%22%2F%3E%3Ccircle%20cx%3D%221482%22%20cy%3D%22510%22%20r%3D%226.5%22%20stroke%3D%22%23d9822b%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%221482%22%20cy%3D%22510%22%20r%3D%222.4%22%20fill%3D%22%23d9822b%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%22510%22%20r%3D%225%22%20stroke%3D%22%23e0641e%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%22510%22%20r%3D%222.1%22%20fill%3D%22%23e0641e%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(12%20850%20500)%22%3E%3Cellipse%20cx%3D%22850%22%20cy%3D%22500%22%20rx%3D%22690%22%20ry%3D%22230%22%20stroke%3D%22%23b8421a%22%20stroke-width%3D%221.05%22%20stroke-dasharray%3D%227%2010%22%20stroke-opacity%3D%220.68%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22336%22%20r%3D%223.6%22%20fill%3D%22%23b8421a%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22336%22%20r%3D%2210%22%20stroke%3D%22%23b8421a%22%20stroke-width%3D%220.85%22%20stroke-opacity%3D%220.45%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22830%22%20cy%3D%22505%22%20r%3D%22330%22%20stroke%3D%22%231e1c1a%22%20stroke-width%3D%220.85%22%20stroke-dasharray%3D%2228%2016%206%2016%22%20stroke-opacity%3D%220.24%22%2F%3E%3Ccircle%20cx%3D%22830%22%20cy%3D%22505%22%20r%3D%22465%22%20stroke%3D%22%23b8421a%22%20stroke-width%3D%220.8%22%20stroke-dasharray%3D%224%2014%22%20stroke-opacity%3D%220.24%22%2F%3E%3Cline%20x1%3D%22830%22%20y1%3D%22120%22%20x2%3D%22830%22%20y2%3D%22890%22%20stroke%3D%22%231e1c1a%22%20stroke-width%3D%220.7%22%20stroke-dasharray%3D%223%2011%22%20stroke-opacity%3D%220.16%22%2F%3E%3Cline%20x1%3D%22180%22%20y1%3D%22505%22%20x2%3D%221480%22%20y2%3D%22505%22%20stroke%3D%22%231e1c1a%22%20stroke-width%3D%220.7%22%20stroke-dasharray%3D%223%2011%22%20stroke-opacity%3D%220.16%22%2F%3E%3Cg%20opacity%3D%220.88%22%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%22168%22%20stroke%3D%22%231e1c1a%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%2224%2012%206%2012%22%20stroke-opacity%3D%220.38%22%2F%3E%3Cpath%20d%3D%22M1362.0%20445.0L1387.2%20445.0M1371.2%20466.2L1377.6%20467.1M1367.1%20487.1L1373.2%20488.7M1360.2%20507.2L1366.1%20509.7M1347.1%20524.1L1358.7%20530.8M1339.0%20544.0L1344.1%20547.9M1325.0%20560.0L1329.5%20564.5M1309.0%20574.0L1312.9%20579.1M1289.1%20582.1L1295.8%20593.7M1272.2%20595.2L1274.7%20601.1M1252.1%20602.1L1253.7%20608.2M1231.2%20606.2L1232.1%20612.6M1210.0%20597.0L1210.0%20622.2M1188.8%20606.2L1187.9%20612.6M1167.9%20602.1L1166.3%20608.2M1147.8%20595.2L1145.3%20601.1M1130.9%20582.1L1124.2%20593.7M1111.0%20574.0L1107.1%20579.1M1095.0%20560.0L1090.5%20564.5M1081.0%20544.0L1075.9%20547.9M1072.9%20524.1L1061.3%20530.8M1059.8%20507.2L1053.9%20509.7M1052.9%20487.1L1046.8%20488.7M1048.8%20466.2L1042.4%20467.1M1058.0%20445.0L1032.8%20445.0M1048.8%20423.8L1042.4%20422.9M1052.9%20402.9L1046.8%20401.3M1059.8%20382.8L1053.9%20380.3M1072.9%20365.9L1061.3%20359.2M1081.0%20346.0L1075.9%20342.1M1095.0%20330.0L1090.5%20325.5M1111.0%20316.0L1107.1%20310.9M1130.9%20307.9L1124.2%20296.3M1147.8%20294.8L1145.3%20288.9M1167.9%20287.9L1166.3%20281.8M1188.8%20283.8L1187.9%20277.4M1210.0%20293.0L1210.0%20267.8M1231.2%20283.8L1232.1%20277.4M1252.1%20287.9L1253.7%20281.8M1272.2%20294.8L1274.7%20288.9M1289.1%20307.9L1295.8%20296.3M1309.0%20316.0L1312.9%20310.9M1325.0%20330.0L1329.5%20325.5M1339.0%20346.0L1344.1%20342.1M1347.1%20365.9L1358.7%20359.2M1360.2%20382.8L1366.1%20380.3M1367.1%20402.9L1373.2%20401.3M1371.2%20423.8L1377.6%20422.9%22%20stroke%3D%22%231e1c1a%22%20stroke-width%3D%220.9%22%20stroke-opacity%3D%220.34%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%22120%22%20stroke%3D%22%23d9822b%22%20stroke-width%3D%220.95%22%20stroke-dasharray%3D%2214%209%22%20stroke-opacity%3D%220.52%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%2256%22%20stroke%3D%22%23b8421a%22%20stroke-width%3D%220.85%22%20stroke-opacity%3D%220.36%22%2F%3E%3Cline%20x1%3D%221210%22%20y1%3D%22445%22%20x2%3D%221406%22%20y2%3D%22386%22%20stroke%3D%22%23d9822b%22%20stroke-width%3D%221.2%22%20stroke-opacity%3D%220.62%22%2F%3E%3Cpath%20d%3D%22M1396%20383L1406%20386L1400%20395%22%20stroke%3D%22%23d9822b%22%20stroke-width%3D%221.2%22%20stroke-opacity%3D%220.68%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%223%22%20fill%3D%22%23d9822b%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M90%20865%20Q%20820%20575%201560%20735%22%20stroke%3D%22%231e1c1a%22%20stroke-width%3D%220.9%22%20stroke-opacity%3D%220.24%22%2F%3E%3Cpath%20d%3D%22M160%20895%20Q%20840%20615%201560%20770%22%20stroke%3D%22%23b8421a%22%20stroke-width%3D%220.85%22%20stroke-dasharray%3D%226%209%22%20stroke-opacity%3D%220.34%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22ui-monospace%2C%20Consolas%2C%20monospace%22%20font-size%3D%2210.5%22%20letter-spacing%3D%221.8%22%20fill%3D%22%231e1c1a%22%3E%3Ctext%20x%3D%221246%22%20y%3D%22346%22%20fill%3D%22%23d9822b%22%20fill-opacity%3D%220.56%22%3EINC%2051.6%C2%B0%3C%2Ftext%3E%3Ctext%20x%3D%22410%22%20y%3D%22726%22%20fill-opacity%3D%220.26%22%3ERHINE%20LAB%20%C2%B7%20RL-03%20%2F%2F%20SURVEY%20PLATE%3C%2Ftext%3E%3Ctext%20x%3D%221556%22%20y%3D%22972%22%20text-anchor%3D%22end%22%20fill-opacity%3D%220.30%22%3ECRT-01%20%2F%2F%20AD%20ASTRA%20%C2%B7%20STATIC%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M1576%2058V40H1558%22%20stroke%3D%22%23b8421a%22%20stroke-opacity%3D%220.54%22%2F%3E%3Cpath%20d%3D%22M1576%20958V976H1558%22%20stroke%3D%22%23d9822b%22%20stroke-opacity%3D%220.56%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
@@ -256,13 +242,10 @@ html[data-astra-static-phase="crt"]:not([data-astra-static-mode="light"]) {
   --astra-glow-core: rgba(240, 240, 240, 0.05);
   --astra-glow-core-mid: rgba(240, 240, 240, 0.02);
   --astra-glow-secondary: rgba(200, 200, 200, 0.07);
-  --astra-side-glow-top: rgba(240, 240, 240, 0.06);
-  --astra-side-glow-bot: rgba(180, 180, 180, 0.05);
-  --astra-side-grid-major: rgba(240, 240, 240, 0.06);
-  --astra-reply-bg: rgba(24, 24, 24, 0.52);
-  --astra-reply-border: rgba(240, 240, 240, 0.16);
+  --astra-side-veil: rgba(14, 14, 14, 0.40);
+  --astra-aux-veil: rgba(16, 16, 16, 0.32);
   --astra-reply-rail-cap: #ffffff;
-  --astra-reply-rail-shaft: linear-gradient(180deg, #ffffff 0px, #ffffff 24px, rgba(212, 212, 212, 0.62) 26px, rgba(160, 160, 160, 0.24) 100%);
+  --astra-reply-rail-shaft: linear-gradient(180deg, #ffffff 0px, #ffffff 24px, rgba(212, 212, 212, 0.66) 26px, rgba(160, 160, 160, 0.24) 100%);
   --astra-tri-stripe: linear-gradient(90deg, #e6e6e6 0%, #e6e6e6 34%, #9a9a9a 34%, #9a9a9a 67%, #5c5c5c 67%, #5c5c5c 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #d4d4d4 0%, #d4d4d4 25%, #a0a0a0 25%, #a0a0a0 50%, #6b6b6b 50%, #6b6b6b 75%, #3a3a3a 75%, #3a3a3a 100%);
   --astra-orbital-svg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%20fill%3D%22none%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22scan%22%20width%3D%224%22%20height%3D%223%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Crect%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23f0f0f0%22%20fill-opacity%3D%220.036%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22url(%23scan)%22%2F%3E%3Cg%20opacity%3D%220.92%22%3E%3C%2Fg%3E%3Cg%20opacity%3D%220.38%22%3E%3Cg%20transform%3D%22rotate(-14%20840%20510)%22%3E%3Cellipse%20cx%3D%22840%22%20cy%3D%22510%22%20rx%3D%22642%22%20ry%3D%22206%22%20stroke%3D%22%23a6a6a6%22%20stroke-width%3D%221.3%22%20stroke-opacity%3D%220.78%22%2F%3E%3Cellipse%20cx%3D%22840%22%20cy%3D%22510%22%20rx%3D%22560%22%20ry%3D%22172%22%20stroke%3D%22%23f0f0f0%22%20stroke-width%3D%220.8%22%20stroke-dasharray%3D%223%2011%22%20stroke-opacity%3D%220.32%22%2F%3E%3Ccircle%20cx%3D%221482%22%20cy%3D%22510%22%20r%3D%226.5%22%20stroke%3D%22%23a6a6a6%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%221482%22%20cy%3D%22510%22%20r%3D%222.4%22%20fill%3D%22%23a6a6a6%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%22510%22%20r%3D%225%22%20stroke%3D%22%23e6e6e6%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%22510%22%20r%3D%222.1%22%20fill%3D%22%23e6e6e6%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(12%20850%20500)%22%3E%3Cellipse%20cx%3D%22850%22%20cy%3D%22500%22%20rx%3D%22690%22%20ry%3D%22230%22%20stroke%3D%22%237a7a7a%22%20stroke-width%3D%221.05%22%20stroke-dasharray%3D%227%2010%22%20stroke-opacity%3D%220.68%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22336%22%20r%3D%223.6%22%20fill%3D%22%237a7a7a%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22336%22%20r%3D%2210%22%20stroke%3D%22%237a7a7a%22%20stroke-width%3D%220.85%22%20stroke-opacity%3D%220.45%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22830%22%20cy%3D%22505%22%20r%3D%22330%22%20stroke%3D%22%23f0f0f0%22%20stroke-width%3D%220.85%22%20stroke-dasharray%3D%2228%2016%206%2016%22%20stroke-opacity%3D%220.24%22%2F%3E%3Ccircle%20cx%3D%22830%22%20cy%3D%22505%22%20r%3D%22465%22%20stroke%3D%22%237a7a7a%22%20stroke-width%3D%220.8%22%20stroke-dasharray%3D%224%2014%22%20stroke-opacity%3D%220.24%22%2F%3E%3Cline%20x1%3D%22830%22%20y1%3D%22120%22%20x2%3D%22830%22%20y2%3D%22890%22%20stroke%3D%22%23f0f0f0%22%20stroke-width%3D%220.7%22%20stroke-dasharray%3D%223%2011%22%20stroke-opacity%3D%220.16%22%2F%3E%3Cline%20x1%3D%22180%22%20y1%3D%22505%22%20x2%3D%221480%22%20y2%3D%22505%22%20stroke%3D%22%23f0f0f0%22%20stroke-width%3D%220.7%22%20stroke-dasharray%3D%223%2011%22%20stroke-opacity%3D%220.16%22%2F%3E%3Cg%20opacity%3D%220.88%22%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%22168%22%20stroke%3D%22%23f0f0f0%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%2224%2012%206%2012%22%20stroke-opacity%3D%220.38%22%2F%3E%3Cpath%20d%3D%22M1362.0%20445.0L1387.2%20445.0M1371.2%20466.2L1377.6%20467.1M1367.1%20487.1L1373.2%20488.7M1360.2%20507.2L1366.1%20509.7M1347.1%20524.1L1358.7%20530.8M1339.0%20544.0L1344.1%20547.9M1325.0%20560.0L1329.5%20564.5M1309.0%20574.0L1312.9%20579.1M1289.1%20582.1L1295.8%20593.7M1272.2%20595.2L1274.7%20601.1M1252.1%20602.1L1253.7%20608.2M1231.2%20606.2L1232.1%20612.6M1210.0%20597.0L1210.0%20622.2M1188.8%20606.2L1187.9%20612.6M1167.9%20602.1L1166.3%20608.2M1147.8%20595.2L1145.3%20601.1M1130.9%20582.1L1124.2%20593.7M1111.0%20574.0L1107.1%20579.1M1095.0%20560.0L1090.5%20564.5M1081.0%20544.0L1075.9%20547.9M1072.9%20524.1L1061.3%20530.8M1059.8%20507.2L1053.9%20509.7M1052.9%20487.1L1046.8%20488.7M1048.8%20466.2L1042.4%20467.1M1058.0%20445.0L1032.8%20445.0M1048.8%20423.8L1042.4%20422.9M1052.9%20402.9L1046.8%20401.3M1059.8%20382.8L1053.9%20380.3M1072.9%20365.9L1061.3%20359.2M1081.0%20346.0L1075.9%20342.1M1095.0%20330.0L1090.5%20325.5M1111.0%20316.0L1107.1%20310.9M1130.9%20307.9L1124.2%20296.3M1147.8%20294.8L1145.3%20288.9M1167.9%20287.9L1166.3%20281.8M1188.8%20283.8L1187.9%20277.4M1210.0%20293.0L1210.0%20267.8M1231.2%20283.8L1232.1%20277.4M1252.1%20287.9L1253.7%20281.8M1272.2%20294.8L1274.7%20288.9M1289.1%20307.9L1295.8%20296.3M1309.0%20316.0L1312.9%20310.9M1325.0%20330.0L1329.5%20325.5M1339.0%20346.0L1344.1%20342.1M1347.1%20365.9L1358.7%20359.2M1360.2%20382.8L1366.1%20380.3M1367.1%20402.9L1373.2%20401.3M1371.2%20423.8L1377.6%20422.9%22%20stroke%3D%22%23f0f0f0%22%20stroke-width%3D%220.9%22%20stroke-opacity%3D%220.34%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%22120%22%20stroke%3D%22%23a6a6a6%22%20stroke-width%3D%220.95%22%20stroke-dasharray%3D%2214%209%22%20stroke-opacity%3D%220.52%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%2256%22%20stroke%3D%22%237a7a7a%22%20stroke-width%3D%220.85%22%20stroke-opacity%3D%220.36%22%2F%3E%3Cline%20x1%3D%221210%22%20y1%3D%22445%22%20x2%3D%221406%22%20y2%3D%22386%22%20stroke%3D%22%23a6a6a6%22%20stroke-width%3D%221.2%22%20stroke-opacity%3D%220.62%22%2F%3E%3Cpath%20d%3D%22M1396%20383L1406%20386L1400%20395%22%20stroke%3D%22%23a6a6a6%22%20stroke-width%3D%221.2%22%20stroke-opacity%3D%220.68%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%223%22%20fill%3D%22%23a6a6a6%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M90%20865%20Q%20820%20575%201560%20735%22%20stroke%3D%22%23f0f0f0%22%20stroke-width%3D%220.9%22%20stroke-opacity%3D%220.24%22%2F%3E%3Cpath%20d%3D%22M160%20895%20Q%20840%20615%201560%20770%22%20stroke%3D%22%237a7a7a%22%20stroke-width%3D%220.85%22%20stroke-dasharray%3D%226%209%22%20stroke-opacity%3D%220.34%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22ui-monospace%2C%20Consolas%2C%20monospace%22%20font-size%3D%2210.5%22%20letter-spacing%3D%221.8%22%20fill%3D%22%23f0f0f0%22%3E%3Ctext%20x%3D%221246%22%20y%3D%22346%22%20fill%3D%22%23a6a6a6%22%20fill-opacity%3D%220.56%22%3EINC%2051.6%C2%B0%3C%2Ftext%3E%3Ctext%20x%3D%22410%22%20y%3D%22726%22%20fill-opacity%3D%220.26%22%3EPRESERVER%20%C2%B7%20CRT-06%20%2F%2F%20525i%20PLATE%3C%2Ftext%3E%3Ctext%20x%3D%221556%22%20y%3D%22972%22%20text-anchor%3D%22end%22%20fill-opacity%3D%220.30%22%3ECRT-01%20%2F%2F%20AD%20ASTRA%20%C2%B7%20STATIC%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M1576%2058V40H1558%22%20stroke%3D%22%237a7a7a%22%20stroke-opacity%3D%220.54%22%2F%3E%3Cpath%20d%3D%22M1576%20958V976H1558%22%20stroke%3D%22%23a6a6a6%22%20stroke-opacity%3D%220.56%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
@@ -288,13 +271,10 @@ html[data-astra-static-phase="crt"][data-astra-static-mode="light"] {
   --astra-glow-horizon: rgba(20, 20, 20, 0.06);
   --astra-glow-core: rgba(20, 20, 20, 0.04);
   --astra-glow-secondary: rgba(20, 20, 20, 0.05);
-  --astra-side-glow-top: rgba(20, 20, 20, 0.05);
-  --astra-side-glow-bot: rgba(20, 20, 20, 0.04);
-  --astra-side-grid-major: rgba(20, 20, 20, 0.06);
-  --astra-reply-bg: rgba(252, 252, 252, 0.68);
-  --astra-reply-border: rgba(20, 20, 20, 0.16);
+  --astra-side-veil: rgba(230, 230, 230, 0.44);
+  --astra-aux-veil: rgba(246, 246, 246, 0.36);
   --astra-reply-rail-cap: #181818;
-  --astra-reply-rail-shaft: linear-gradient(180deg, #181818 0px, #181818 24px, rgba(92, 92, 92, 0.56) 26px, rgba(140, 140, 140, 0.24) 100%);
+  --astra-reply-rail-shaft: linear-gradient(180deg, #181818 0px, #181818 24px, rgba(92, 92, 92, 0.60) 26px, rgba(140, 140, 140, 0.24) 100%);
   --astra-tri-stripe: linear-gradient(90deg, #181818 0%, #181818 34%, #5c5c5c 34%, #5c5c5c 67%, #9e9e9e 67%, #9e9e9e 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #181818 0%, #181818 25%, #4d4d4d 25%, #4d4d4d 50%, #858585 50%, #858585 75%, #bcbcbc 75%, #bcbcbc 100%);
   --astra-orbital-svg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%20fill%3D%22none%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22scan%22%20width%3D%224%22%20height%3D%223%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Crect%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23141414%22%20fill-opacity%3D%220.036%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22url(%23scan)%22%2F%3E%3Cg%20opacity%3D%220.92%22%3E%3C%2Fg%3E%3Cg%20opacity%3D%220.28%22%3E%3Cg%20transform%3D%22rotate(-14%20840%20510)%22%3E%3Cellipse%20cx%3D%22840%22%20cy%3D%22510%22%20rx%3D%22642%22%20ry%3D%22206%22%20stroke%3D%22%235c5c5c%22%20stroke-width%3D%221.3%22%20stroke-opacity%3D%220.78%22%2F%3E%3Cellipse%20cx%3D%22840%22%20cy%3D%22510%22%20rx%3D%22560%22%20ry%3D%22172%22%20stroke%3D%22%23141414%22%20stroke-width%3D%220.8%22%20stroke-dasharray%3D%223%2011%22%20stroke-opacity%3D%220.32%22%2F%3E%3Ccircle%20cx%3D%221482%22%20cy%3D%22510%22%20r%3D%226.5%22%20stroke%3D%22%235c5c5c%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%221482%22%20cy%3D%22510%22%20r%3D%222.4%22%20fill%3D%22%235c5c5c%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%22510%22%20r%3D%225%22%20stroke%3D%22%23181818%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%22510%22%20r%3D%222.1%22%20fill%3D%22%23181818%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(12%20850%20500)%22%3E%3Cellipse%20cx%3D%22850%22%20cy%3D%22500%22%20rx%3D%22690%22%20ry%3D%22230%22%20stroke%3D%22%238c8c8c%22%20stroke-width%3D%221.05%22%20stroke-dasharray%3D%227%2010%22%20stroke-opacity%3D%220.68%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22336%22%20r%3D%223.6%22%20fill%3D%22%238c8c8c%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22336%22%20r%3D%2210%22%20stroke%3D%22%238c8c8c%22%20stroke-width%3D%220.85%22%20stroke-opacity%3D%220.45%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22830%22%20cy%3D%22505%22%20r%3D%22330%22%20stroke%3D%22%23141414%22%20stroke-width%3D%220.85%22%20stroke-dasharray%3D%2228%2016%206%2016%22%20stroke-opacity%3D%220.24%22%2F%3E%3Ccircle%20cx%3D%22830%22%20cy%3D%22505%22%20r%3D%22465%22%20stroke%3D%22%238c8c8c%22%20stroke-width%3D%220.8%22%20stroke-dasharray%3D%224%2014%22%20stroke-opacity%3D%220.24%22%2F%3E%3Cline%20x1%3D%22830%22%20y1%3D%22120%22%20x2%3D%22830%22%20y2%3D%22890%22%20stroke%3D%22%23141414%22%20stroke-width%3D%220.7%22%20stroke-dasharray%3D%223%2011%22%20stroke-opacity%3D%220.16%22%2F%3E%3Cline%20x1%3D%22180%22%20y1%3D%22505%22%20x2%3D%221480%22%20y2%3D%22505%22%20stroke%3D%22%23141414%22%20stroke-width%3D%220.7%22%20stroke-dasharray%3D%223%2011%22%20stroke-opacity%3D%220.16%22%2F%3E%3Cg%20opacity%3D%220.88%22%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%22168%22%20stroke%3D%22%23141414%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%2224%2012%206%2012%22%20stroke-opacity%3D%220.38%22%2F%3E%3Cpath%20d%3D%22M1362.0%20445.0L1387.2%20445.0M1371.2%20466.2L1377.6%20467.1M1367.1%20487.1L1373.2%20488.7M1360.2%20507.2L1366.1%20509.7M1347.1%20524.1L1358.7%20530.8M1339.0%20544.0L1344.1%20547.9M1325.0%20560.0L1329.5%20564.5M1309.0%20574.0L1312.9%20579.1M1289.1%20582.1L1295.8%20593.7M1272.2%20595.2L1274.7%20601.1M1252.1%20602.1L1253.7%20608.2M1231.2%20606.2L1232.1%20612.6M1210.0%20597.0L1210.0%20622.2M1188.8%20606.2L1187.9%20612.6M1167.9%20602.1L1166.3%20608.2M1147.8%20595.2L1145.3%20601.1M1130.9%20582.1L1124.2%20593.7M1111.0%20574.0L1107.1%20579.1M1095.0%20560.0L1090.5%20564.5M1081.0%20544.0L1075.9%20547.9M1072.9%20524.1L1061.3%20530.8M1059.8%20507.2L1053.9%20509.7M1052.9%20487.1L1046.8%20488.7M1048.8%20466.2L1042.4%20467.1M1058.0%20445.0L1032.8%20445.0M1048.8%20423.8L1042.4%20422.9M1052.9%20402.9L1046.8%20401.3M1059.8%20382.8L1053.9%20380.3M1072.9%20365.9L1061.3%20359.2M1081.0%20346.0L1075.9%20342.1M1095.0%20330.0L1090.5%20325.5M1111.0%20316.0L1107.1%20310.9M1130.9%20307.9L1124.2%20296.3M1147.8%20294.8L1145.3%20288.9M1167.9%20287.9L1166.3%20281.8M1188.8%20283.8L1187.9%20277.4M1210.0%20293.0L1210.0%20267.8M1231.2%20283.8L1232.1%20277.4M1252.1%20287.9L1253.7%20281.8M1272.2%20294.8L1274.7%20288.9M1289.1%20307.9L1295.8%20296.3M1309.0%20316.0L1312.9%20310.9M1325.0%20330.0L1329.5%20325.5M1339.0%20346.0L1344.1%20342.1M1347.1%20365.9L1358.7%20359.2M1360.2%20382.8L1366.1%20380.3M1367.1%20402.9L1373.2%20401.3M1371.2%20423.8L1377.6%20422.9%22%20stroke%3D%22%23141414%22%20stroke-width%3D%220.9%22%20stroke-opacity%3D%220.34%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%22120%22%20stroke%3D%22%235c5c5c%22%20stroke-width%3D%220.95%22%20stroke-dasharray%3D%2214%209%22%20stroke-opacity%3D%220.52%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%2256%22%20stroke%3D%22%238c8c8c%22%20stroke-width%3D%220.85%22%20stroke-opacity%3D%220.36%22%2F%3E%3Cline%20x1%3D%221210%22%20y1%3D%22445%22%20x2%3D%221406%22%20y2%3D%22386%22%20stroke%3D%22%235c5c5c%22%20stroke-width%3D%221.2%22%20stroke-opacity%3D%220.62%22%2F%3E%3Cpath%20d%3D%22M1396%20383L1406%20386L1400%20395%22%20stroke%3D%22%235c5c5c%22%20stroke-width%3D%221.2%22%20stroke-opacity%3D%220.68%22%2F%3E%3Ccircle%20cx%3D%221210%22%20cy%3D%22445%22%20r%3D%223%22%20fill%3D%22%235c5c5c%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M90%20865%20Q%20820%20575%201560%20735%22%20stroke%3D%22%23141414%22%20stroke-width%3D%220.9%22%20stroke-opacity%3D%220.24%22%2F%3E%3Cpath%20d%3D%22M160%20895%20Q%20840%20615%201560%20770%22%20stroke%3D%22%238c8c8c%22%20stroke-width%3D%220.85%22%20stroke-dasharray%3D%226%209%22%20stroke-opacity%3D%220.34%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22ui-monospace%2C%20Consolas%2C%20monospace%22%20font-size%3D%2210.5%22%20letter-spacing%3D%221.8%22%20fill%3D%22%23141414%22%3E%3Ctext%20x%3D%221246%22%20y%3D%22346%22%20fill%3D%22%235c5c5c%22%20fill-opacity%3D%220.56%22%3EINC%2051.6%C2%B0%3C%2Ftext%3E%3Ctext%20x%3D%22410%22%20y%3D%22726%22%20fill-opacity%3D%220.26%22%3EPRESERVER%20%C2%B7%20CRT-05%20%2F%2F%20525i%20PLATE%3C%2Ftext%3E%3Ctext%20x%3D%221556%22%20y%3D%22972%22%20text-anchor%3D%22end%22%20fill-opacity%3D%220.30%22%3ECRT-01%20%2F%2F%20AD%20ASTRA%20%C2%B7%20STATIC%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M1576%2058V40H1558%22%20stroke%3D%22%238c8c8c%22%20stroke-opacity%3D%220.54%22%2F%3E%3Cpath%20d%3D%22M1576%20958V976H1558%22%20stroke%3D%22%235c5c5c%22%20stroke-opacity%3D%220.56%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
@@ -314,9 +294,8 @@ html[data-astra-contrast="strong"]:not([data-astra-static-mode="light"]) {
   --astra-side-border: #5c6a82;
   --astra-grid-minor: rgba(244, 242, 234, 0.072);
   --astra-grid-major: rgba(126, 197, 186, 0.175);
-  --astra-side-grid-minor: rgba(244, 242, 234, 0.036);
-  --astra-side-grid-major: rgba(126, 197, 186, 0.095);
-  --astra-reply-border: rgba(126, 197, 186, 0.28);
+  --astra-side-veil: rgba(7, 9, 13, 0.42);
+  --astra-aux-veil: rgba(9, 12, 18, 0.34);
   --astra-active-border: rgba(244, 242, 234, 0.34);
 }
 html[data-astra-contrast="strong"][data-astra-static-mode="light"] {
@@ -331,7 +310,8 @@ html[data-astra-contrast="strong"][data-astra-static-mode="light"] {
   --astra-side-border: #7a7464;
   --astra-grid-minor: rgba(22, 24, 28, 0.075);
   --astra-grid-major: rgba(42, 120, 110, 0.18);
-  --astra-reply-border: rgba(42, 120, 110, 0.30);
+  --astra-side-veil: rgba(220, 216, 202, 0.48);
+  --astra-aux-veil: rgba(243, 241, 232, 0.40);
 }
 
 /* --------------------------------------------------------------------------
@@ -491,20 +471,34 @@ body[data-has-drawer-browser-hole="true"]::after {
   opacity: 0 !important;
 }
 
-/* Yield outer shell canvas wrappers so grid + glows + orbital plate shine through */
+/* Yield outer shell & tiling pane wrappers so grid + glows + orbital plate span the entire window */
 #root,
 .agy-shell,
 .agy-sheet,
 .agy-inset-shell,
 .agy-home,
 [data-main-content-body],
-[data-tiling-pane] > div.flex-1 {
+[data-tiling-pane],
+[data-tiling-pane] > div {
   background: transparent !important;
   background-color: transparent !important;
 }
 
+[data-tiling-pane] + [data-tiling-pane] {
+  border-left: 1px solid var(--astra-line) !important;
+}
+
 :where(.bg-background, .bg-canvas, .bg-surface-primary):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not([data-testid="conversation-row-sidebar"]):not(.surface-composer):not(.surface-composer-card):not([data-testid="aux-pane"]):not(.agy-aux-pane) {
   background-color: transparent !important;
+}
+
+[data-tiling-pane] :where(.bg-background, .bg-canvas, .bg-sidebar, .bg-surface, .bg-surface-primary):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not(.surface-composer):not(.surface-composer-card):not(button):not(input):not(textarea):not([data-testid="user-message-bubble"]):not([data-testid="thinking-block"]):not([data-testid="tool-call-card"]) {
+  background-color: transparent !important;
+}
+
+[data-tiling-pane] > .bg-card,
+[data-tiling-pane] > div > .bg-card {
+  background-color: var(--astra-aux-veil) !important;
 }
 
 /* Remove native opaque fade-to-background bar floating above the composer (Tailwind v3 & v4, ZERO :has()) */
@@ -548,46 +542,47 @@ body[data-has-drawer-browser-hole="true"]::after {
   border-color: var(--astra-side-border) !important;
 }
 
-/* Left Sidebar: Restrained Rhine Drafting Grid + Subtle Top/Bottom Glow */
+/* Left Sidebar: Transparent smoked veil revealing the continuous full-window orbital backdrop */
 div[role="navigation"].bg-sidebar,
 div[role="navigation"][aria-label="Sidebar"] {
-  background-color: var(--astra-side) !important;
-  background-image:
-    radial-gradient(ellipse 135% 32% at 15% 0%, var(--astra-side-glow-top) 0%, transparent 72%),
-    radial-gradient(ellipse 125% 28% at 12% 100%, var(--astra-side-glow-bot) 0%, transparent 70%),
-    linear-gradient(to right, var(--astra-side-grid-major) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--astra-side-grid-major) 1px, transparent 1px),
-    linear-gradient(to right, var(--astra-side-grid-minor) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--astra-side-grid-minor) 1px, transparent 1px) !important;
-  background-size:
-    100% 100%,
-    100% 100%,
-    144px 144px,
-    144px 144px,
-    24px 24px,
-    24px 24px !important;
-  background-position:
-    0 0,
-    0 0,
-    -1px -1px,
-    -1px -1px,
-    -1px -1px,
-    -1px -1px !important;
-  background-repeat:
-    no-repeat,
-    no-repeat,
-    repeat,
-    repeat,
-    repeat,
-    repeat !important;
+  background: var(--astra-side-veil) !important;
+  background-color: var(--astra-side-veil) !important;
+  background-image: none !important;
   color: var(--astra-ink) !important;
   border-right: 1px solid var(--astra-line) !important;
 }
 
+/* Strip opaque inner .bg-sidebar wrappers inside left nav so the continuous main backdrop shines through */
+div[role="navigation"] .bg-sidebar:not([data-testid="conversation-row-sidebar"]),
+div[role="navigation"] [class*="bg-sidebar"]:not([data-testid="conversation-row-sidebar"]):not(button):not(a) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Right Aux Pane & Embedded Plugin/Monitor Iframes: Unified Continuous Backdrop Pass-Through */
 [data-testid="aux-pane"],
 .agy-aux-pane {
-  background-color: var(--astra-elev) !important;
-  border-color: var(--astra-line) !important;
+  background: var(--astra-aux-veil) !important;
+  background-color: var(--astra-aux-veil) !important;
+  border-left: 1px solid var(--astra-line) !important;
+}
+
+[data-testid="aux-pane"] :where(.bg-background, .bg-canvas, .bg-card, .bg-sidebar, .bg-surface, .bg-surface-primary):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not(button):not(input):not(textarea),
+.agy-aux-pane :where(.bg-background, .bg-canvas, .bg-card, .bg-sidebar, .bg-surface, .bg-surface-primary):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not(button):not(input):not(textarea) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Match iframe color-scheme to parent so Chromium composites transparent iframes (Monitor & Ad Astra panel) over main backdrop */
+[data-testid="aux-pane"] iframe,
+.agy-aux-pane iframe,
+iframe {
+  background: transparent !important;
+  background-color: transparent !important;
+  color-scheme: dark !important;
+}
+html[data-astra-static-mode="light"] iframe {
+  color-scheme: light !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -770,28 +765,28 @@ div[data-testid="conversation-row-sidebar"][aria-selected="true"] * {
   background-color: color-mix(in srgb, var(--agy-turn-accent) 11%, var(--astra-elev)) !important;
 }
 
-/* AI Reply Vertical Telemetry Rail Bubble (Amber pip -> Rhine Teal shaft + soft translucent veil) */
+/* AI Reply Left Vertical Telemetry Marker (rail-only: NO background fill, NO outer box border) */
 html:not([data-astra-reply-rail="off"]) [data-testid="agent-response"] {
   position: relative !important;
-  background-color: var(--astra-reply-bg) !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image:
     var(--astra-reply-rail-shaft),
     linear-gradient(var(--astra-reply-rail-cap), var(--astra-reply-rail-cap)),
     linear-gradient(var(--astra-teal), var(--astra-teal)) !important;
   background-size:
-    2.5px calc(100% - 12px),
-    10px 1.5px,
-    10px 1.5px !important;
+    2.5px calc(100% - 8px),
+    9px 1.5px,
+    9px 1.5px !important;
   background-position:
-    0 6px,
-    0 6px,
-    0 calc(100% - 6px) !important;
+    0 4px,
+    0 4px,
+    0 calc(100% - 4px) !important;
   background-repeat: no-repeat !important;
-  border: 1px solid var(--astra-reply-border) !important;
-  border-left: none !important;
-  border-radius: 3px 10px 10px 3px !important;
-  padding: 12px 18px 14px 18px !important;
-  margin-top: 6px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 2px 0 4px 16px !important;
+  margin-top: 4px !important;
 }
 
 /* Respect manual single-turn agy-capsule color tag on AI response */
