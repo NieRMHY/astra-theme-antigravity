@@ -55,6 +55,7 @@ const DEFAULT_SETTINGS = Object.freeze({
   phase: 'orbital',
   mode: 'auto',
   contrast: 'strong',
+  sidebarTint: 'rhine-teal',
   row: 'slate-rail',
   replyRail: true,
   proxyUrl: process.platform === 'win32' ? 'http://127.0.0.1:7897' : '',
@@ -67,6 +68,7 @@ const VALID = {
   phase: new Set(['orbital', 'survey', 'crt']),
   mode: new Set(['auto', 'dark', 'light']),
   contrast: new Set(['auto', 'normal', 'strong']),
+  sidebarTint: new Set(['rhine-teal', 'warm-amber', 'deep-indigo', 'crimson-dusk']),
   row: new Set(['slate-rail', 'amber-glass', 'minimal-teal']),
 };
 
@@ -90,6 +92,7 @@ function normalizeSettings(raw) {
     phase: VALID.phase.has(src.phase) ? src.phase : DEFAULT_SETTINGS.phase,
     mode: VALID.mode.has(src.mode) ? src.mode : DEFAULT_SETTINGS.mode,
     contrast: VALID.contrast.has(src.contrast) ? src.contrast : DEFAULT_SETTINGS.contrast,
+    sidebarTint: VALID.sidebarTint.has(src.sidebarTint) ? src.sidebarTint : DEFAULT_SETTINGS.sidebarTint,
     row: VALID.row.has(src.row) ? src.row : DEFAULT_SETTINGS.row,
     replyRail: typeof src.replyRail === 'boolean' ? src.replyRail : DEFAULT_SETTINGS.replyRail,
     proxyUrl: typeof src.proxyUrl === 'string' ? src.proxyUrl.trim().slice(0, 200) : DEFAULT_SETTINGS.proxyUrl,
@@ -307,6 +310,7 @@ export function buildInjectScript(cssText, prefs) {
 
     root.setAttribute('data-astra-static-phase', ${JSON.stringify(prefs.phase)});
     root.setAttribute('data-astra-static-mode', resolvedMode);
+    root.setAttribute('data-astra-sidebar-tint', ${JSON.stringify(prefs.sidebarTint || 'rhine-teal')});
     root.setAttribute('data-astra-active-row', ${JSON.stringify(prefs.row)});
     if (resolvedContrast === 'strong') root.setAttribute('data-astra-contrast', 'strong');
     else root.removeAttribute('data-astra-contrast');
@@ -321,15 +325,35 @@ export function buildInjectScript(cssText, prefs) {
     }
     el.disabled = false;
     el.textContent = ${JSON.stringify(cleanCss)};
+
+    const opaqueIframeAncestors = [];
+    const sampleFrame = document.querySelector('iframe, webview');
+    if (sampleFrame && typeof getComputedStyle === 'function') {
+      let cur = sampleFrame;
+      for (let depth = 0; cur && cur !== document.body && depth < 12; depth += 1) {
+        const bg = getComputedStyle(cur).backgroundColor || '';
+        const nums = bg.match(/[\\d.]+/g);
+        const alpha = nums && nums.length >= 4 ? Number(nums[3]) : (nums && nums.length === 3 ? 1 : 0);
+        if (alpha > 0.35) {
+          const tid = cur.getAttribute('data-testid');
+          const cls = typeof cur.className === 'string' ? cur.className.trim().split(/\\s+/).slice(0, 3).join('.') : '';
+          opaqueIframeAncestors.push((cur.tagName || '').toLowerCase() + (tid ? '[data-testid=' + tid + ']' : '') + (cls ? '.' + cls : '') + '=' + bg);
+        }
+        cur = cur.parentElement;
+      }
+    }
+
     return {
       applied: true,
       bytes: el.textContent.length,
       phase: ${JSON.stringify(prefs.phase)},
       mode: resolvedMode,
       contrast: resolvedContrast,
+      sidebarTint: ${JSON.stringify(prefs.sidebarTint || 'rhine-teal')},
       row: ${JSON.stringify(prefs.row)},
       replyRail: ${JSON.stringify(Boolean(prefs.replyRail))},
       title: document.title,
+      opaqueIframeAncestors,
     };
   } catch (err) {
     return { error: String(err) };
@@ -345,6 +369,7 @@ export function buildRemoveScript() {
   const root = document.documentElement;
   root?.removeAttribute('data-astra-static-phase');
   root?.removeAttribute('data-astra-static-mode');
+  root?.removeAttribute('data-astra-sidebar-tint');
   root?.removeAttribute('data-astra-active-row');
   root?.removeAttribute('data-astra-contrast');
   root?.removeAttribute('data-astra-reply-rail');
@@ -382,6 +407,9 @@ class StaticCssController {
         applied: Boolean(entry.lastResult?.applied),
         mode: entry.lastResult?.mode || null,
         contrast: entry.lastResult?.contrast || null,
+        opaqueIframeAncestors: Array.isArray(entry.lastResult?.opaqueIframeAncestors)
+          ? entry.lastResult.opaqueIframeAncestors
+          : [],
       });
     }
     return {

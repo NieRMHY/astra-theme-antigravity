@@ -211,13 +211,18 @@ const css = `/* ================================================================
   --astra-glow-secondary: rgba(214, 73, 63, 0.165);
   --astra-vignette: rgba(5, 7, 11, 0.42);
 
-  /* Unified Continuous Canvas Veils (left sidebar + right aux pane let main backdrop show through) */
-  --astra-side-veil: rgba(9, 11, 16, 0.36);
-  --astra-aux-veil: rgba(10, 13, 19, 0.28);
+  /* Left Sidebar Colored Translucent Wash (default: rhine-teal over continuous main backdrop) */
+  --astra-side-veil: rgba(14, 30, 42, 0.56);
+  --astra-side-tint-grad:
+    linear-gradient(180deg, rgba(126, 197, 186, 0.16) 0%, rgba(28, 62, 82, 0.14) 44%, rgba(214, 73, 63, 0.10) 100%),
+    radial-gradient(ellipse 140% 42% at 15% 0%, rgba(126, 197, 186, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 130% 36% at 10% 100%, rgba(235, 176, 76, 0.11) 0%, transparent 72%);
+  --astra-side-divider: rgba(126, 197, 186, 0.30);
+  --astra-aux-veil: rgba(10, 13, 19, 0.22);
 
-  /* AI Reply Left Vertical Telemetry Marker (rail-only, no box or fill) */
+  /* AI Reply Left Vertical Telemetry Marker (rail-only, uniform full luminance top-to-bottom) */
   --astra-reply-rail-cap: #ebb04c;
-  --astra-reply-rail-shaft: linear-gradient(180deg, #ebb04c 0px, #ebb04c 24px, rgba(126, 197, 186, 0.78) 26px, rgba(126, 197, 186, 0.48) 68%, rgba(126, 197, 186, 0.24) 100%);
+  --astra-reply-rail-shaft: linear-gradient(180deg, #ebb04c 0px, #ebb04c 24px, #7ec5ba 24px, #7ec5ba 100%);
 
   --astra-tri-stripe: linear-gradient(90deg, #d6493f 0%, #d6493f 34%, #ebb04c 34%, #ebb04c 67%, #7ec5ba 67%, #7ec5ba 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #82b5a8 0%, #82b5a8 25%, #e5b24d 25%, #e5b24d 50%, #e6782e 50%, #e6782e 75%, #c6412d 75%, #c6412d 100%);
@@ -274,11 +279,15 @@ html[data-astra-static-mode="light"] {
   --astra-glow-secondary: rgba(185, 58, 50, 0.12);
   --astra-vignette: rgba(22, 24, 28, 0.07);
 
-  --astra-side-veil: rgba(230, 227, 216, 0.44);
-  --astra-aux-veil: rgba(243, 241, 232, 0.36);
+  --astra-side-veil: rgba(214, 228, 224, 0.56);
+  --astra-side-tint-grad:
+    linear-gradient(180deg, rgba(42, 120, 110, 0.13) 0%, rgba(116, 184, 174, 0.08) 50%, rgba(229, 154, 56, 0.09) 100%),
+    radial-gradient(ellipse 140% 42% at 15% 0%, rgba(42, 120, 110, 0.14) 0%, transparent 72%);
+  --astra-side-divider: rgba(42, 120, 110, 0.28);
+  --astra-aux-veil: rgba(243, 241, 232, 0.26);
 
   --astra-reply-rail-cap: #d48522;
-  --astra-reply-rail-shaft: linear-gradient(180deg, #d48522 0px, #d48522 24px, rgba(42, 120, 110, 0.76) 26px, rgba(42, 120, 110, 0.44) 70%, rgba(42, 120, 110, 0.24) 100%);
+  --astra-reply-rail-shaft: linear-gradient(180deg, #d48522 0px, #d48522 24px, #2a786e 24px, #2a786e 100%);
 
   --astra-tri-stripe: linear-gradient(90deg, #b93a32 0%, #b93a32 34%, #e59a38 34%, #e59a38 67%, #74b8ae 67%, #74b8ae 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #74b8ae 0%, #74b8ae 25%, #e59a38 25%, #e59a38 50%, #e0641e 50%, #e0641e 75%, #b93a32 75%, #b93a32 100%);
@@ -335,10 +344,14 @@ html[data-astra-static-phase="survey"]:not([data-astra-static-mode="light"]) {
   --astra-glow-core: rgba(244, 168, 83, 0.12);
   --astra-glow-core-mid: rgba(235, 118, 38, 0.06);
   --astra-glow-secondary: rgba(194, 73, 29, 0.15);
-  --astra-side-veil: rgba(16, 15, 14, 0.38);
-  --astra-aux-veil: rgba(18, 17, 16, 0.30);
+  --astra-side-veil: rgba(34, 23, 16, 0.56);
+  --astra-side-tint-grad:
+    linear-gradient(180deg, rgba(235, 118, 38, 0.16) 0%, rgba(74, 42, 24, 0.14) 50%, rgba(194, 73, 29, 0.12) 100%),
+    radial-gradient(ellipse 140% 42% at 15% 0%, rgba(244, 168, 83, 0.16) 0%, transparent 72%);
+  --astra-side-divider: rgba(244, 168, 83, 0.30);
+  --astra-aux-veil: rgba(18, 17, 16, 0.22);
   --astra-reply-rail-cap: #eb7626;
-  --astra-reply-rail-shaft: linear-gradient(180deg, #eb7626 0px, #eb7626 24px, rgba(244, 168, 83, 0.76) 26px, rgba(244, 168, 83, 0.40) 70%, rgba(194, 73, 29, 0.24) 100%);
+  --astra-reply-rail-shaft: linear-gradient(180deg, #eb7626 0px, #eb7626 24px, #f4a853 24px, #f4a853 100%);
   --astra-tri-stripe: linear-gradient(90deg, #eb7626 0%, #eb7626 34%, #f4a853 34%, #f4a853 67%, #c2491d 67%, #c2491d 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #c2491d 0%, #c2491d 25%, #eb7626 25%, #eb7626 50%, #f4a853 50%, #f4a853 75%, #b8421a 75%, #b8421a 100%);
   --astra-orbital-svg: ${surveyDarkSvg};
@@ -364,10 +377,13 @@ html[data-astra-static-phase="survey"][data-astra-static-mode="light"] {
   --astra-glow-horizon: rgba(224, 100, 30, 0.16);
   --astra-glow-core: rgba(240, 156, 70, 0.11);
   --astra-glow-secondary: rgba(184, 66, 26, 0.11);
-  --astra-side-veil: rgba(228, 219, 201, 0.44);
-  --astra-aux-veil: rgba(242, 236, 223, 0.36);
+  --astra-side-veil: rgba(232, 219, 198, 0.56);
+  --astra-side-tint-grad:
+    linear-gradient(180deg, rgba(224, 100, 30, 0.12) 0%, rgba(240, 156, 70, 0.08) 55%, rgba(184, 66, 26, 0.09) 100%);
+  --astra-side-divider: rgba(224, 100, 30, 0.28);
+  --astra-aux-veil: rgba(242, 236, 223, 0.26);
   --astra-reply-rail-cap: #e0641e;
-  --astra-reply-rail-shaft: linear-gradient(180deg, #e0641e 0px, #e0641e 24px, rgba(217, 130, 43, 0.72) 26px, rgba(184, 66, 26, 0.28) 100%);
+  --astra-reply-rail-shaft: linear-gradient(180deg, #e0641e 0px, #e0641e 24px, #b8421a 24px, #b8421a 100%);
   --astra-tri-stripe: linear-gradient(90deg, #e0641e 0%, #e0641e 34%, #f09c46 34%, #f09c46 67%, #b8421a 67%, #b8421a 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #b8421a 0%, #b8421a 25%, #e0641e 25%, #e0641e 50%, #f09c46 50%, #f09c46 75%, #9e3e0b 75%, #9e3e0b 100%);
   --astra-orbital-svg: ${surveyLightSvg};
@@ -396,10 +412,13 @@ html[data-astra-static-phase="crt"]:not([data-astra-static-mode="light"]) {
   --astra-glow-core: rgba(240, 240, 240, 0.05);
   --astra-glow-core-mid: rgba(240, 240, 240, 0.02);
   --astra-glow-secondary: rgba(200, 200, 200, 0.07);
-  --astra-side-veil: rgba(14, 14, 14, 0.40);
-  --astra-aux-veil: rgba(16, 16, 16, 0.32);
+  --astra-side-veil: rgba(22, 24, 28, 0.58);
+  --astra-side-tint-grad:
+    linear-gradient(180deg, rgba(230, 230, 230, 0.10) 0%, rgba(120, 128, 140, 0.08) 55%, rgba(230, 230, 230, 0.06) 100%);
+  --astra-side-divider: rgba(230, 230, 230, 0.24);
+  --astra-aux-veil: rgba(16, 16, 16, 0.24);
   --astra-reply-rail-cap: #ffffff;
-  --astra-reply-rail-shaft: linear-gradient(180deg, #ffffff 0px, #ffffff 24px, rgba(212, 212, 212, 0.66) 26px, rgba(160, 160, 160, 0.24) 100%);
+  --astra-reply-rail-shaft: linear-gradient(180deg, #ffffff 0px, #ffffff 24px, #d4d4d4 24px, #d4d4d4 100%);
   --astra-tri-stripe: linear-gradient(90deg, #e6e6e6 0%, #e6e6e6 34%, #9a9a9a 34%, #9a9a9a 67%, #5c5c5c 67%, #5c5c5c 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #d4d4d4 0%, #d4d4d4 25%, #a0a0a0 25%, #a0a0a0 50%, #6b6b6b 50%, #6b6b6b 75%, #3a3a3a 75%, #3a3a3a 100%);
   --astra-orbital-svg: ${crtDarkSvg};
@@ -425,10 +444,12 @@ html[data-astra-static-phase="crt"][data-astra-static-mode="light"] {
   --astra-glow-horizon: rgba(20, 20, 20, 0.06);
   --astra-glow-core: rgba(20, 20, 20, 0.04);
   --astra-glow-secondary: rgba(20, 20, 20, 0.05);
-  --astra-side-veil: rgba(230, 230, 230, 0.44);
-  --astra-aux-veil: rgba(246, 246, 246, 0.36);
+  --astra-side-veil: rgba(224, 226, 230, 0.58);
+  --astra-side-tint-grad: linear-gradient(180deg, rgba(24, 24, 24, 0.08) 0%, rgba(92, 92, 92, 0.04) 100%);
+  --astra-side-divider: rgba(24, 24, 24, 0.22);
+  --astra-aux-veil: rgba(246, 246, 246, 0.28);
   --astra-reply-rail-cap: #181818;
-  --astra-reply-rail-shaft: linear-gradient(180deg, #181818 0px, #181818 24px, rgba(92, 92, 92, 0.60) 26px, rgba(140, 140, 140, 0.24) 100%);
+  --astra-reply-rail-shaft: linear-gradient(180deg, #181818 0px, #181818 24px, #5c5c5c 24px, #5c5c5c 100%);
   --astra-tri-stripe: linear-gradient(90deg, #181818 0%, #181818 34%, #5c5c5c 34%, #5c5c5c 67%, #9e9e9e 67%, #9e9e9e 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #181818 0%, #181818 25%, #4d4d4d 25%, #4d4d4d 50%, #858585 50%, #858585 75%, #bcbcbc 75%, #bcbcbc 100%);
   --astra-orbital-svg: ${crtLightSvg};
@@ -448,8 +469,7 @@ html[data-astra-contrast="strong"]:not([data-astra-static-mode="light"]) {
   --astra-side-border: #5c6a82;
   --astra-grid-minor: rgba(244, 242, 234, 0.072);
   --astra-grid-major: rgba(126, 197, 186, 0.175);
-  --astra-side-veil: rgba(7, 9, 13, 0.42);
-  --astra-aux-veil: rgba(9, 12, 18, 0.34);
+  --astra-aux-veil: rgba(9, 12, 18, 0.22);
   --astra-active-border: rgba(244, 242, 234, 0.34);
 }
 html[data-astra-contrast="strong"][data-astra-static-mode="light"] {
@@ -464,8 +484,41 @@ html[data-astra-contrast="strong"][data-astra-static-mode="light"] {
   --astra-side-border: #7a7464;
   --astra-grid-minor: rgba(22, 24, 28, 0.075);
   --astra-grid-major: rgba(42, 120, 110, 0.18);
-  --astra-side-veil: rgba(220, 216, 202, 0.48);
-  --astra-aux-veil: rgba(243, 241, 232, 0.40);
+  --astra-aux-veil: rgba(243, 241, 232, 0.28);
+}
+
+/* Switchable Left Sidebar Colored Translucent Tints (Dark Polarity) */
+html[data-astra-sidebar-tint="rhine-teal"]:not([data-astra-static-mode="light"]) {
+  --astra-side-veil: rgba(14, 30, 42, 0.56);
+  --astra-side-tint-grad:
+    linear-gradient(180deg, rgba(126, 197, 186, 0.16) 0%, rgba(28, 62, 82, 0.14) 44%, rgba(214, 73, 63, 0.10) 100%),
+    radial-gradient(ellipse 140% 42% at 15% 0%, rgba(126, 197, 186, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 130% 36% at 10% 100%, rgba(235, 176, 76, 0.11) 0%, transparent 72%);
+  --astra-side-divider: rgba(126, 197, 186, 0.32);
+}
+html[data-astra-sidebar-tint="warm-amber"]:not([data-astra-static-mode="light"]) {
+  --astra-side-veil: rgba(36, 24, 17, 0.56);
+  --astra-side-tint-grad:
+    linear-gradient(180deg, rgba(235, 176, 76, 0.16) 0%, rgba(76, 44, 24, 0.14) 50%, rgba(214, 73, 63, 0.12) 100%),
+    radial-gradient(ellipse 140% 42% at 15% 0%, rgba(235, 176, 76, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 130% 36% at 10% 100%, rgba(214, 73, 63, 0.11) 0%, transparent 72%);
+  --astra-side-divider: rgba(235, 176, 76, 0.32);
+}
+html[data-astra-sidebar-tint="deep-indigo"]:not([data-astra-static-mode="light"]) {
+  --astra-side-veil: rgba(20, 24, 54, 0.58);
+  --astra-side-tint-grad:
+    linear-gradient(180deg, rgba(98, 148, 236, 0.17) 0%, rgba(36, 44, 96, 0.15) 52%, rgba(126, 197, 186, 0.10) 100%),
+    radial-gradient(ellipse 140% 42% at 15% 0%, rgba(116, 162, 244, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 130% 36% at 10% 100%, rgba(126, 197, 186, 0.10) 0%, transparent 72%);
+  --astra-side-divider: rgba(116, 162, 244, 0.32);
+}
+html[data-astra-sidebar-tint="crimson-dusk"]:not([data-astra-static-mode="light"]) {
+  --astra-side-veil: rgba(40, 18, 23, 0.55);
+  --astra-side-tint-grad:
+    linear-gradient(180deg, rgba(214, 73, 63, 0.17) 0%, rgba(76, 26, 34, 0.14) 50%, rgba(235, 176, 76, 0.11) 100%),
+    radial-gradient(ellipse 140% 42% at 15% 0%, rgba(214, 73, 63, 0.19) 0%, transparent 72%),
+    radial-gradient(ellipse 130% 36% at 10% 100%, rgba(235, 176, 76, 0.10) 0%, transparent 72%);
+  --astra-side-divider: rgba(214, 73, 63, 0.34);
 }
 
 /* --------------------------------------------------------------------------
@@ -625,34 +678,57 @@ body[data-has-drawer-browser-hole="true"]::after {
   opacity: 0 !important;
 }
 
-/* Yield outer shell & tiling pane wrappers so grid + glows + orbital plate span the entire window */
+/* Yield outer shell, split columns, tiling panes & side-panel wrappers so grid + glows + orbital plate span the entire window */
 #root,
 .agy-shell,
 .agy-sheet,
 .agy-inset-shell,
 .agy-home,
+[data-testid="sidebar-split"],
+[data-testid="sidebar-split"] > div:not([role="navigation"]):not([role="dialog"]):not([role="menu"]):not([role="listbox"]),
 [data-main-content-body],
+[data-panel-group],
+[data-panel],
+[data-panel] > div:not([role="navigation"]):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not(.surface-composer):not(.surface-composer-card),
+[data-pane-id],
+[data-pane-id] > div:not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not(.surface-composer):not(.surface-composer-card),
 [data-tiling-pane],
-[data-tiling-pane] > div {
+[data-tiling-pane] > div:not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not(.surface-composer):not(.surface-composer-card),
+[data-side-panel-body],
+[data-side-panel-body] > div:not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not(.monaco-editor):not(.cm-editor):not(.xterm),
+[data-side-panel-body] > div > div:not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not(button):not(input):not(textarea):not(.monaco-editor):not(.cm-editor):not(.xterm),
+[data-side-panel-body] > div > div > div:not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not(button):not(input):not(textarea):not(.monaco-editor):not(.cm-editor):not(.xterm) {
   background: transparent !important;
   background-color: transparent !important;
 }
 
-[data-tiling-pane] + [data-tiling-pane] {
+[data-tiling-pane] + [data-tiling-pane],
+[data-pane-id] + [data-pane-id] {
   border-left: 1px solid var(--astra-line) !important;
 }
 
-:where(.bg-background, .bg-canvas, .bg-surface-primary):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not([data-testid="conversation-row-sidebar"]):not(.surface-composer):not(.surface-composer-card):not([data-testid="aux-pane"]):not(.agy-aux-pane) {
+:where(.bg-background, .bg-canvas, .bg-content, .bg-shell, .bg-surface, .bg-surface-primary):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not([data-testid="conversation-row-sidebar"]):not(.surface-composer):not(.surface-composer-card):not([data-testid="user-message-bubble"]):not([data-testid="thinking-block"]):not([data-testid="tool-call-card"]):not([data-testid="aux-pane"]):not(.agy-aux-pane):not(button):not(input):not(textarea):not(select) {
   background-color: transparent !important;
 }
 
-[data-tiling-pane] :where(.bg-background, .bg-canvas, .bg-sidebar, .bg-surface, .bg-surface-primary):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not(.surface-composer):not(.surface-composer-card):not(button):not(input):not(textarea):not([data-testid="user-message-bubble"]):not([data-testid="thinking-block"]):not([data-testid="tool-call-card"]) {
+:is([data-pane-id], [data-tiling-pane], [data-side-panel-body], [data-testid="aux-pane"], .agy-aux-pane) :where(
+  .bg-background,
+  .bg-canvas,
+  .bg-content,
+  .bg-shell,
+  .bg-sidebar,
+  .bg-surface,
+  .bg-surface-primary,
+  .bg-surface-secondary,
+  .bg-panel,
+  .bg-card,
+  .bg-secondary,
+  .bg-muted,
+  .bg-white,
+  .bg-black
+):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not(.surface-composer):not(.surface-composer-card):not(button):not(a):not(input):not(textarea):not(select):not([role="button"]):not([role="tab"]):not(.monaco-editor):not(.cm-editor):not(.xterm):not([data-testid="user-message-bubble"]):not([data-testid="thinking-block"]):not([data-testid="tool-call-card"]) {
+  background: transparent !important;
   background-color: transparent !important;
-}
-
-[data-tiling-pane] > .bg-card,
-[data-tiling-pane] > div > .bg-card {
-  background-color: var(--astra-aux-veil) !important;
 }
 
 /* Remove native opaque fade-to-background bar floating above the composer (Tailwind v3 & v4, ZERO :has()) */
@@ -696,19 +772,20 @@ body[data-has-drawer-browser-hole="true"]::after {
   border-color: var(--astra-side-border) !important;
 }
 
-/* Left Sidebar: Transparent smoked veil revealing the continuous full-window orbital backdrop */
+/* Left Sidebar: Colored translucent Lone Trail atmospheric wash over continuous full-window backdrop */
 div[role="navigation"].bg-sidebar,
 div[role="navigation"][aria-label="Sidebar"] {
-  background: var(--astra-side-veil) !important;
   background-color: var(--astra-side-veil) !important;
-  background-image: none !important;
+  background-image: var(--astra-side-tint-grad) !important;
+  background-repeat: no-repeat !important;
   color: var(--astra-ink) !important;
-  border-right: 1px solid var(--astra-line) !important;
+  border-right: 1px solid var(--astra-side-divider) !important;
 }
 
-/* Strip opaque inner .bg-sidebar wrappers inside left nav so the continuous main backdrop shines through */
+/* Strip opaque inner wrappers inside left nav so the colored translucent wash & main backdrop flow end-to-end */
 div[role="navigation"] .bg-sidebar:not([data-testid="conversation-row-sidebar"]),
-div[role="navigation"] [class*="bg-sidebar"]:not([data-testid="conversation-row-sidebar"]):not(button):not(a) {
+div[role="navigation"] [class*="bg-sidebar"]:not([data-testid="conversation-row-sidebar"]):not(button):not(a),
+div[role="navigation"] :where(.bg-background, .bg-canvas, .bg-content, .bg-shell, .bg-surface, .bg-surface-primary):not([data-testid="conversation-row-sidebar"]):not(button):not(a):not(input):not([role="dialog"]):not([role="menu"]) {
   background: transparent !important;
   background-color: transparent !important;
 }
@@ -721,21 +798,30 @@ div[role="navigation"] [class*="bg-sidebar"]:not([data-testid="conversation-row-
   border-left: 1px solid var(--astra-line) !important;
 }
 
-[data-testid="aux-pane"] :where(.bg-background, .bg-canvas, .bg-card, .bg-sidebar, .bg-surface, .bg-surface-primary):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not(button):not(input):not(textarea),
-.agy-aux-pane :where(.bg-background, .bg-canvas, .bg-card, .bg-sidebar, .bg-surface, .bg-surface-primary):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not(button):not(input):not(textarea) {
-  background: transparent !important;
-  background-color: transparent !important;
+/* Keep right-pane tab bar softly translucent instead of solid opaque black */
+.agy-aux-tabs,
+[data-testid="aux-tabs"] {
+  background: rgba(12, 16, 24, 0.46) !important;
+  border-bottom: 1px solid var(--astra-line) !important;
+}
+html[data-astra-static-mode="light"] .agy-aux-tabs,
+html[data-astra-static-mode="light"] [data-testid="aux-tabs"] {
+  background: rgba(236, 233, 222, 0.56) !important;
 }
 
-/* Match iframe color-scheme to parent so Chromium composites transparent iframes (Monitor & Ad Astra panel) over main backdrop */
+/* Match iframe/webview color-scheme to parent so Chromium composites transparent frames (Monitor & Ad Astra panel) over main backdrop */
 [data-testid="aux-pane"] iframe,
 .agy-aux-pane iframe,
-iframe {
+[data-side-panel-body] iframe,
+[data-pane-id] iframe,
+iframe,
+webview {
   background: transparent !important;
   background-color: transparent !important;
   color-scheme: dark !important;
 }
-html[data-astra-static-mode="light"] iframe {
+html[data-astra-static-mode="light"] iframe,
+html[data-astra-static-mode="light"] webview {
   color-scheme: light !important;
 }
 

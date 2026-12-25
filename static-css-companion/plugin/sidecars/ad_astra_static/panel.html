@@ -9,9 +9,9 @@
     :root {
       color-scheme: dark;
       --bg: transparent;
-      --card: rgba(20, 24, 32, 0.78);
-      --card-2: rgba(31, 36, 46, 0.86);
-      --border: #2e3646;
+      --card: rgba(18, 23, 33, 0.72);
+      --card-2: rgba(28, 34, 46, 0.82);
+      --border: rgba(74, 88, 112, 0.56);
       --ink: #f4f2ea;
       --ink-2: #a8aeb8;
       --ink-3: #7f8898;
@@ -21,12 +21,17 @@
       --tri: linear-gradient(90deg, #d6493f 0%, #d6493f 34%, #ebb04c 34%, #ebb04c 67%, #7ec5ba 67%, #7ec5ba 100%);
     }
     * { box-sizing: border-box; }
+    /* !important overrides sidecar_sdk/preload.js inline body.style.background = 'var(--background)' */
+    html, body {
+      background: transparent !important;
+      background-color: transparent !important;
+      color-scheme: dark !important;
+    }
     body {
-      margin: 0;
-      padding: 14px;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "HarmonyOS Sans SC", "Inter", "Segoe UI", system-ui, sans-serif;
+      margin: 0 !important;
+      padding: 14px !important;
+      color: var(--ink) !important;
+      font-family: "HarmonyOS Sans SC", "Inter", "Segoe UI", system-ui, sans-serif !important;
       font-size: 13px;
       line-height: 1.5;
     }
@@ -218,6 +223,16 @@
       </div>
 
       <div class="row-group">
+        <div class="label">左侧栏底色氛围（带色调半透）</div>
+        <div class="pills" id="sidebarTintPills">
+          <button class="pill" data-val="rhine-teal">星海青蓝</button>
+          <button class="pill" data-val="warm-amber">孤星暖琥珀</button>
+          <button class="pill" data-val="deep-indigo">深空靛蓝</button>
+          <button class="pill" data-val="crimson-dusk">莱茵赤霞</button>
+        </div>
+      </div>
+
+      <div class="row-group">
         <div class="label">侧栏选中框设计</div>
         <div class="pills" id="rowPills">
           <button class="pill" data-val="slate-rail">暗岩 + 四色竖条</button>
@@ -227,7 +242,7 @@
       </div>
 
       <div class="switch-row">
-        <span class="label">AI 回复左侧长竖条标识（莱茵遥测纵轨）</span>
+        <span class="label">AI 回复左侧长竖条标识（统一亮度纵轨）</span>
         <div class="pills" id="replyRailPills">
           <button class="pill" data-val="true">开启</button>
           <button class="pill" data-val="false">关闭</button>
@@ -310,13 +325,16 @@
         markGroup('phasePills', st.prefs.phase);
         markGroup('contrastPills', st.prefs.contrast);
         markGroup('modePills', st.prefs.mode);
+        markGroup('sidebarTintPills', st.prefs.sidebarTint);
         markGroup('rowPills', st.prefs.row);
         markGroup('replyRailPills', st.prefs.replyRail);
         if (document.activeElement !== proxyInput) proxyInput.value = st.prefs.proxyUrl || '';
         if (document.activeElement !== repoInput) repoInput.value = st.prefs.localRepoDir || '';
       }
       if (Array.isArray(st.windows) && st.windows.length > 0) {
-        windowList.textContent = '已挂载窗口：' + st.windows.map((w) => `${w.title} (${w.mode || '-'}/${w.contrast || '-'})`).join('  |  ');
+        const opaque = st.windows.flatMap((w) => Array.isArray(w.opaqueIframeAncestors) ? w.opaqueIframeAncestors : []);
+        const summary = '已挂载窗口：' + st.windows.map((w) => `${w.title} (${w.mode || '-'}/${w.contrast || '-'})`).join('  |  ');
+        windowList.textContent = opaque.length > 0 ? `${summary}\n[诊断·残余不透明层] ${opaque.slice(0, 4).join(' | ')}` : summary;
       } else {
         windowList.textContent = '暂无已挂载窗口（打开或切到任意窗口会自动挂载）';
       }
@@ -351,6 +369,7 @@
     bindPills('phasePills', 'phase');
     bindPills('contrastPills', 'contrast');
     bindPills('modePills', 'mode');
+    bindPills('sidebarTintPills', 'sidebarTint');
     bindPills('rowPills', 'row');
     bindPills('replyRailPills', 'replyRail', true);
 
