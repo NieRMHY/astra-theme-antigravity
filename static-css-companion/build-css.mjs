@@ -915,42 +915,6 @@ html[data-astra-static-mode="light"] webview {
   color-scheme: light !important;
 }
 
-/* Optional Quick Dark/Light Polarity Toggle Pill (fixed top-right titlebar clear zone; zero layout reflow) */
-#ad-astra-polarity-pill {
-  position: fixed !important;
-  top: 5px !important;
-  right: 164px !important;
-  z-index: 2147483001 !important;
-  height: 24px !important;
-  padding: 0 9px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 5px !important;
-  border-radius: 6px !important;
-  border: 1px solid var(--astra-side-divider) !important;
-  background: rgba(16, 24, 34, 0.78) !important;
-  color: var(--astra-ink) !important;
-  font-family: var(--astra-font-ui) !important;
-  font-size: 11.5px !important;
-  font-weight: 600 !important;
-  line-height: 1 !important;
-  cursor: pointer !important;
-  -webkit-app-region: no-drag !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
-}
-#ad-astra-polarity-pill:hover {
-  border-color: var(--astra-ochre) !important;
-  color: var(--astra-ochre) !important;
-}
-html[data-astra-static-mode="light"] #ad-astra-polarity-pill {
-  background: rgba(246, 244, 236, 0.88) !important;
-  color: var(--astra-ink) !important;
-  box-shadow: 0 2px 8px rgba(22, 24, 28, 0.10) !important;
-}
-html[data-astra-quick-btn="off"] #ad-astra-polarity-pill {
-  display: none !important;
-}
-
 /* --------------------------------------------------------------------------
  * 3. Typography
  * -------------------------------------------------------------------------- */

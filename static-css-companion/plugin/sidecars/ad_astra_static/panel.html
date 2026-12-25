@@ -220,7 +220,7 @@
           <div class="sub" id="versionLine">v1.0.0 · 零改 app.asar · 零动画 · 零 JS 监听</div>
         </div>
         <div class="header-actions">
-          <button class="quick-pol" id="btnQuickPolarity" title="一键切换深浅色并同步 Monitor (Alt+Shift+T)">☀ 切浅色</button>
+          <button class="quick-pol" id="btnQuickPolarity" title="一键切换孤星主题深色 / 浅色模式">☀ 切浅色</button>
           <span class="badge" id="cdpBadge">连接中...</span>
         </div>
       </div>
@@ -286,14 +286,6 @@
       <div class="switch-row">
         <span class="label">AI 回复左侧长竖条标识（统一亮度纵轨）</span>
         <div class="pills" id="replyRailPills">
-          <button class="pill" data-val="true">开启</button>
-          <button class="pill" data-val="false">关闭</button>
-        </div>
-      </div>
-
-      <div class="switch-row">
-        <span class="label">顶栏深浅快捷按钮（支持 Alt+Shift+T 与 Monitor 联动）</span>
-        <div class="pills" id="quickBtnPills">
           <button class="pill" data-val="true">开启</button>
           <button class="pill" data-val="false">关闭</button>
         </div>
@@ -392,7 +384,6 @@
         markGroup('sidebarTintPills', st.prefs.sidebarTint);
         markGroup('rowPills', st.prefs.row);
         markGroup('replyRailPills', st.prefs.replyRail);
-        markGroup('quickBtnPills', st.prefs.quickBtn !== false);
         if (document.activeElement !== proxyInput) proxyInput.value = st.prefs.proxyUrl || '';
         if (document.activeElement !== repoInput) repoInput.value = st.prefs.localRepoDir || '';
       }
@@ -437,7 +428,6 @@
     bindPills('sidebarTintPills', 'sidebarTint');
     bindPills('rowPills', 'row');
     bindPills('replyRailPills', 'replyRail', true);
-    bindPills('quickBtnPills', 'quickBtn', true);
 
     btnQuickPolarity?.addEventListener('click', async () => {
       const next = currentResolvedMode === 'light' ? 'dark' : 'light';
@@ -446,17 +436,9 @@
       try {
         const res = await api('/api/settings', { mode: next });
         renderStatus(res.status);
-        setLog(`已切换为${next === 'light' ? '浅色 (Lunar)' : '深色 (Starfield)'}模式，并同步至全部窗口与 Monitor。`, 'ok');
+        setLog(`已切换为${next === 'light' ? '浅色 (Lunar)' : '深色 (Starfield)'}模式，并同步至全部窗口。`, 'ok');
       } catch (err) {
         setLog('切换深浅色失败: ' + err.message, 'err');
-      }
-    });
-
-    window.addEventListener('message', (ev) => {
-      const d = ev.data;
-      if (d && d.type === 'ad-astra-theme' && (d.theme === 'dark' || d.theme === 'light')) {
-        applyPanelMode(d.theme);
-        markGroup('modePills', d.theme);
       }
     });
 
