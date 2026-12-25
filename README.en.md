@@ -27,9 +27,47 @@ Google Antigravity Desktop · 2.40.x / 2.41.x
 
 </div>
 
-> **Before installing**　Ad Astra is an independent community project unaffiliated with Google or the creators of Arknights. Studio attempts to patch the local `app.asar` on startup. Save your work and review the [restore steps](#quick-start) first.
+> **Before installing**　Ad Astra is an independent community project unaffiliated with Google or the creators of Arknights. Upstream `main` Studio patches the local `app.asar` on startup. **If you want a zero-`app.asar`-patch, zero-animation, zero-lag static UI edition, use the native sidecar plugin `ad-astra-static` on this `native-theme` branch (see below).**
 
-## Highlights
+---
+
+## `native-theme` Branch · Zero-Patch Pure Static Native Plugin (`ad-astra-static`)
+
+> Built under the MIT license upon **[Apollyonin/astra-theme-antigravity](https://github.com/Apollyonin/astra-theme-antigravity)**. Implementation and verifier live in [`static-css-companion/`](./static-css-companion/).
+
+### 1. Why a Pure Static Architecture
+
+- **Eliminate runtime lag**: Even with motion disabled, full ASAR overlays running page-level `MutationObserver` loops, `getBoundingClientRect` reflows, nested `:has()` selectors, and `backdrop-filter` / `will-change` layers can still introduce typing and scrolling stutter across multi-window Windows + SSH workflows—and require re-patching `app.asar` on client updates.
+- **Overcome native theme limits**: Antigravity 2.42+ native UI theme plugins apply a hardcoded 55% dark veil over wallpapers in `Strong` contrast mode and cannot style composer stripes, Markdown hierarchy, message markers, or multi-pane pass-through.
+- **Core design goal**: **Preserve the Lone Trail visual identity with zero `app.asar` modification, zero animations, zero in-page JS runtime, and zero manual background daemons.**
+
+### 2. Architecture & Performance Contract
+
+- **Native Antigravity Sidecar Plugin**: Uses the official `sidecar_sdk` + event-driven local CDP bridge (same lifecycle as `agy-capsule`). Install once on your desktop host (`This computer`) to style both local and SSH windows automatically; disabling the plugin removes `<style id="ad-astra-static-css">` cleanly and restores the stock UI immediately.
+- **Automated Performance Gate (`node static-css-companion/verify.mjs`)**: Strictly enforces **`0` `:has()`**, **`0` `backdrop-filter`**, **`0` `@keyframes`/`animation`**, **`0` `will-change`**, and **`0` in-page JS runtime** (no observers, timers, or layout reads).
+- **Single `<html>` Polarity Anchor & High-Contrast Ready**: Locks all `--astra-*` tokens on `<html>` with one-shot polarity/contrast detection (preventing mixed light/dark splits) and supports `Strong` contrast cleanly without triggering the 55% wallpaper veil.
+- **Built-in Right-Pane Control Panel & One-Click Update**: The `Ad Astra Static` side panel switches phases (Orbital / Survey / CRT), contrast, polarity, 4 colored translucent sidebar tints, 3 active-row styles, and the AI vertical rail marker live—plus one-click GitHub Raw update (with optional HTTP proxy), local `git pull` sync, pass-through diagnostics, and sidecar restart.
+
+### 3. Visual System & Multi-Plugin Pass-Through
+
+- **Continuous Full-Window Orbital Canvas**: Crisp 1:1 DPI `24px`/`144px` drafting grid + 3 radial atmospheric glows (`body::before`) and static chromatic-aberration orbital SVGs (`body::after`), with side column lines and the composer's bottom fade bar cleanly removed.
+- **Tinted Translucent Left Sidebar**: Replaces opaque black sidebars with a colored atmospheric wash over the continuous orbital backdrop, offering 4 live presets (`rhine-teal` default, `warm-amber`, `deep-indigo`, `crimson-dusk`) and 3 dark active-row designs.
+- **Refined Conversation Hierarchy**: Signature Rhine tri-stripes on the titlebar and composer; user command bubbles with top tri-stripe + right-side `L` caliper brackets; rail-only AI reply markers featuring a uniform full-brightness vertical amber-to-teal telemetry bar (no outer box or fill, no bottom fade-out); 4-layer Markdown editorial typography.
+- **Scoped Canvas Pass-Through for Companion Plugins**: Keeps solid `--background: var(--astra-bg)` on `html`/`body` so third-party sidecars without explicit `color-scheme: dark` (such as `agy-capsule`) always stay dark and never fall back to Chromium's opaque white canvas, while scoping transparent canvas tokens inside `#root` so empty tabs, `Ad Astra Static` (isolated via `--aa-*` vars against `preload.js`), and `antigravity-codex-monitor` (paired with a calm dark-carbon veil preserving Endfield cards and `.ef-stage-field`) sit seamlessly over the shared backdrop.
+
+### 4. Quick Install (Windows)
+
+```powershell
+git clone -b native-theme https://github.com/NieRMHY/astra-theme-antigravity.git
+cd astra-theme-antigravity
+.\static-css-companion\install-plugin.ps1 -Action install
+```
+
+Enable **`Ad Astra · 孤星纯静态主题`** under **`This computer` → Plugins**, then open **`Ad Astra Static`** in the right pane. See [`static-css-companion/README.md`](./static-css-companion/README.md) for full details.
+
+---
+
+## Highlights (Upstream Full ASAR Reference)
 
 | Stock Antigravity | Ad Astra · Lunar |
 | :---: | :---: |

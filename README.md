@@ -27,9 +27,51 @@ Google Antigravity Desktop · 2.40.x / 2.41.x
 
 </div>
 
-> **安装前请留意**　Ad Astra 是独立社区项目，与 Google 或《明日方舟》官方无隶属关系。Studio 启动时会尝试修改本地 `app.asar`。请先保存工作，了解下方的[还原步骤](#快速安装)。
+> **安装前请留意**　Ad Astra 是独立社区项目，与 Google 或《明日方舟》官方无隶属关系。上游主线（`main` 分支）的 Studio 启动时会修改本地 `app.asar`；**如果你想要零修改 `app.asar`、零动画、零卡顿的纯静态 UI 版本，请直接使用本分支（`native-theme`）的原生 Sidecar 插件 `ad-astra-static`（见下方说明）。**
 
-## 核心特性
+---
+
+## `native-theme` 分支 · 零改客户端纯静态原生插件（`ad-astra-static`）设计思路
+
+> 本静态方案基于 MIT 协议二次开发自原项目 **[Apollyonin/astra-theme-antigravity](https://github.com/Apollyonin/astra-theme-antigravity)**，完整代码位于 [`static-css-companion/`](./static-css-companion/)。
+
+### 1. 为什么做这一版纯静态方案
+
+- **解决实机卡顿**：完整 ASAR 版即便关闭动效，在 Windows + SSH 多窗口长期开发中仍会受页面内 `MutationObserver`、`getBoundingClientRect` 强制回流、嵌套 `:has()` 选择器与 `backdrop-filter` / `will-change` 图层合成开销影响，且客户端升级需反复修补 `app.asar`。
+- **绕开原生主题限制**：Antigravity 2.42+ 官方原生 Theme 插件在 `Strong` 高对比度模式下会给壁纸强制叠加 55% 暗色遮罩，也无法定制输入框三色条、Markdown 排版层级、气泡样式或左右多栏透底。
+- **核心原则**：**只保留孤星 UI 视觉设计骨架，做到零修改 `app.asar`、零动画、零页面 JS 运行时、零手动守护进程**。
+
+### 2. 架构与零卡顿性能契约
+
+- **Antigravity 原生 Sidecar 插件托管**：采用与 `agy-capsule` 相同的官方 `sidecar_sdk` + 本地事件驱动 CDP 机制，只需安装在桌面宿主本机（`This computer`），即可同时覆盖本地与所有 SSH 远端窗口；在插件页**开启即自动挂载**、**关闭即自动清理 `<style id="ad-astra-static-css">` 还原官方原生界面**。
+- **自动化性能守门（`node static-css-companion/verify.mjs`）**：构建期强制校验 **`0` `:has()`、`0` `backdrop-filter`、`0` `@keyframes`/`animation`、`0` `will-change`、`0` 页面内 JS 运行时**（无任何常驻脚本、无 `MutationObserver`、无定时器、无布局测量）。
+- **单一 `<html>` 极性锚点 + 高对比度兼容**：全部 `--astra-*` 颜色令牌锁定在 `<html>`，注入时一次性探测明暗与对比度，彻底避免半浅半深错位；原生兼容 `Strong` 高对比度（锐利边框 + 高对比文字）且不触发官方壁纸 55% 暗罩。
+- **自带右侧栏控制面板 + 一键热更新**：内置 `Ad Astra Static` 面板，实时切换配色相位（Orbital / Survey / CRT）、高对比度、深浅极性、4 套左侧栏色调、3 套侧栏选中框、AI 回复纵轨开关；支持 **从 GitHub Raw 一键更新（可选本地 HTTP 代理）**、**本地仓库 `git pull` 同步**、**透底诊断** 与 **重启插件服务**，纯 CSS 改动 1 秒热生效。
+
+### 3. 视觉与多插件分层透底设计
+
+| 区域 | 静态视觉与工程设计 |
+| :--- | :--- |
+| **全窗口连续轨道画布** | `body::before` 绘制 1:1 清晰 24px/144px 蓝图方格与 3 层大气光晕，`body::after` 绘制含红/青光学色差的纯静态矢量轨道 SVG；去掉阅读栏两侧多余竖线，并用零 `:has()` 规则清除输入框上方原生黑渐变遮罩条。 |
+| **带色调半透明左侧栏** | 摒弃纯黑不透明底与单调灰透，在连续主画布之上叠加带色彩倾向的半透明大气洗色与细分隔线，面板提供 4 套实时切换：**星海青蓝（`rhine-teal` · 默认）**、**孤星暖琥珀（`warm-amber`）**、**深空靛蓝（`deep-indigo`）**、**莱茵赤霞（`crimson-dusk`）**，搭配 3 套克制的暗色选中框设计。 |
+| **双气泡与编辑排版** | 顶栏与输入框保留标志性莱茵三色条与铆钉；用户提问气泡采用「顶三色条 + 右侧上下 `L` 卡尺角标」（去除厚重左红条）；AI 回复采用**纯左侧全段统一高亮度遥测纵轨**（琥珀起标 + 全程等亮莱茵青绿竖条，无外框无底色，阅读更清爽）；保留 4 层 Markdown 排版层级。 |
+| **右侧栏与第三方插件协同** | **`html`/`body` 保留实体 `--background: var(--astra-bg)`**，保证 `agy-capsule` 等未声明 `color-scheme: dark`、直接读取宿主 `--background` 的第三方 Sidecar 插件始终维持深色、绝不因 Chromium 跨色域回退泛白；**仅在 `#root` 内部布局树将画布变量设为 `transparent`**，使空标签页、`Ad Astra Static` 面板（内部采用 `--aa-*` 变量前缀避免 `preload.js` 覆盖）以及声明 `color-scheme: dark` 的 **`antigravity-codex-monitor`** 无缝透出同一张孤星主背景（Monitor 侧搭配 `0.68` 主区 / `0.76` 侧栏暗碳轻遮罩，既融于主画布又完整保留终末地深碳卡片与右侧斜条纹区）。 |
+
+### 4. 纯静态插件快速安装（Windows 示例）
+
+```powershell
+git clone -b native-theme https://github.com/NieRMHY/astra-theme-antigravity.git
+cd astra-theme-antigravity
+
+# 安装原生 Sidecar 插件至 %USERPROFILE%\.gemini\config\plugins\ad-astra-static
+.\static-css-companion\install-plugin.ps1 -Action install
+```
+
+安装后在 Antigravity 左下角确认位于 **`This computer`** → 打开 **插件** → 启用 **`Ad Astra · 孤星纯静态主题`**，在右侧栏打开 **`Ad Astra Static`** 即可实时调优与一键更新。详细说明与开发校验命令见 [`static-css-companion/README.md`](./static-css-companion/README.md)。
+
+---
+
+## 核心特性（上游完整 ASAR 版参考）
 
 | 原版 Antigravity | Ad Astra · Lunar |
 | :---: | :---: |
