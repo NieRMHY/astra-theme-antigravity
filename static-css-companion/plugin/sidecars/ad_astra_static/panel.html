@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" id="ad-astra-panel-root">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,6 +12,7 @@
       --aa-bg: transparent;
       --aa-card: rgba(18, 23, 33, 0.72);
       --aa-card-2: rgba(28, 34, 46, 0.80);
+      --aa-input-bg: rgba(12, 16, 22, 0.72);
       --aa-border: rgba(82, 98, 124, 0.56);
       --aa-ink: #f4f2ea;
       --aa-ink-2: #b4bcc9;
@@ -21,12 +22,30 @@
       --aa-teal: #7ec5ba;
       --aa-tri: linear-gradient(90deg, #d6493f 0%, #d6493f 34%, #ebb04c 34%, #ebb04c 67%, #7ec5ba 67%, #7ec5ba 100%);
     }
+    html[data-panel-mode="light"] {
+      color-scheme: light !important;
+      --aa-card: rgba(250, 249, 243, 0.80);
+      --aa-card-2: rgba(238, 235, 224, 0.86);
+      --aa-input-bg: rgba(243, 241, 232, 0.88);
+      --aa-border: rgba(138, 134, 120, 0.45);
+      --aa-ink: #181a1f;
+      --aa-ink-2: #414752;
+      --aa-ink-3: #616976;
+      --aa-red: #b93a32;
+      --aa-amber: #d48522;
+      --aa-teal: #2a786e;
+      --aa-tri: linear-gradient(90deg, #b93a32 0%, #b93a32 34%, #e59a38 34%, #e59a38 67%, #74b8ae 67%, #74b8ae 100%);
+    }
     * { box-sizing: border-box; }
     /* !important overrides sidecar_sdk/preload.js inline body.style.background = 'var(--background)' */
     html, body {
       background: transparent !important;
       background-color: transparent !important;
       color-scheme: dark !important;
+    }
+    html[data-panel-mode="light"],
+    html[data-panel-mode="light"] body {
+      color-scheme: light !important;
     }
     body {
       margin: 0 !important;
@@ -113,6 +132,11 @@
       color: #ffffff;
       font-weight: 600;
     }
+    html[data-panel-mode="light"] .pill.active {
+      background: rgba(42, 120, 110, 0.18);
+      border-color: var(--aa-teal);
+      color: #0e1a18;
+    }
     .switch-row {
       display: flex;
       align-items: center;
@@ -124,7 +148,7 @@
       padding: 6px 9px;
       border-radius: 7px;
       border: 1px solid var(--aa-border);
-      background: rgba(12, 16, 22, 0.72);
+      background: var(--aa-input-bg);
       color: var(--aa-ink);
       font-size: 12px;
       font-family: "JetBrains Mono", Consolas, monospace;
@@ -160,13 +184,27 @@
       font-family: "JetBrains Mono", Consolas, monospace;
       font-size: 11.5px;
       color: var(--aa-ink-2);
-      background: rgba(12, 16, 22, 0.72);
+      background: var(--aa-input-bg);
       border: 1px solid var(--aa-border);
       border-radius: 7px;
       padding: 8px 10px;
       white-space: pre-wrap;
       word-break: break-word;
     }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .quick-pol {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(235, 176, 76, 0.55);
+      background: rgba(235, 176, 76, 0.14);
+      color: var(--aa-amber);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .quick-pol:hover { border-color: var(--aa-teal); color: var(--aa-teal); }
     .log.ok { border-color: rgba(126, 197, 186, 0.45); color: var(--aa-teal); }
     .log.err { border-color: rgba(214, 73, 63, 0.55); color: #ff8e84; }
     .meta { font-size: 11px; color: var(--aa-ink-3); font-family: "JetBrains Mono", Consolas, monospace; white-space: pre-wrap; }
@@ -181,7 +219,10 @@
           <div class="title">AD ASTRA // 孤星纯静态主题</div>
           <div class="sub" id="versionLine">v1.0.0 · 零改 app.asar · 零动画 · 零 JS 监听</div>
         </div>
-        <span class="badge" id="cdpBadge">连接中...</span>
+        <div class="header-actions">
+          <button class="quick-pol" id="btnQuickPolarity" title="一键切换深浅色并同步 Monitor (Alt+Shift+T)">☀ 切浅色</button>
+          <span class="badge" id="cdpBadge">连接中...</span>
+        </div>
       </div>
     </div>
 
@@ -249,6 +290,14 @@
           <button class="pill" data-val="false">关闭</button>
         </div>
       </div>
+
+      <div class="switch-row">
+        <span class="label">顶栏深浅快捷按钮（支持 Alt+Shift+T 与 Monitor 联动）</span>
+        <div class="pills" id="quickBtnPills">
+          <button class="pill" data-val="true">开启</button>
+          <button class="pill" data-val="false">关闭</button>
+        </div>
+      </div>
     </div>
 
     <div class="card">
@@ -292,10 +341,20 @@
 
     const logBox = document.getElementById('statusLog');
     const cdpBadge = document.getElementById('cdpBadge');
+    const btnQuickPolarity = document.getElementById('btnQuickPolarity');
     const versionLine = document.getElementById('versionLine');
     const windowList = document.getElementById('windowList');
     const proxyInput = document.getElementById('proxyInput');
     const repoInput = document.getElementById('repoInput');
+
+    let currentResolvedMode = 'dark';
+    function applyPanelMode(mode) {
+      currentResolvedMode = mode === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-panel-mode', currentResolvedMode);
+      if (btnQuickPolarity) {
+        btnQuickPolarity.textContent = currentResolvedMode === 'light' ? '☾ 切深色' : '☀ 切浅色';
+      }
+    }
 
     function setLog(text, kind = '') {
       logBox.textContent = text;
@@ -322,6 +381,9 @@
       if (st.lastError && !st.connected) {
         setLog(st.lastError, 'err');
       }
+      if (st.resolvedMode === 'light' || st.resolvedMode === 'dark') {
+        applyPanelMode(st.resolvedMode);
+      }
       if (st.prefs) {
         markGroup('enabledPills', st.prefs.enabled);
         markGroup('phasePills', st.prefs.phase);
@@ -330,6 +392,7 @@
         markGroup('sidebarTintPills', st.prefs.sidebarTint);
         markGroup('rowPills', st.prefs.row);
         markGroup('replyRailPills', st.prefs.replyRail);
+        markGroup('quickBtnPills', st.prefs.quickBtn !== false);
         if (document.activeElement !== proxyInput) proxyInput.value = st.prefs.proxyUrl || '';
         if (document.activeElement !== repoInput) repoInput.value = st.prefs.localRepoDir || '';
       }
@@ -374,6 +437,28 @@
     bindPills('sidebarTintPills', 'sidebarTint');
     bindPills('rowPills', 'row');
     bindPills('replyRailPills', 'replyRail', true);
+    bindPills('quickBtnPills', 'quickBtn', true);
+
+    btnQuickPolarity?.addEventListener('click', async () => {
+      const next = currentResolvedMode === 'light' ? 'dark' : 'light';
+      applyPanelMode(next);
+      markGroup('modePills', next);
+      try {
+        const res = await api('/api/settings', { mode: next });
+        renderStatus(res.status);
+        setLog(`已切换为${next === 'light' ? '浅色 (Lunar)' : '深色 (Starfield)'}模式，并同步至全部窗口与 Monitor。`, 'ok');
+      } catch (err) {
+        setLog('切换深浅色失败: ' + err.message, 'err');
+      }
+    });
+
+    window.addEventListener('message', (ev) => {
+      const d = ev.data;
+      if (d && d.type === 'ad-astra-theme' && (d.theme === 'dark' || d.theme === 'light')) {
+        applyPanelMode(d.theme);
+        markGroup('modePills', d.theme);
+      }
+    });
 
     async function runUpdate(source, gitPull = false) {
       const btns = [btnUpdateGithub, btnUpdateLocal, btnRefresh, btnRestart];

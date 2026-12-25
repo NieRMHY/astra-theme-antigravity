@@ -32,7 +32,7 @@
 ### 3. 多插件精准透底与兼容策略
 - **保护第三方 Sidecar（如 `agy-capsule`）不泛白**：`html` / `body` 保持实体 `--background: var(--astra-bg)`，确保未声明 `color-scheme: dark`、直接通过 `theme-change` 读取宿主 `--background` 的第三方插件继续渲染深色底，绝不触发 Chromium 跨色域白屏回退。
 - **`#root` 内部精准透底**：仅在 `#root` 布局树内部将 `--background` / `--content` / `--shell` 等画布变量设为 `transparent`（并在弹窗、菜单、Tooltip、输入框、Monaco、xterm 显式恢复实体底色），让右侧栏空标签页、`Ad Astra Static` 控制面板（采用 `--aa-*` 私有前缀避免被 `sidecar_sdk/preload.js` 覆盖）与 **`antigravity-codex-monitor`** 共享同一张连续轨道主画布。
-- **与 `antigravity-codex-monitor` 协同**：Monitor 深色模式在外层透明直通的同时叠加一层克制的暗碳遮罩（主对话区 `0.68`、历史侧栏 `0.76`、顶/底栏 `0.84–0.86`、卡片 `0.90`），既隐约透出孤星主背景，又 100% 保留终末地深碳卡片与右侧斜条纹纹理竖条（`.ef-stage-field`）。
+- **与 `antigravity-codex-monitor` 协同与双向深浅联动**：Monitor 深色/浅色模式均自带四角对称圆角微透边框与统一连续遮罩，AI 回复气泡采用半透明暗碳/暖瓷卡片（深色 `0.66` / 浅色 `0.74`），隐约透出 Monitor 右侧斜条纹线条（`.ef-stage-field`）与淡淡的主背景；通过顶栏快捷 `☀ 浅色 / ☾ 深色` 按钮、`Alt+Shift+T`、控制面板按钮或 Monitor 自身深浅切换按钮，均可实现 **主界面 + 控制面板 + Monitor 双向实时同步**。
 
 ---
 

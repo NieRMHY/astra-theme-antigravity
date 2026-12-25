@@ -610,7 +610,7 @@ body[data-has-drawer-browser-hole="true"]::after {
 
 [data-tiling-pane] + [data-tiling-pane],
 [data-pane-id] + [data-pane-id] {
-  border-left: 1px solid var(--astra-line) !important;
+  border-left: 1px solid rgba(126, 197, 186, 0.14) !important;
 }
 
 :where(.bg-background, .bg-canvas, .bg-content, .bg-shell, .bg-surface, .bg-surface-primary):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not([data-testid="conversation-row-sidebar"]):not(.surface-composer):not(.surface-composer-card):not([data-testid="user-message-bubble"]):not([data-testid="thinking-block"]):not([data-testid="tool-call-card"]):not([data-testid="aux-pane"]):not(.agy-aux-pane):not(button):not(input):not(textarea):not(select) {
@@ -740,7 +740,7 @@ html[data-astra-static-mode="light"] [data-testid="aux-tabs"] {
   background: rgba(236, 233, 222, 0.56) !important;
 }
 
-/* Match iframe/webview color-scheme to parent so Chromium composites transparent frames (Monitor & Ad Astra panel) over main backdrop */
+/* Match iframe/webview color-scheme & symmetric 10px corners so Monitor & Ad Astra panel frame evenly on all 4 corners */
 [data-testid="aux-pane"] iframe,
 .agy-aux-pane iframe,
 [data-side-panel-body] iframe,
@@ -751,9 +751,50 @@ webview {
   background-color: transparent !important;
   color-scheme: dark !important;
 }
+[data-side-panel-body] iframe,
+[data-testid="aux-pane"] iframe,
+.agy-aux-pane iframe {
+  border-radius: 10px !important;
+}
 html[data-astra-static-mode="light"] iframe,
 html[data-astra-static-mode="light"] webview {
   color-scheme: light !important;
+}
+
+/* Optional Quick Dark/Light Polarity Toggle Pill (fixed top-right titlebar clear zone; zero layout reflow) */
+#ad-astra-polarity-pill {
+  position: fixed !important;
+  top: 5px !important;
+  right: 164px !important;
+  z-index: 2147483001 !important;
+  height: 24px !important;
+  padding: 0 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--astra-side-divider) !important;
+  background: rgba(16, 24, 34, 0.78) !important;
+  color: var(--astra-ink) !important;
+  font-family: var(--astra-font-ui) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  -webkit-app-region: no-drag !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+}
+#ad-astra-polarity-pill:hover {
+  border-color: var(--astra-ochre) !important;
+  color: var(--astra-ochre) !important;
+}
+html[data-astra-static-mode="light"] #ad-astra-polarity-pill {
+  background: rgba(246, 244, 236, 0.88) !important;
+  color: var(--astra-ink) !important;
+  box-shadow: 0 2px 8px rgba(22, 24, 28, 0.10) !important;
+}
+html[data-astra-quick-btn="off"] #ad-astra-polarity-pill {
+  display: none !important;
 }
 
 /* --------------------------------------------------------------------------

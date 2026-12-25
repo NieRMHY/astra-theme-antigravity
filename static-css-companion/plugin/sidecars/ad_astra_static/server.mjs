@@ -58,6 +58,7 @@ const DEFAULT_SETTINGS = Object.freeze({
   sidebarTint: 'rhine-teal',
   row: 'slate-rail',
   replyRail: true,
+  quickBtn: true,
   proxyUrl: process.platform === 'win32' ? 'http://127.0.0.1:7897' : '',
   localRepoDir: process.platform === 'win32'
     ? 'D:\\Workspace\\Antigravity\\plugins\\astra-theme-antigravity'
@@ -95,6 +96,7 @@ function normalizeSettings(raw) {
     sidebarTint: VALID.sidebarTint.has(src.sidebarTint) ? src.sidebarTint : DEFAULT_SETTINGS.sidebarTint,
     row: VALID.row.has(src.row) ? src.row : DEFAULT_SETTINGS.row,
     replyRail: typeof src.replyRail === 'boolean' ? src.replyRail : DEFAULT_SETTINGS.replyRail,
+    quickBtn: typeof src.quickBtn === 'boolean' ? src.quickBtn : DEFAULT_SETTINGS.quickBtn,
     proxyUrl: typeof src.proxyUrl === 'string' ? src.proxyUrl.trim().slice(0, 200) : DEFAULT_SETTINGS.proxyUrl,
     localRepoDir: typeof src.localRepoDir === 'string' ? src.localRepoDir.trim().slice(0, 400) : DEFAULT_SETTINGS.localRepoDir,
   };
@@ -316,6 +318,8 @@ export function buildInjectScript(cssText, prefs) {
     else root.removeAttribute('data-astra-contrast');
     if (${JSON.stringify(Boolean(prefs.replyRail))}) root.removeAttribute('data-astra-reply-rail');
     else root.setAttribute('data-astra-reply-rail', 'off');
+    if (${JSON.stringify(prefs.quickBtn !== false)}) root.removeAttribute('data-astra-quick-btn');
+    else root.setAttribute('data-astra-quick-btn', 'off');
 
     let el = existing;
     if (!el) {
@@ -326,9 +330,55 @@ export function buildInjectScript(cssText, prefs) {
     el.disabled = false;
     el.textContent = ${JSON.stringify(cleanCss)};
 
+    // Mount lightweight static quick polarity toggle pill (zero observers / zero layout read)
+    const pillId = 'ad-astra-polarity-pill';
+    let pill = document.getElementById(pillId);
+    if (!pill && document.body) {
+      pill = document.createElement('button');
+      pill.id = pillId;
+      pill.type = 'button';
+      pill.title = '一键切换深色 / 浅色模式并联动 Monitor (Alt+Shift+T)';
+      pill.addEventListener('click', () => {
+        if (typeof window.__adAstraSetMode === 'function') window.__adAstraSetMode('toggle');
+      });
+      document.body.appendChild(pill);
+    }
+    if (pill) {
+      pill.textContent = resolvedMode === 'light' ? '☾ 深色' : '☀ 浅色';
+      pill.setAttribute('aria-label', resolvedMode === 'light' ? '切换到深色模式' : '切换到浅色模式');
+    }
+
+    // Bind idempotent keyboard shortcut (Alt+Shift+T) + two-way Monitor postMessage bridge
+    if (!window.__adAstraBridge) {
+      const onKey = (ev) => {
+        if (ev.altKey && ev.shiftKey && !ev.ctrlKey && !ev.metaKey && String(ev.key || '').toLowerCase() === 't') {
+          ev.preventDefault();
+          if (typeof window.__adAstraSetMode === 'function') window.__adAstraSetMode('toggle');
+        }
+      };
+      const onMsg = (ev) => {
+        const d = ev.data;
+        if (!d || typeof d !== 'object') return;
+        if (d.type === 'ad-astra-theme-request' && (d.theme === 'dark' || d.theme === 'light')) {
+          if (typeof window.__adAstraSetMode === 'function') window.__adAstraSetMode(d.theme);
+        } else if (d.type === 'ad-astra-theme-query' && ev.source && typeof ev.source.postMessage === 'function') {
+          const cur = document.documentElement.getAttribute('data-astra-static-mode') || 'dark';
+          try { ev.source.postMessage({ type: 'ad-astra-theme', theme: cur }, '*'); } catch {}
+        }
+      };
+      window.addEventListener('keydown', onKey);
+      window.addEventListener('message', onMsg);
+      window.__adAstraBridge = { onKey, onMsg };
+    }
+
     const opaqueIframeAncestors = [];
     const seen = new Set();
     const frames = Array.from(document.querySelectorAll('iframe, webview'));
+    for (const f of frames) {
+      try {
+        f.contentWindow?.postMessage({ type: 'ad-astra-theme', theme: resolvedMode }, '*');
+      } catch {}
+    }
     const probeEl = typeof document.elementFromPoint === 'function'
       ? document.elementFromPoint(Math.max(10, window.innerWidth - 60), Math.max(80, Math.round(window.innerHeight / 2)))
       : null;
@@ -378,6 +428,13 @@ export function buildRemoveScript() {
   const el = document.getElementById(${JSON.stringify(STYLE_ID)});
   const removed = Boolean(el);
   if (el) el.remove();
+  const pill = document.getElementById('ad-astra-polarity-pill');
+  if (pill) pill.remove();
+  if (window.__adAstraBridge) {
+    window.removeEventListener('keydown', window.__adAstraBridge.onKey);
+    window.removeEventListener('message', window.__adAstraBridge.onMsg);
+    delete window.__adAstraBridge;
+  }
   const root = document.documentElement;
   root?.removeAttribute('data-astra-static-phase');
   root?.removeAttribute('data-astra-static-mode');
@@ -385,6 +442,7 @@ export function buildRemoveScript() {
   root?.removeAttribute('data-astra-active-row');
   root?.removeAttribute('data-astra-contrast');
   root?.removeAttribute('data-astra-reply-rail');
+  root?.removeAttribute('data-astra-quick-btn');
   return { removed };
 })();`;
 }
@@ -411,6 +469,21 @@ class StaticCssController {
     return this.getPrefs();
   }
 
+  getResolvedMode() {
+    if (this.#prefs.mode === 'dark' || this.#prefs.mode === 'light') return this.#prefs.mode;
+    for (const entry of this.#sessions.values()) {
+      if (entry.lastResult?.mode === 'dark' || entry.lastResult?.mode === 'light') {
+        return entry.lastResult.mode;
+      }
+    }
+    return 'dark';
+  }
+
+  toggleMode() {
+    const next = this.getResolvedMode() === 'light' ? 'dark' : 'light';
+    return this.setPrefs({ mode: next });
+  }
+
   getStatus() {
     const windows = [];
     for (const entry of this.#sessions.values()) {
@@ -428,6 +501,7 @@ class StaticCssController {
     return {
       connected: Boolean(this.#cdp && !this.#cdp.closed),
       cdpPort: this.#cdpPort,
+      resolvedMode: this.getResolvedMode(),
       windowCount: windows.length,
       appliedCount: windows.filter((w) => w.applied).length,
       windows,
@@ -499,7 +573,40 @@ class StaticCssController {
         if (entry.lastResult?.applied || entry.lastResult?.removed) count += 1;
       } catch { /* target closed */ }
     }
+    if (this.#prefs.enabled) {
+      void this.#syncLinkedIframes(this.getResolvedMode());
+    }
     return { applied: count };
+  }
+
+  async #syncLinkedIframes(theme, onlyTargetId = null) {
+    if (!this.#cdp || this.#cdp.closed || (theme !== 'dark' && theme !== 'light')) return;
+    try {
+      const { targetInfos = [] } = await this.#cdp.send('Target.getTargets');
+      const expr = `(() => {
+        if (document.title === 'Codex Monitor' || document.getElementById('chat-pane') || document.getElementById('ad-astra-panel-root')) {
+          window.postMessage({ type: 'ad-astra-theme', theme: ${JSON.stringify(theme)} }, '*');
+          return true;
+        }
+        return false;
+      })();`;
+      for (const t of targetInfos) {
+        if (t.type !== 'iframe') continue;
+        if (onlyTargetId && t.targetId !== onlyTargetId) continue;
+        let sid = null;
+        try {
+          const attached = await this.#cdp.send('Target.attachToTarget', { targetId: t.targetId, flatten: true }, undefined, 2000);
+          sid = attached?.sessionId || null;
+          if (sid) {
+            await this.#cdp.send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: false }, sid, 2000);
+          }
+        } catch { /* ignore inaccessible iframe */ } finally {
+          if (sid) {
+            await this.#cdp.send('Target.detachFromTarget', { sessionId: sid }, undefined, 1500).catch(() => {});
+          }
+        }
+      }
+    } catch { /* ignore */ }
   }
 
   async #evaluateSession(entry, retryLeft = 2) {
@@ -529,12 +636,15 @@ class StaticCssController {
       entry.sessionId = sessionId;
       this.#sessionToTarget.set(sessionId, targetInfo.targetId);
       await this.#cdp.send('Page.enable', {}, sessionId);
+      await this.#cdp.send('Runtime.enable', {}, sessionId).catch(() => {});
+      await this.#cdp.send('Runtime.addBinding', { name: '__adAstraSetMode' }, sessionId).catch(() => {});
       const script = this.#buildCurrentScript();
       const added = await this.#cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: script }, sessionId);
       entry.scriptId = added?.identifier || null;
       await this.#evaluateSession(entry, 2);
       if (entry.lastResult?.applied) {
         log(`Attached static CSS to "${entry.title}" (mode=${entry.lastResult.mode}, contrast=${entry.lastResult.contrast})`);
+        void this.#syncLinkedIframes(entry.lastResult.mode || this.getResolvedMode());
       }
     } catch {
       this.#sessions.delete(targetInfo.targetId);
@@ -560,11 +670,21 @@ class StaticCssController {
       await cdp.send('Target.setDiscoverTargets', { discover: true });
       cdp.onEvent((msg) => {
         if (msg.method === 'Target.targetCreated' || msg.method === 'Target.targetInfoChanged') {
-          void this.#attachTarget(msg.params?.targetInfo);
+          const info = msg.params?.targetInfo;
+          if (info?.type === 'iframe' && this.#prefs.enabled) {
+            const tid = info.targetId;
+            setTimeout(() => { void this.#syncLinkedIframes(this.getResolvedMode(), tid); }, 450);
+          } else {
+            void this.#attachTarget(info);
+          }
         } else if (msg.method === 'Target.targetDestroyed') {
           const entry = this.#sessions.get(msg.params?.targetId);
           if (entry?.sessionId) this.#sessionToTarget.delete(entry.sessionId);
           this.#sessions.delete(msg.params?.targetId);
+        } else if (msg.method === 'Runtime.bindingCalled' && msg.params?.name === '__adAstraSetMode') {
+          const payload = String(msg.params?.payload || '').trim();
+          if (payload === 'toggle') this.toggleMode();
+          else if (payload === 'dark' || payload === 'light') this.setPrefs({ mode: payload });
         } else if (
           (msg.method === 'Page.domContentLoaded' || msg.method === 'Page.loadEventFired') &&
           msg.sessionId

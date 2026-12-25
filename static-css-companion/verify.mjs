@@ -57,6 +57,7 @@ for (const required of [
   '--astra-grid-minor:',
   '--astra-grid-major:',
   '--background: transparent !important;',
+  '#ad-astra-polarity-pill',
   '--astra-side-veil:',
   '--astra-side-tint-grad:',
   '--astra-side-divider:',
@@ -123,6 +124,9 @@ const panelHtml = fs.readFileSync(path.join(pluginRoot, 'sidecars', 'ad_astra_st
 assert.equal(panelHtml.includes('/preload.js'), true);
 assert.equal(panelHtml.includes('background: transparent !important;'), true, 'panel.html must defeat sidecar_sdk/preload.js inline body background');
 assert.equal(panelHtml.includes('--aa-card:'), true, 'panel.html must namespace card tokens away from preload.js theme-change');
+assert.equal(panelHtml.includes('data-panel-mode="light"'), true, 'panel.html must support Lunar light polarity');
+assert.equal(panelHtml.includes('btnQuickPolarity'), true);
+assert.equal(panelHtml.includes('quickBtnPills'), true);
 assert.equal(panelHtml.includes('btnDiagnose'), true);
 assert.equal(panelHtml.includes('sidebarTintPills'), true);
 assert.equal(panelHtml.includes('/api/update'), true);

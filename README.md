@@ -46,7 +46,7 @@ Google Antigravity Desktop · 2.40.x / 2.41.x
 - **Antigravity 原生 Sidecar 插件托管**：采用与 `agy-capsule` 相同的官方 `sidecar_sdk` + 本地事件驱动 CDP 机制，只需安装在桌面宿主本机（`This computer`），即可同时覆盖本地与所有 SSH 远端窗口；在插件页**开启即自动挂载**、**关闭即自动清理 `<style id="ad-astra-static-css">` 还原官方原生界面**。
 - **自动化性能守门（`node static-css-companion/verify.mjs`）**：构建期强制校验 **`0` `:has()`、`0` `backdrop-filter`、`0` `@keyframes`/`animation`、`0` `will-change`、`0` 页面内 JS 运行时**（无任何常驻脚本、无 `MutationObserver`、无定时器、无布局测量）。
 - **单一 `<html>` 极性锚点 + 高对比度兼容**：全部 `--astra-*` 颜色令牌锁定在 `<html>`，注入时一次性探测明暗与对比度，彻底避免半浅半深错位；原生兼容 `Strong` 高对比度（锐利边框 + 高对比文字）且不触发官方壁纸 55% 暗罩。
-- **自带右侧栏控制面板 + 一键热更新**：内置 `Ad Astra Static` 面板，实时切换配色相位（Orbital / Survey / CRT）、高对比度、深浅极性、4 套左侧栏色调、3 套侧栏选中框、AI 回复纵轨开关；支持 **从 GitHub Raw 一键更新（可选本地 HTTP 代理）**、**本地仓库 `git pull` 同步**、**透底诊断** 与 **重启插件服务**，纯 CSS 改动 1 秒热生效。
+- **自带右侧栏控制面板 + 深浅快捷按钮与 Monitor 双向联动**：内置 `Ad Astra Static` 面板，实时切换配色相位（Orbital / Survey / CRT）、高对比度、深浅极性、4 套左侧栏色调、3 套侧栏选中框、AI 回复纵轨开关；顶栏内置轻量化 `☀ 浅色 / ☾ 深色` 快捷按钮（亦支持 `Alt+Shift+T` 或面板顶部按钮）并与右侧 `antigravity-codex-monitor` 双向联动切换深浅模式；支持 **从 GitHub Raw 一键更新（可选本地 HTTP 代理）**、**本地仓库 `git pull` 同步**、**透底诊断** 与 **重启插件服务**，纯 CSS 改动 1 秒热生效。
 
 ### 3. 视觉与多插件分层透底设计
 
