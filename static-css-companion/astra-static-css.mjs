@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
- * Ad Astra // LONE TRAIL — Zero-JS Static CSS Companion (Scheme C)
+ * Ad Astra // LONE TRAIL — Standalone Pure Static CSS Theme (Scheme C)
  *
  * Attaches to an ALREADY-RUNNING Antigravity Desktop instance via its local
  * DevTools port (`--remote-debugging-port=0`, the same flag already used by
  * agy-capsule) and injects ONLY a single static <style id="ad-astra-static-css">
  * stylesheet into Antigravity Hub pages.
+ *
+ * Self-contained: keep Antigravity's native Appearance Preset on `Default`.
  *
  * Guarantees:
  *   - NEVER touches app.asar, language_server, or any Antigravity installation file.
@@ -14,10 +16,10 @@
  *   - Requires Node 22+ (built-in global WebSocket, zero npm dependencies).
  *
  * Usage:
- *   node astra-static-css.mjs apply   [--phase orbital|survey|crt] [--mode auto|dark|light]
+ *   node astra-static-css.mjs apply   [--phase orbital|survey|crt] [--mode auto|dark|light] [--row slate-rail|amber-glass|minimal-teal]
  *   node astra-static-css.mjs remove
  *   node astra-static-css.mjs status
- *   node astra-static-css.mjs watch   [--phase orbital|survey|crt] [--mode auto|dark|light]
+ *   node astra-static-css.mjs watch   [--phase orbital|survey|crt] [--mode auto|dark|light] [--row slate-rail|amber-glass|minimal-teal]
  */
 
 import fs from 'node:fs';
@@ -30,6 +32,7 @@ const CSS_PATH = path.join(SCRIPT_DIR, 'ad-astra-static.css');
 const STYLE_ID = 'ad-astra-static-css';
 const VALID_PHASES = new Set(['orbital', 'survey', 'crt']);
 const VALID_MODES = new Set(['auto', 'dark', 'light']);
+const VALID_ROWS = new Set(['slate-rail', 'amber-glass', 'minimal-teal']);
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1', '[::1]']);
 const DENIED_PATH_RX = /^\/(?:viewer|preview|sandbox|stream|api|assets|static|files|devtools|__devtools__|node_modules)(?:\/|$)/i;
 const DEVTOOLS_PATH_RX = /^\/devtools\/browser\/[A-Za-z0-9._-]{8,}$/;
@@ -188,7 +191,7 @@ class MiniCdp {
   }
 }
 
-export function buildApplyScript(cssText, phase, mode) {
+export function buildApplyScript(cssText, phase, mode, activeRow = 'slate-rail') {
   const cleanCss = String(cssText).replace(/\/\*[\s\S]*?\*\//g, '').trim();
   return `(() => {
   try {
@@ -198,6 +201,7 @@ export function buildApplyScript(cssText, phase, mode) {
     const root = document.documentElement;
     if (!root) return { skipped: 'no-root' };
     root.setAttribute('data-astra-static-phase', ${JSON.stringify(phase)});
+    root.setAttribute('data-astra-active-row', ${JSON.stringify(activeRow)});
     if (${JSON.stringify(mode)} === 'auto') {
       root.removeAttribute('data-astra-static-mode');
     } else {
@@ -210,7 +214,7 @@ export function buildApplyScript(cssText, phase, mode) {
       (document.head || root).appendChild(el);
     }
     el.textContent = ${JSON.stringify(cleanCss)};
-    return { applied: true, bytes: el.textContent.length, phase: ${JSON.stringify(phase)}, mode: ${JSON.stringify(mode)} };
+    return { applied: true, bytes: el.textContent.length, phase: ${JSON.stringify(phase)}, mode: ${JSON.stringify(mode)}, row: ${JSON.stringify(activeRow)} };
   } catch (err) {
     return { error: String(err) };
   }
@@ -224,6 +228,7 @@ export function buildRemoveScript() {
   if (el) el.remove();
   document.documentElement?.removeAttribute('data-astra-static-phase');
   document.documentElement?.removeAttribute('data-astra-static-mode');
+  document.documentElement?.removeAttribute('data-astra-active-row');
   return { removed };
 })();`;
 }
@@ -236,6 +241,7 @@ export function buildStatusScript() {
     bytes: el ? el.textContent.length : 0,
     phase: document.documentElement?.getAttribute('data-astra-static-phase') || null,
     mode: document.documentElement?.getAttribute('data-astra-static-mode') || 'auto',
+    row: document.documentElement?.getAttribute('data-astra-active-row') || 'slate-rail',
     title: document.title,
   };
 })();`;
@@ -262,12 +268,13 @@ async function evalOnTarget(cdp, targetId, expression, registerOnNewDocument = f
 }
 
 function parseArgs(argv) {
-  const opts = { action: 'apply', phase: 'orbital', mode: 'auto', portFile: null };
+  const opts = { action: 'apply', phase: 'orbital', mode: 'auto', row: 'slate-rail', portFile: null };
   const positional = [];
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--phase' && argv[i + 1]) { opts.phase = argv[++i]; continue; }
     if (a === '--mode' && argv[i + 1]) { opts.mode = argv[++i]; continue; }
+    if (a === '--row' && argv[i + 1]) { opts.row = argv[++i]; continue; }
     if (a === '--port-file' && argv[i + 1]) { opts.portFile = argv[++i]; continue; }
     if (a === '-h' || a === '--help') { opts.action = 'help'; continue; }
     positional.push(a);
@@ -278,6 +285,9 @@ function parseArgs(argv) {
   }
   if (!VALID_MODES.has(opts.mode)) {
     throw new Error(`无效 --mode=${opts.mode}，可选: auto | dark | light`);
+  }
+  if (!VALID_ROWS.has(opts.row)) {
+    throw new Error(`无效 --row=${opts.row}，可选: slate-rail | amber-glass | minimal-teal`);
   }
   return opts;
 }
@@ -296,7 +306,7 @@ async function runOnce(opts) {
     const cssText = opts.action === 'apply' ? fs.readFileSync(CSS_PATH, 'utf8') : '';
     const script =
       opts.action === 'apply'
-        ? buildApplyScript(cssText, opts.phase, opts.mode)
+        ? buildApplyScript(cssText, opts.phase, opts.mode, opts.row)
         : opts.action === 'remove'
           ? buildRemoveScript()
           : buildStatusScript();
@@ -306,12 +316,12 @@ async function runOnce(opts) {
       const { value } = await evalOnTarget(cdp, t.targetId, script, false);
       if (opts.action === 'apply' && value?.applied) {
         hitCount += 1;
-        log('info', `已注入静态样式到窗口「${t.title}」(${value.bytes} bytes, phase=${value.phase}, mode=${value.mode})`);
+        log('info', `已注入静态主题到窗口「${t.title}」(${value.bytes} bytes, phase=${value.phase}, mode=${value.mode}, row=${value.row})`);
       } else if (opts.action === 'remove') {
         hitCount += value?.removed ? 1 : 0;
-        log('info', `窗口「${t.title}」: ${value?.removed ? '已移除静态样式' : '未注入，无需移除'}`);
+        log('info', `窗口「${t.title}」: ${value?.removed ? '已移除静态主题' : '未注入，无需移除'}`);
       } else if (opts.action === 'status') {
-        log('info', `窗口「${t.title}」: active=${Boolean(value?.active)}, bytes=${value?.bytes ?? 0}, phase=${value?.phase ?? '-'}, mode=${value?.mode ?? 'auto'}`);
+        log('info', `窗口「${t.title}」: active=${Boolean(value?.active)}, bytes=${value?.bytes ?? 0}, phase=${value?.phase ?? '-'}, mode=${value?.mode ?? 'auto'}, row=${value?.row ?? 'slate-rail'}`);
       }
     }
 
@@ -325,7 +335,7 @@ async function runOnce(opts) {
 
 async function runWatch(opts) {
   const cssText = fs.readFileSync(CSS_PATH, 'utf8');
-  const script = buildApplyScript(cssText, opts.phase, opts.mode);
+  const script = buildApplyScript(cssText, opts.phase, opts.mode, opts.row);
   let stopping = false;
   let currentCdp = null;
 
@@ -351,7 +361,7 @@ async function runWatch(opts) {
         try {
           const { value } = await evalOnTarget(cdp, targetInfo.targetId, script, true);
           if (value?.applied) {
-            log('info', `[watch] 已挂载静态样式到「${targetInfo.title}」(${value.bytes} bytes, phase=${opts.phase})`);
+            log('info', `[watch] 已挂载静态主题到「${targetInfo.title}」(${value.bytes} bytes, phase=${opts.phase}, row=${opts.row})`);
           }
         } catch {
           attachedTargets.delete(targetInfo.targetId);
@@ -395,12 +405,12 @@ if (isMain) {
     const opts = parseArgs(process.argv.slice(2));
     if (opts.action === 'help') {
       console.log(
-        'Ad Astra Static CSS Companion (Zero-ASAR, Zero-JS, Zero-Animation)\n\n' +
+        'Ad Astra Standalone Static CSS Theme (Zero-ASAR, Zero-JS, Zero-Animation)\n\n' +
         'Usage:\n' +
-        '  node astra-static-css.mjs apply   [--phase orbital|survey|crt] [--mode auto|dark|light]\n' +
+        '  node astra-static-css.mjs apply   [--phase orbital|survey|crt] [--mode auto|dark|light] [--row slate-rail|amber-glass|minimal-teal]\n' +
         '  node astra-static-css.mjs remove\n' +
         '  node astra-static-css.mjs status\n' +
-        '  node astra-static-css.mjs watch   [--phase orbital|survey|crt] [--mode auto|dark|light]\n'
+        '  node astra-static-css.mjs watch   [--phase orbital|survey|crt] [--mode auto|dark|light] [--row slate-rail|amber-glass|minimal-teal]\n'
       );
       process.exit(0);
     }

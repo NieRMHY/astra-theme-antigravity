@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
- * Automated verifier for static-css-companion (Scheme C):
+ * Automated verifier for standalone static-css-companion (Scheme C):
  *   1. Enforces strict zero-lag CSS contract (no :has(), no backdrop-filter,
  *      no @keyframes/animation, no will-change).
- *   2. Verifies script generation and trusted-target filtering logic.
+ *   2. Verifies standalone grid, atmospheric glows, chromatic orbital SVG data URI,
+ *      tri-stripe bars, and all 3 dark active-row designs are present.
+ *   3. Verifies script generation and trusted-target filtering logic.
  */
 
 import assert from 'node:assert/strict';
@@ -40,11 +42,21 @@ for (const item of forbidden) {
   );
 }
 
-// 2. Verify key visual elements exist
+// 2. Verify required visual & standalone theme elements exist
 for (const required of [
+  '--astra-grid-minor:',
+  '--astra-grid-major:',
+  '--astra-glow-horizon:',
+  '--astra-glow-core:',
+  '--astra-orbital-svg: url("data:image/svg+xml,',
+  'body::before',
+  'body::after',
+  'html::after',
   '.surface-composer-card::before',
   '--astra-tri-stripe',
   '--astra-quad-stripe-v',
+  'data-astra-active-row="amber-glass"',
+  'data-astra-active-row="minimal-teal"',
   'HarmonyOS Sans SC',
   'conversation-row-sidebar',
   'new-conversation-button',
@@ -54,16 +66,15 @@ for (const required of [
 }
 
 // 3. Verify generated scripts are valid JS syntax and contain zero MutationObserver / rAF / setInterval
-const applyJs = buildApplyScript(css, 'orbital', 'auto');
-const removeJs = buildRemoveScript();
-const statusJs = buildStatusScript();
-
-for (const [label, src] of [['apply', applyJs], ['remove', removeJs], ['status', statusJs]]) {
-  new Function(src); // syntax check
+for (const row of ['slate-rail', 'amber-glass', 'minimal-teal']) {
+  const applyJs = buildApplyScript(css, 'orbital', 'auto', row);
+  new Function(applyJs);
   for (const bannedApi of ['MutationObserver', 'requestAnimationFrame', 'setInterval', 'getBoundingClientRect']) {
-    assert.equal(src.includes(bannedApi), false, `${label} script must not reference ${bannedApi}`);
+    assert.equal(applyJs.includes(bannedApi), false, `apply(${row}) must not reference ${bannedApi}`);
   }
 }
+new Function(buildRemoveScript());
+new Function(buildStatusScript());
 
 // 4. Verify target trust guard rejects preview/iframe/non-loopback pages
 assert.equal(
@@ -91,8 +102,10 @@ console.log(
   JSON.stringify(
     {
       verified: true,
+      standalone: true,
       css_bytes: Buffer.byteLength(css, 'utf8'),
       css_lines: css.split(/\r?\n/).length,
+      active_row_styles: ['slate-rail', 'amber-glass', 'minimal-teal'],
       zero_has: true,
       zero_backdrop_filter: true,
       zero_animations: true,

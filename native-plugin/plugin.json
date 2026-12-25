@@ -1,6 +1,0 @@
-{
-  "name": "ad-astra-native",
-  "displayName": "Ad Astra · Lone Trail (Static Native)",
-  "version": "2.0.0",
-  "description": "100% static, zero-injection Arknights: Lone Trail (Ad Astra / Rhine Lab) native UI themes for Antigravity — 4 paired Dark/Light presets (Orbital, Orbital Clean, Survey, CRT 525i) with full static orbital drafting wallpapers and tri-stripe accents. Zero app.asar patching, zero animations, zero JS runtime."
-}
