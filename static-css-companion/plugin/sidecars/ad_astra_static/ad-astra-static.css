@@ -38,6 +38,9 @@
   --astra-accent-ink: #ffffff;
   --astra-ochre: #ebb04c;
   --astra-teal: #7ec5ba;
+  --astra-status-done: #4fd1a5;
+  --astra-status-done-halo: rgba(79, 209, 165, 0.24);
+  --astra-status-done-ink: #091714;
   --astra-code-bg: rgba(255, 255, 255, 0.055);
   --astra-code-ink: #f0c57b;
   --astra-terminal-bg: #14171d;
@@ -107,6 +110,9 @@ html[data-astra-static-mode="light"] {
   --astra-accent-ink: #faf9f3;
   --astra-ochre: #e59a38;
   --astra-teal: #2a786e;
+  --astra-status-done: #1a7f62;
+  --astra-status-done-halo: rgba(26, 127, 98, 0.20);
+  --astra-status-done-ink: #faf9f3;
   --astra-code-bg: rgba(24, 26, 31, 0.055);
   --astra-code-ink: #8c3024;
   --astra-terminal-bg: #16181c;
@@ -184,6 +190,9 @@ html[data-astra-static-phase="survey"]:not([data-astra-static-mode="light"]) {
   --astra-accent: #eb7626;
   --astra-ochre: #f4a853;
   --astra-teal: #f4a853;
+  --astra-status-done: #6ec498;
+  --astra-status-done-halo: rgba(110, 196, 152, 0.22);
+  --astra-status-done-ink: #0c1711;
   --astra-code-ink: #f4a853;
   --astra-grid-major: rgba(235, 118, 38, 0.15);
   --astra-glow-horizon: rgba(235, 118, 38, 0.19);
@@ -219,6 +228,9 @@ html[data-astra-static-phase="survey"][data-astra-static-mode="light"] {
   --astra-accent-soft: rgba(224, 100, 30, 0.16);
   --astra-ochre: #f09c46;
   --astra-teal: #b8421a;
+  --astra-status-done: #237857;
+  --astra-status-done-halo: rgba(35, 120, 87, 0.18);
+  --astra-status-done-ink: #faf6ec;
   --astra-grid-major: rgba(224, 100, 30, 0.15);
   --astra-glow-horizon: rgba(224, 100, 30, 0.16);
   --astra-glow-core: rgba(240, 156, 70, 0.11);
@@ -252,6 +264,9 @@ html[data-astra-static-phase="crt"]:not([data-astra-static-mode="light"]) {
   --astra-accent-soft: rgba(230, 230, 230, 0.16);
   --astra-ochre: #a6a6a6;
   --astra-teal: #d4d4d4;
+  --astra-status-done: #d8e2de;
+  --astra-status-done-halo: rgba(216, 226, 222, 0.22);
+  --astra-status-done-ink: #111312;
   --astra-code-ink: #d4d4d4;
   --astra-grid-major: rgba(240, 240, 240, 0.12);
   --astra-glow-horizon: rgba(240, 240, 240, 0.08);
@@ -286,6 +301,9 @@ html[data-astra-static-phase="crt"][data-astra-static-mode="light"] {
   --astra-accent-soft: rgba(24, 24, 24, 0.14);
   --astra-ochre: #5c5c5c;
   --astra-teal: #333333;
+  --astra-status-done: #2b3330;
+  --astra-status-done-halo: rgba(43, 51, 48, 0.18);
+  --astra-status-done-ink: #f6f6f6;
   --astra-grid-major: rgba(20, 20, 20, 0.12);
   --astra-glow-horizon: rgba(20, 20, 20, 0.06);
   --astra-glow-core: rgba(20, 20, 20, 0.04);
@@ -398,8 +416,9 @@ body {
   --color-sidebar: var(--astra-side) !important;
   --sidebar-background: var(--astra-side) !important;
   --sidebar-foreground: var(--astra-ink) !important;
-  --sidebar-primary: var(--astra-accent) !important;
-  --sidebar-primary-foreground: var(--astra-accent-ink) !important;
+  --sidebar-primary: var(--astra-status-done) !important;
+  --color-sidebar-primary: var(--astra-status-done) !important;
+  --sidebar-primary-foreground: var(--astra-status-done-ink) !important;
   --sidebar-secondary: var(--astra-active-bg) !important;
   --sidebar-accent: var(--astra-side-hover) !important;
   --sidebar-accent-foreground: var(--astra-ink) !important;
@@ -463,8 +482,9 @@ body {
   --color-sidebar: var(--astra-side) !important;
   --sidebar-background: var(--astra-side) !important;
   --sidebar-foreground: var(--astra-ink) !important;
-  --sidebar-primary: var(--astra-accent) !important;
-  --sidebar-primary-foreground: var(--astra-accent-ink) !important;
+  --sidebar-primary: var(--astra-status-done) !important;
+  --color-sidebar-primary: var(--astra-status-done) !important;
+  --sidebar-primary-foreground: var(--astra-status-done-ink) !important;
   --sidebar-secondary: var(--astra-active-bg) !important;
   --sidebar-accent: var(--astra-side-hover) !important;
   --sidebar-accent-foreground: var(--astra-ink) !important;
@@ -494,6 +514,19 @@ body {
   --primary: var(--astra-accent) !important;
   --primary-foreground: var(--astra-accent-ink) !important;
   --color-brand-primary: var(--astra-accent) !important;
+}
+
+/* Left Sidebar Task Status Semantics: keep completed/unread indicators in calm Rhine Emerald-Teal instead of Signal Red */
+#root :is(div, nav, aside)[role="navigation"],
+#root :is(div, nav, aside)[role="navigation"] :is(.dark, .light, [data-theme]),
+#root div[data-testid="conversation-row-sidebar"] {
+  --sidebar-primary: var(--astra-status-done) !important;
+  --color-sidebar-primary: var(--astra-status-done) !important;
+  --sidebar-primary-foreground: var(--astra-status-done-ink) !important;
+  --primary: var(--astra-status-done) !important;
+  --color-primary: var(--astra-status-done) !important;
+  --primary-foreground: var(--astra-status-done-ink) !important;
+  --color-brand-primary: var(--astra-status-done) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -714,8 +747,8 @@ div[role="navigation"][aria-label="Sidebar"] {
 }
 
 /* Strip opaque inner wrappers inside left nav so the colored translucent wash & main backdrop flow end-to-end */
-div[role="navigation"] .bg-sidebar:not([data-testid="conversation-row-sidebar"]),
-div[role="navigation"] [class*="bg-sidebar"]:not([data-testid="conversation-row-sidebar"]):not(button):not(a),
+div[role="navigation"] .bg-sidebar:not([data-testid="conversation-row-sidebar"]):not(.rounded-full),
+div[role="navigation"] [class*="bg-sidebar"]:not([data-testid="conversation-row-sidebar"]):not([class*="bg-sidebar-primary"]):not(.rounded-full):not(button):not(a),
 div[role="navigation"] :where(.bg-background, .bg-canvas, .bg-content, .bg-shell, .bg-surface, .bg-surface-primary):not([data-testid="conversation-row-sidebar"]):not(button):not(a):not(input):not([role="dialog"]):not([role="menu"]) {
   background: transparent !important;
   background-color: transparent !important;
@@ -900,10 +933,27 @@ div[data-testid="conversation-row-sidebar"][aria-selected="true"]::before {
   pointer-events: none !important;
 }
 
-div[data-testid="conversation-row-sidebar"][data-selected="true"] *,
-div[data-testid="conversation-row-sidebar"].bg-sidebar-secondary *,
-div[data-testid="conversation-row-sidebar"][aria-selected="true"] * {
+div[data-testid="conversation-row-sidebar"][data-selected="true"] :not([class*="text-primary"]):not([class*="text-amber"]):not([class*="text-yellow"]):not([class*="text-orange"]):not([class*="text-red"]):not([class*="text-destructive"]),
+div[data-testid="conversation-row-sidebar"].bg-sidebar-secondary :not([class*="text-primary"]):not([class*="text-amber"]):not([class*="text-yellow"]):not([class*="text-orange"]):not([class*="text-red"]):not([class*="text-destructive"]),
+div[data-testid="conversation-row-sidebar"][aria-selected="true"] :not([class*="text-primary"]):not([class*="text-amber"]):not([class*="text-yellow"]):not([class*="text-orange"]):not([class*="text-red"]):not([class*="text-destructive"]) {
   color: var(--astra-active-ink) !important;
+}
+
+/* Completed / Unread Task Dot in Left Sidebar: calm Rhine Emerald-Teal + soft halo (preserves amber waiting & red error dots) */
+:is(div[role="navigation"], nav[role="navigation"], div[data-testid="conversation-row-sidebar"]) :is(span, div).rounded-full:empty:is(
+  .bg-primary,
+  .bg-sidebar-primary,
+  [class*="bg-primary"],
+  [class*="bg-sidebar-primary"],
+  [class*="bg-blue-"],
+  [class*="bg-sky-"],
+  [data-status="unread"],
+  [data-status="completed"],
+  [aria-label*="Unread" i],
+  [aria-label*="未读"]
+):not([class*="amber"]):not([class*="yellow"]):not([class*="orange"]):not([class*="red"]):not([class*="rose"]):not([class*="destructive"]):not([class*="animate-"]) {
+  background-color: var(--astra-status-done) !important;
+  box-shadow: 0 0 0 2px var(--astra-status-done-halo) !important;
 }
 
 /* --------------------------------------------------------------------------
