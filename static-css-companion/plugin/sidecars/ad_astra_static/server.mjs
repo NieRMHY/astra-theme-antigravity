@@ -678,10 +678,18 @@ function fetchText(urlStr, proxyUrl = '', timeoutMs = 15000) {
           reject(new Error(`代理 CONNECT 失败: HTTP ${res.statusCode}`));
           return;
         }
+        let settled = false;
+        const fail = (err) => {
+          if (!settled) {
+            settled = true;
+            reject(err);
+          }
+        };
         const tlsSocket = tls.connect({ socket, servername: target.hostname });
-        const req = https.request(
+        tlsSocket.on('error', fail);
+        // Do not pass agent: false; otherwise Node creates a default Agent and ignores options.createConnection, bypassing the proxy.
+        const req = http.request(
           {
-            agent: false,
             host: target.hostname,
             port,
             path: target.pathname + target.search,
@@ -690,14 +698,20 @@ function fetchText(urlStr, proxyUrl = '', timeoutMs = 15000) {
               Host: target.host,
               'User-Agent': 'ad-astra-static-sidecar/1.0',
               'Cache-Control': 'no-cache',
+              Connection: 'close',
             },
             createConnection: () => tlsSocket,
             timeout: timeoutMs,
           },
-          onResponse
+          (r) => {
+            if (!settled) {
+              settled = true;
+              onResponse(r);
+            }
+          }
         );
         req.on('timeout', () => req.destroy(new Error('通过代理下载超时')));
-        req.on('error', reject);
+        req.on('error', fail);
         req.end();
       });
       connectReq.on('timeout', () => connectReq.destroy(new Error('连接本地代理超时')));
