@@ -64,6 +64,7 @@ for (const required of [
   '--astra-status-done:',
   '--astra-status-done-halo:',
   '--sidebar-primary: var(--astra-status-done) !important;',
+  'tbody tr:nth-child(even) td',
   '--astra-reply-rail-shaft: linear-gradient(180deg, #ebb04c 0px, #ebb04c 24px, #7ec5ba 24px, #7ec5ba 100%);',
   '[data-side-panel-body]',
   '[data-pane-id]',

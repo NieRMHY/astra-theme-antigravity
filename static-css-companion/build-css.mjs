@@ -800,11 +800,11 @@ body[data-has-drawer-browser-hole="true"]::after {
   border-left: 1px solid rgba(126, 197, 186, 0.14) !important;
 }
 
-:where(.bg-background, .bg-canvas, .bg-content, .bg-shell, .bg-surface, .bg-surface-primary):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not([data-testid="conversation-row-sidebar"]):not(.surface-composer):not(.surface-composer-card):not([data-testid="user-message-bubble"]):not([data-testid="thinking-block"]):not([data-testid="tool-call-card"]):not([data-testid="aux-pane"]):not(.agy-aux-pane):not(button):not(input):not(textarea):not(select) {
+:where(.bg-background, .bg-canvas, .bg-content, .bg-shell, .bg-surface, .bg-surface-primary):where(:not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not([data-testid="conversation-row-sidebar"]):not(.surface-composer):not(.surface-composer-card):not([data-testid="user-message-bubble"]):not([data-testid="thinking-block"]):not([data-testid="tool-call-card"]):not([data-testid="aux-pane"]):not(.agy-aux-pane):not(table):not(thead):not(tbody):not(tr):not(th):not(td):not([role="table"]):not(pre):not(blockquote):not(button):not(input):not(textarea):not(select)) {
   background-color: transparent !important;
 }
 
-:is([data-pane-id], [data-tiling-pane], [data-side-panel-body], [data-testid="aux-pane"], .agy-aux-pane) :where(
+:where([data-pane-id], [data-tiling-pane], [data-side-panel-body], [data-testid="aux-pane"], .agy-aux-pane) :where(
   .bg-background,
   .bg-canvas,
   .bg-content,
@@ -819,7 +819,7 @@ body[data-has-drawer-browser-hole="true"]::after {
   .bg-muted,
   .bg-white,
   .bg-black
-):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not(.surface-composer):not(.surface-composer-card):not(button):not(a):not(input):not(textarea):not(select):not([role="button"]):not([role="tab"]):not(.monaco-editor):not(.cm-editor):not(.xterm):not([data-testid="user-message-bubble"]):not([data-testid="thinking-block"]):not([data-testid="tool-call-card"]) {
+):where(:not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([popover]):not(.surface-composer):not(.surface-composer-card):not(button):not(a):not(input):not(textarea):not(select):not([role="button"]):not([role="tab"]):not(.monaco-editor):not(.cm-editor):not(.xterm):not([data-testid="user-message-bubble"]):not([data-testid="thinking-block"]):not([data-testid="tool-call-card"]):not(table):not(thead):not(tbody):not(tr):not(th):not(td):not([role="table"]):not(pre):not(blockquote)) {
   background: transparent !important;
   background-color: transparent !important;
 }
@@ -1260,24 +1260,36 @@ html:not([data-astra-reply-rail="off"]) [data-agy-turn-color] > [data-testid="ag
   border-bottom: 1px solid var(--astra-ochre) !important;
 }
 
-:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) table {
+/* Solid Obsidian/Lunar Data Plate for Markdown Tables: floats cleanly above the AI vertical rail even in wide breakout mode */
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) table {
   border-collapse: collapse !important;
-  border: 1px solid var(--astra-line) !important;
+  background-color: var(--astra-elev) !important;
+  border: 1px solid var(--astra-side-border) !important;
+  border-top: 2px solid color-mix(in srgb, var(--astra-teal) 54%, var(--astra-side-border)) !important;
   border-radius: 8px !important;
+  box-shadow: var(--astra-shadow-card) !important;
   overflow: hidden !important;
 }
 
-:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) th {
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) thead,
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) th {
   font-family: var(--astra-font-mono) !important;
   font-size: 11px !important;
   letter-spacing: 0.04em !important;
-  background: var(--astra-bg-2) !important;
+  background-color: var(--astra-bg-2) !important;
+  color: var(--astra-ink-2) !important;
   border-bottom: 1px solid var(--astra-line) !important;
 }
 
-:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) td {
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) tbody,
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) td {
+  background-color: var(--astra-elev) !important;
   border-top: 1px solid var(--astra-line-soft) !important;
   font-variant-numeric: tabular-nums;
+}
+
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) tbody tr:nth-child(even) td {
+  background-color: color-mix(in srgb, var(--astra-bg-2) 52%, var(--astra-elev)) !important;
 }
 
 :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) ul > li::marker {
