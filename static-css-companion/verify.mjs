@@ -67,6 +67,7 @@ for (const required of [
   '--astra-table-bg:',
   '--astra-table-head-tint:',
   '--astra-table-stripe:',
+  '.md-table-bleed [data-testid="agent-response"] .md-table-host[data-width-mode]',
   '--astra-lightbox-bg:',
   '--astra-lightbox-border:',
   '[role="dialog"]:not([data-testid="media-modal"])',

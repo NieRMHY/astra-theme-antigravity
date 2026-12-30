@@ -1142,6 +1142,15 @@ html:not([data-astra-reply-rail="off"]) [data-agy-turn-color] > [data-testid="ag
   border-bottom: 1px solid var(--astra-ochre) !important;
 }
 
+/* Right-Only Wide Table Breakout inside AI Reply Rail: locks table left edge inside the teal rail while allowing wide tables to expand smoothly into empty right-hand space */
+.md-table-bleed [data-testid="agent-response"] .md-table-host[data-width-mode] {
+  width: fit-content !important;
+  min-width: 100% !important;
+  max-width: max(100%, calc(50% + 50cqw - var(--md-table-bleed-inset, 0px) - var(--md-table-bleed-skew, 0px) - var(--md-table-end-reserve, 0px) - 24px)) !important;
+  margin-inline-start: 0 !important;
+  transform: none !important;
+}
+
 /* Single-Layer Translucent Data Plate for Markdown Tables: lets blueprint grid/glows/orbits breathe through without multi-layer stacking or z-index inflation */
 :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) table {
   border-collapse: collapse !important;
