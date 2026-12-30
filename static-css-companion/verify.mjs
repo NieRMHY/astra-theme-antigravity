@@ -64,6 +64,15 @@ for (const required of [
   '--astra-status-done:',
   '--astra-status-done-halo:',
   '--sidebar-primary: var(--astra-status-done) !important;',
+  '--astra-table-bg:',
+  '--astra-table-head-tint:',
+  '--astra-table-stripe:',
+  '--astra-lightbox-bg:',
+  '--astra-lightbox-border:',
+  '[role="dialog"]:not([data-testid="media-modal"])',
+  '[role="dialog"][data-testid="media-modal"]',
+  '[data-testid="media-modal-header"]',
+  '[data-testid="media-modal-close"]',
   'tbody tr:nth-child(even) td',
   '--astra-reply-rail-shaft: linear-gradient(180deg, #ebb04c 0px, #ebb04c 24px, #7ec5ba 24px, #7ec5ba 100%);',
   '[data-side-panel-body]',
@@ -96,6 +105,17 @@ const agentBlock = css.slice(
 );
 assert.equal(agentBlock.includes('background-color: transparent !important;'), true, 'agent-response should be rail-only without box fill');
 assert.equal(agentBlock.includes('border: none !important;'), true, 'agent-response should have no outer box border');
+
+// Verify Markdown tables use single-layer translucent mask without elevating z-index
+const tableBlock = css.slice(
+  css.indexOf('/* Single-Layer Translucent Data Plate for Markdown Tables'),
+  css.indexOf(':is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) ul > li::marker')
+);
+assert.equal(tableBlock.includes('background-color: var(--astra-table-bg) !important;'), true, 'table should use single-layer --astra-table-bg');
+assert.equal(tableBlock.includes(':is(thead, tbody, tfoot, tr, td)'), true, 'table inner containers should be explicitly reset to transparent');
+assert.equal(tableBlock.includes('var(--astra-elev)'), false, 'table cells must not apply opaque --astra-elev directly');
+assert.equal(tableBlock.includes('var(--astra-bg-2)'), false, 'table header must not apply opaque --astra-bg-2 directly');
+assert.equal(/\bz-index\s*:/i.test(tableBlock), false, 'table rules must not inflate z-index over native table buttons');
 
 // Verify CLI & Plugin script builders
 for (const row of ['slate-rail', 'amber-glass', 'minimal-teal']) {

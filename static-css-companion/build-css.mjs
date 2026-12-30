@@ -227,6 +227,17 @@ const css = `/* ================================================================
   --astra-reply-rail-cap: #ebb04c;
   --astra-reply-rail-shaft: linear-gradient(180deg, #ebb04c 0px, #ebb04c 24px, #7ec5ba 24px, #7ec5ba 100%);
 
+  /* Single-layer translucent Markdown table tokens */
+  --astra-table-bg: color-mix(in srgb, var(--astra-elev) 72%, transparent);
+  --astra-table-head-tint: rgba(126, 197, 186, 0.09);
+  --astra-table-stripe: rgba(244, 242, 234, 0.035);
+
+  /* Standalone Media Preview Lightbox tokens */
+  --astra-lightbox-bg: color-mix(in srgb, var(--astra-pop-bg) 94%, var(--astra-bg));
+  --astra-lightbox-header-bg: color-mix(in srgb, var(--astra-side) 84%, var(--astra-pop-bg));
+  --astra-lightbox-border: color-mix(in srgb, var(--astra-teal) 46%, var(--astra-side-border));
+  --astra-lightbox-shadow: 0 24px 64px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(244, 242, 234, 0.06);
+
   --astra-tri-stripe: linear-gradient(90deg, #d6493f 0%, #d6493f 34%, #ebb04c 34%, #ebb04c 67%, #7ec5ba 67%, #7ec5ba 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #82b5a8 0%, #82b5a8 25%, #e5b24d 25%, #e5b24d 50%, #e6782e 50%, #e6782e 75%, #c6412d 75%, #c6412d 100%);
   --astra-fastener: radial-gradient(circle, rgba(244, 242, 234, 0.36) 0 1.4px, transparent 1.6px);
@@ -295,6 +306,15 @@ html[data-astra-static-mode="light"] {
   --astra-reply-rail-cap: #d48522;
   --astra-reply-rail-shaft: linear-gradient(180deg, #d48522 0px, #d48522 24px, #2a786e 24px, #2a786e 100%);
 
+  --astra-table-bg: color-mix(in srgb, var(--astra-elev) 74%, transparent);
+  --astra-table-head-tint: rgba(42, 120, 110, 0.08);
+  --astra-table-stripe: rgba(24, 26, 31, 0.032);
+
+  --astra-lightbox-bg: color-mix(in srgb, var(--astra-pop-bg) 96%, var(--astra-bg));
+  --astra-lightbox-header-bg: color-mix(in srgb, var(--astra-side) 78%, var(--astra-pop-bg));
+  --astra-lightbox-border: color-mix(in srgb, var(--astra-teal) 44%, var(--astra-side-border));
+  --astra-lightbox-shadow: 0 22px 58px rgba(18, 22, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+
   --astra-tri-stripe: linear-gradient(90deg, #b93a32 0%, #b93a32 34%, #e59a38 34%, #e59a38 67%, #74b8ae 67%, #74b8ae 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #74b8ae 0%, #74b8ae 25%, #e59a38 25%, #e59a38 50%, #e0641e 50%, #e0641e 75%, #b93a32 75%, #b93a32 100%);
   --astra-fastener: radial-gradient(circle, rgba(24, 26, 31, 0.34) 0 1.4px, transparent 1.6px);
@@ -361,6 +381,8 @@ html[data-astra-static-phase="survey"]:not([data-astra-static-mode="light"]) {
   --astra-aux-veil: rgba(18, 17, 16, 0.22);
   --astra-reply-rail-cap: #eb7626;
   --astra-reply-rail-shaft: linear-gradient(180deg, #eb7626 0px, #eb7626 24px, #f4a853 24px, #f4a853 100%);
+  --astra-table-head-tint: rgba(244, 168, 83, 0.095);
+  --astra-table-stripe: rgba(242, 236, 224, 0.035);
   --astra-tri-stripe: linear-gradient(90deg, #eb7626 0%, #eb7626 34%, #f4a853 34%, #f4a853 67%, #c2491d 67%, #c2491d 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #c2491d 0%, #c2491d 25%, #eb7626 25%, #eb7626 50%, #f4a853 50%, #f4a853 75%, #b8421a 75%, #b8421a 100%);
   --astra-orbital-svg: ${surveyDarkSvg};
@@ -396,6 +418,8 @@ html[data-astra-static-phase="survey"][data-astra-static-mode="light"] {
   --astra-aux-veil: rgba(242, 236, 223, 0.26);
   --astra-reply-rail-cap: #e0641e;
   --astra-reply-rail-shaft: linear-gradient(180deg, #e0641e 0px, #e0641e 24px, #b8421a 24px, #b8421a 100%);
+  --astra-table-head-tint: rgba(224, 100, 30, 0.08);
+  --astra-table-stripe: rgba(30, 28, 26, 0.032);
   --astra-tri-stripe: linear-gradient(90deg, #e0641e 0%, #e0641e 34%, #f09c46 34%, #f09c46 67%, #b8421a 67%, #b8421a 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #b8421a 0%, #b8421a 25%, #e0641e 25%, #e0641e 50%, #f09c46 50%, #f09c46 75%, #9e3e0b 75%, #9e3e0b 100%);
   --astra-orbital-svg: ${surveyLightSvg};
@@ -434,6 +458,8 @@ html[data-astra-static-phase="crt"]:not([data-astra-static-mode="light"]) {
   --astra-aux-veil: rgba(16, 16, 16, 0.24);
   --astra-reply-rail-cap: #ffffff;
   --astra-reply-rail-shaft: linear-gradient(180deg, #ffffff 0px, #ffffff 24px, #d4d4d4 24px, #d4d4d4 100%);
+  --astra-table-head-tint: rgba(240, 240, 240, 0.075);
+  --astra-table-stripe: rgba(240, 240, 240, 0.032);
   --astra-tri-stripe: linear-gradient(90deg, #e6e6e6 0%, #e6e6e6 34%, #9a9a9a 34%, #9a9a9a 67%, #5c5c5c 67%, #5c5c5c 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #d4d4d4 0%, #d4d4d4 25%, #a0a0a0 25%, #a0a0a0 50%, #6b6b6b 50%, #6b6b6b 75%, #3a3a3a 75%, #3a3a3a 100%);
   --astra-orbital-svg: ${crtDarkSvg};
@@ -468,6 +494,8 @@ html[data-astra-static-phase="crt"][data-astra-static-mode="light"] {
   --astra-aux-veil: rgba(246, 246, 246, 0.28);
   --astra-reply-rail-cap: #181818;
   --astra-reply-rail-shaft: linear-gradient(180deg, #181818 0px, #181818 24px, #5c5c5c 24px, #5c5c5c 100%);
+  --astra-table-head-tint: rgba(20, 20, 20, 0.07);
+  --astra-table-stripe: rgba(20, 20, 20, 0.03);
   --astra-tri-stripe: linear-gradient(90deg, #181818 0%, #181818 34%, #5c5c5c 34%, #5c5c5c 67%, #9e9e9e 67%, #9e9e9e 100%);
   --astra-quad-stripe-v: linear-gradient(180deg, #181818 0%, #181818 25%, #4d4d4d 25%, #4d4d4d 50%, #858585 50%, #858585 75%, #bcbcbc 75%, #bcbcbc 100%);
   --astra-orbital-svg: ${crtLightSvg};
@@ -489,6 +517,10 @@ html[data-astra-contrast="strong"]:not([data-astra-static-mode="light"]) {
   --astra-grid-major: rgba(126, 197, 186, 0.175);
   --astra-aux-veil: rgba(9, 12, 18, 0.22);
   --astra-active-border: rgba(244, 242, 234, 0.34);
+  --astra-table-bg: color-mix(in srgb, var(--astra-elev) 78%, transparent);
+  --astra-table-head-tint: color-mix(in srgb, var(--astra-teal) 12%, transparent);
+  --astra-table-stripe: rgba(255, 255, 255, 0.045);
+  --astra-lightbox-border: color-mix(in srgb, var(--astra-teal) 58%, var(--astra-side-border));
 }
 html[data-astra-contrast="strong"][data-astra-static-mode="light"] {
   --astra-side: #dcd8ca;
@@ -503,6 +535,10 @@ html[data-astra-contrast="strong"][data-astra-static-mode="light"] {
   --astra-grid-minor: rgba(22, 24, 28, 0.075);
   --astra-grid-major: rgba(42, 120, 110, 0.18);
   --astra-aux-veil: rgba(243, 241, 232, 0.28);
+  --astra-table-bg: color-mix(in srgb, var(--astra-elev) 80%, transparent);
+  --astra-table-head-tint: color-mix(in srgb, var(--astra-teal) 11%, transparent);
+  --astra-table-stripe: rgba(13, 15, 20, 0.042);
+  --astra-lightbox-border: color-mix(in srgb, var(--astra-teal) 56%, var(--astra-side-border));
 }
 
 /* Switchable Left Sidebar Colored Translucent Tints (Dark Polarity) */
@@ -855,8 +891,8 @@ body[data-has-drawer-browser-hole="true"]::after {
   box-shadow: none !important;
 }
 
-/* Preserve crisp solid surfaces on dialogs, menus, popovers, tooltips, editors & composer */
-[role="dialog"],
+/* Preserve crisp solid surfaces on dialogs, menus, popovers, tooltips, editors & composer (excluding standalone media-modal lightbox) */
+[role="dialog"]:not([data-testid="media-modal"]),
 [role="alertdialog"],
 dialog,
 [role="menu"],
@@ -1260,10 +1296,11 @@ html:not([data-astra-reply-rail="off"]) [data-agy-turn-color] > [data-testid="ag
   border-bottom: 1px solid var(--astra-ochre) !important;
 }
 
-/* Solid Obsidian/Lunar Data Plate for Markdown Tables: floats cleanly above the AI vertical rail even in wide breakout mode */
+/* Single-Layer Translucent Data Plate for Markdown Tables: lets blueprint grid/glows/orbits breathe through without multi-layer stacking or z-index inflation */
 :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) table {
   border-collapse: collapse !important;
-  background-color: var(--astra-elev) !important;
+  background: transparent !important;
+  background-color: var(--astra-table-bg) !important;
   border: 1px solid var(--astra-side-border) !important;
   border-top: 2px solid color-mix(in srgb, var(--astra-teal) 54%, var(--astra-side-border)) !important;
   border-radius: 8px !important;
@@ -1271,25 +1308,28 @@ html:not([data-astra-reply-rail="off"]) [data-agy-turn-color] > [data-testid="ag
   overflow: hidden !important;
 }
 
-:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) thead,
+:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) :is(thead, tbody, tfoot, tr, td) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
 :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) th {
   font-family: var(--astra-font-mono) !important;
   font-size: 11px !important;
   letter-spacing: 0.04em !important;
-  background-color: var(--astra-bg-2) !important;
+  background: transparent !important;
+  background-color: var(--astra-table-head-tint) !important;
   color: var(--astra-ink-2) !important;
   border-bottom: 1px solid var(--astra-line) !important;
 }
 
-:is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) tbody,
 :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) td {
-  background-color: var(--astra-elev) !important;
   border-top: 1px solid var(--astra-line-soft) !important;
   font-variant-numeric: tabular-nums;
 }
 
 :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"], [data-testid="agent-response"]) tbody tr:nth-child(even) td {
-  background-color: color-mix(in srgb, var(--astra-bg-2) 52%, var(--astra-elev)) !important;
+  background-color: var(--astra-table-stripe) !important;
 }
 
 :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) ul > li::marker {
@@ -1299,6 +1339,163 @@ html:not([data-astra-reply-rail="off"]) [data-agy-turn-color] > [data-testid="ag
 :is(.markdown-body, [data-quotable="true"], [data-testid="planner-response-text"]) ol > li::marker {
   color: var(--astra-ochre) !important;
   font-weight: 600 !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 9. Standalone Image Preview Lightbox ([data-testid="media-modal"], ZERO :has())
+ *    Decouples the media viewer from the top OS window bar (— ❏ ×) into a
+ *    framed Rhine Lab optical viewport with an isolated header capsule bar.
+ * -------------------------------------------------------------------------- */
+[role="dialog"][data-testid="media-modal"] {
+  --background: var(--astra-pop-bg) !important;
+  --content: var(--astra-pop-bg) !important;
+  --shell: var(--astra-pop-bg) !important;
+  --surface-primary: var(--astra-pop-bg) !important;
+  --color-background: var(--astra-pop-bg) !important;
+  --card: var(--astra-elev) !important;
+  --border: var(--astra-side-border) !important;
+  position: fixed !important;
+  top: 58px !important;
+  right: clamp(24px, 3.5vw, 56px) !important;
+  bottom: 24px !important;
+  left: clamp(24px, 3.5vw, 56px) !important;
+  inset: 58px clamp(24px, 3.5vw, 56px) 24px clamp(24px, 3.5vw, 56px) !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  background-color: var(--astra-lightbox-bg) !important;
+  background-image: var(--astra-tri-stripe) !important;
+  background-size: 100% 3px !important;
+  background-position: 0 0 !important;
+  background-repeat: no-repeat !important;
+  border: 1.5px solid var(--astra-lightbox-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--astra-lightbox-shadow) !important;
+  color: var(--astra-ink) !important;
+  overflow: hidden !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-header"] {
+  height: 52px !important;
+  margin-top: 3px !important;
+  padding: 6px 14px 6px 18px !important;
+  background-color: var(--astra-lightbox-header-bg) !important;
+  border-bottom: 1px solid var(--astra-line) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-header"]::before {
+  content: "OPTICAL PREVIEW // MEDIA VIEWPORT" !important;
+  margin-right: auto !important;
+  font-family: var(--astra-font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  color: var(--astra-ink-2) !important;
+  padding-left: 10px !important;
+  border-left: 3px solid var(--astra-teal) !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-header"] > div {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 6px !important;
+  background-color: var(--astra-bg-2) !important;
+  border: 1px solid var(--astra-side-border) !important;
+  border-radius: 11px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-copy"],
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-download"] {
+  width: 34px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  background-color: var(--astra-elev) !important;
+  border: 1px solid var(--astra-line) !important;
+  color: var(--astra-ink) !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-copy"]:hover,
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-download"]:hover {
+  background-color: color-mix(in srgb, var(--astra-teal) 18%, var(--astra-elev)) !important;
+  border-color: var(--astra-teal) !important;
+  color: var(--astra-ink-strong) !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-close"] {
+  position: relative !important;
+  overflow: visible !important;
+  margin-left: 10px !important;
+  width: auto !important;
+  min-width: 68px !important;
+  height: 32px !important;
+  padding: 0 11px 0 9px !important;
+  gap: 5px !important;
+  border-radius: 8px !important;
+  background-color: color-mix(in srgb, var(--astra-accent) 22%, var(--astra-elev)) !important;
+  border: 1.5px solid color-mix(in srgb, var(--astra-accent) 76%, var(--astra-side-border)) !important;
+  color: var(--astra-ink-strong) !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-close"]::before {
+  content: "" !important;
+  position: absolute !important;
+  left: -9px !important;
+  top: 5px !important;
+  bottom: 5px !important;
+  width: 1px !important;
+  background-color: var(--astra-side-border) !important;
+  pointer-events: none !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-close"]::after {
+  content: "ESC" !important;
+  font-family: var(--astra-font-mono) !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1 !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-close"]:hover {
+  background-color: var(--astra-accent) !important;
+  border-color: var(--astra-accent) !important;
+  color: var(--astra-accent-ink) !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-copy"] svg,
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-download"] svg,
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-close"] svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-stage"] {
+  background-color: transparent !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-image"] {
+  border: 1px solid var(--astra-line) !important;
+  border-radius: 6px !important;
+}
+
+[role="dialog"][data-testid="media-modal"] [data-testid="media-modal-zoom-controls"] {
+  background-color: var(--astra-bg-2) !important;
+  border: 1px solid var(--astra-side-border) !important;
+  color: var(--astra-ink) !important;
+  box-shadow: var(--astra-shadow-card) !important;
 }
 `;
 
